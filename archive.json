@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-11-26T07:15:58.600665+00:00",
+  "timestamp": "2026-12-01T14:50:18.617261+00:00",
   "repo": "webbotauth/draft-ietf-webbotauth-httpsig-protocol",
   "labels": [
     {
@@ -2563,7 +2563,7 @@
       ],
       "body": "Origins can reject a signed request without explaining why verification failed. This makes deployment failures harder to diagnose.\n\nConsider using [RFC 9457](https://www.rfc-editor.org/info/rfc9457/) to report signature verification errors. Define which failures to expose and whether shared problem types are needed. This needs to avoid the disclosure of sensitive state.\n\nRaised in [the implementation-report thread](https://mailarchive.ietf.org/arch/msg/web-bot-auth/fDM_deEVKXJLjgbM83YKAgFfEfc/).",
       "createdAt": "2026-10-12T23:12:38Z",
-      "updatedAt": "2026-11-21T11:05:47Z",
+      "updatedAt": "2026-12-01T06:37:47Z",
       "closedAt": null,
       "comments": [
         {
@@ -2607,6 +2607,48 @@
           "body": "I've posted an individual draft with one concrete proposal for this: https://datatracker.ietf.org/doc/draft-suresh-webbotauth-verification-outcome/\n\nIn short:\n- one RFC 9457 problem type, `web-bot-auth`, with `outcome`, `reason`, `label` and `identifier` members, header-compatible so it can also go in the `Problem-Details` field from draft-nottingham-problem-header;\n- a registry of deliberately coarse reason codes (eight for `invalid`, three for `unverified`), keeping `directory-unavailable` and `key-not-found` apart as the Discovery Failure section requires;\n- disclosure levels chosen by the verifier (nothing, outcome only, or outcome plus reason), to address the concern above about revealing verifier state;\n- an optional `/.well-known/web-bot-auth-check` resource for the debugging aid suggested at IETF 127, so no website has to offer it.\n\nAnnounced on the list as well. Happy to fold it into the protocol draft instead if the group prefers that.\n",
           "createdAt": "2026-11-21T11:05:47Z",
           "updatedAt": "2026-11-21T11:05:47Z"
+        },
+        {
+          "author": "arkadeo-netizen",
+          "authorAssociation": "NONE",
+          "body": "Implementer perspective in favor of direction 1 or 2 over leaving errors opaque.\n\nI build systems where a verification outcome is consumed by two downstream parties: access control, and an audit record. The three outcomes the protocol already defines (verified, invalid, unverified) need different handling in both places, and an opaque 403 collapses them at exactly the point where the distinction matters.\n\nTwo failure modes I have had to design around:\n\n1. **Unverified treated as invalid.** When a client and an origin cannot tell a fetch failure or clock problem from a bad signature, operators log and handle both as verification failures. Unverified is a statement about the verifier's situation, not about the signature, and the record should not say otherwise. Reason codes that name the failed check (expired, key-not-found, directory-unavailable) fix this without revealing anything a client could not learn by retrying.\n\n2. **Policy denial reported as a verification outcome.** A policy denial is an authorization decision, not a verification result. If the problem type registry includes a code for it alongside the verification codes, consumers will merge the two layers in their logs and, eventually, in their logic. I would keep policy outcomes out of this registry entirely: the verification report should be able to say \"verified\" and stop, and whether the request is then served is the origin's separate business.\n\nOn disclosure: graded disclosure levels, as in draft-suresh-webbotauth-verification-outcome, are what make reporting deployable. Origins will not emit detailed codes to unauthenticated requesters; a mechanism that assumes they will stays unused.\n\nStephen D. Smith, AeP Labs",
+          "createdAt": "2026-11-30T23:01:41Z",
+          "updatedAt": "2026-11-30T23:01:41Z"
+        },
+        {
+          "author": "frostyhand",
+          "authorAssociation": "NONE",
+          "body": "Thanks, Stephen. Both failure modes match how the draft is meant to read, and the second one points at text I should tighten in -01.\n\nOn policy outcomes: the -00 registry has no policy code, and I want that to be a rule rather than an accident. Three changes for -01:\n\n1. **Say it in the registry instructions.** Designated experts reject any reason that describes an access decision (blocked, not allow-listed, rate limited) rather than a failed verification check. A few codes do depend on local thresholds (`lifetime-exceeded`, `replayed`, `unsupported-algorithm`), but each still describes the signature, not whether the request is served.\n2. **Fix a sentence that blurs the two layers.** Disclosure Levels currently says a verifier must not report an outcome other than \"the one that determined how it treated the request\". That assumes the outcome decides the treatment. The rule I actually want: a verifier that refuses a request for policy reasons reports `verified` (or nothing), and never relabels the refusal as `invalid` or `unverified`. A 403 carrying `outcome=verified` with no reason is then a complete answer. The signature is fine, and the refusal is the origin's own business.\n3. **Align the authorization text with the protocol draft.** The draft already says agents MUST NOT treat a reported `verified` outcome as authorization; I will match that wording to whatever lands in Section 6, as I said on the list.\n\nOn unverified versus invalid: agreed. This is why `directory-unavailable` and `key-not-found` stay separate, and why a verifier MUST NOT report `key-not-found` for a directory it did not obtain. Your clock example raises one case I have not settled. `expired` sits under `invalid` and also covers a `created` later than the verifier's clock allows. If the skew is on the verifier's side, that is a statement about the verifier, not the signature. I lean towards keeping it under `invalid`, since the verifier cannot tell whose clock is wrong, but I would like to hear from anyone who has seen this in deployment.\n",
+          "createdAt": "2026-12-01T03:58:23Z",
+          "updatedAt": "2026-12-01T03:58:23Z"
+        },
+        {
+          "author": "arkadeo-netizen",
+          "authorAssociation": "NONE",
+          "body": "On the clock case: I would separate the two observations that `expired` currently covers.\n\nA signature whose own validity window has passed is a statement about the signature, and `expired` under `invalid` is right for it.\n\nA `created` time later than the verifier's clock allows is a different observation. The verifier cannot tell whether the signer's clock ran ahead or its own clock lags, and that is the definition of the unverified side: a statement about the verifier's situation, not about the signature. Reporting it as `invalid` writes evidence against the signer that the verifier does not actually have, and downstream, an audit record cannot tell the two apart.\n\nSo my suggestion: keep `expired` for the signature's own window, and give the future-`created` case its own reason under `unverified`. A verifier with a drifting clock then reports its own problem honestly, instead of recording a verification failure against every signer it talks to.\n\nStephen D. Smith, AeP Labs",
+          "createdAt": "2026-12-01T04:36:38Z",
+          "updatedAt": "2026-12-01T04:36:38Z"
+        },
+        {
+          "author": "frostyhand",
+          "authorAssociation": "NONE",
+          "body": "Thanks, Stephen. You have convinced me, and with the same fact I used to argue the other way: the verifier cannot tell whose clock is wrong. If it cannot tell, it has no evidence against the signature, and `invalid` says that it does.\n\nFor -01 I will split `expired`:\n\n| Reason | Outcome | Meaning |\n|---|---|---|\n| expired | invalid | `expires` has passed, after the verifier's allowance for clock skew. |\n| created-ahead | unverified | `created` is later than the verifier's clock plus its allowance for clock skew. |\n\nOne caveat on where the line falls. A past `expires` also depends on the verifier's clock, so the split is not \"the signer's clock versus the verifier's clock\". What separates the two cases is what the likely explanation is. A signature past its own `expires` is most often an old signature presented again, which is exactly what the window exists to stop, so the verifier is entitled to treat it as a fact about the signature. A `created` ahead of the clock has no attack behind it: a signer that sets `created` in the future gains nothing it could not get by signing now. That leaves two clocks disagreeing, which is a statement about the verifier's situation and belongs next to `directory-unavailable`.\n\nTwo rules go with it:\n\n1. The verifier applies the same skew allowance at both ends of the window, so a verifier clock running ahead does not turn into `invalid` at the `expires` end either.\n2. `created-ahead` tells the Agent's operator to check its clock and says nothing about its keys, the same split the draft already makes between `directory-unavailable` and `key-not-found`.\n\nThat makes four changes for -01. I will credit your comment in the change log.\n",
+          "createdAt": "2026-12-01T05:02:54Z",
+          "updatedAt": "2026-12-01T05:02:54Z"
+        },
+        {
+          "author": "arkadeo-netizen",
+          "authorAssociation": "NONE",
+          "body": "Thank you, and the likely-explanation framing is better than the one I offered. Grounding the split in what each case most likely is, a replay for the expired signature, two clocks disagreeing for the future one, gives implementers a reason they can apply to cases neither of us has enumerated, where \"whose clock\" runs out. The symmetric skew rule and the operator-facing reading of created-ahead are exactly right.\n\nI appreciate the credit, and I will be glad to review the -01 text when it posts.\n\nStephen D. Smith, AeP Labs",
+          "createdAt": "2026-12-01T05:55:14Z",
+          "updatedAt": "2026-12-01T05:55:14Z"
+        },
+        {
+          "author": "frostyhand",
+          "authorAssociation": "NONE",
+          "body": "-01 is posted: https://datatracker.ietf.org/doc/draft-suresh-webbotauth-verification-outcome-01/ (diff from -00: https://author-tools.ietf.org/iddiff?url2=draft-suresh-webbotauth-verification-outcome-01).\n\nIt makes the four changes from this thread:\n\n1. No reason code may describe an access decision, and the registry instructions tell the designated experts to reject any that does.\n2. Disclosure Levels: a policy refusal reports `verified` (or nothing), and is never relabelled `invalid` or `unverified`.\n3. A new Security Considerations section, \"Outcomes Are Not Authorization\". `identifier` now carries only what the verifier attributed, so after a discovery failure it is the thumbprint, not the URL.\n4. `expired` (invalid) is split from a new `created-ahead` (unverified), with the same skew allowance at both ends of the window.\n\nOne point for this repo: Verifier Outcomes in the protocol draft still lists freshness checks under `invalid`. -01 says openly that it narrows this to the `expires` end. If the editors agree with the split, a one-line change there would keep the two documents consistent.\n\nStephen, thanks again. Comments on the text are very welcome.",
+          "createdAt": "2026-12-01T06:37:47Z",
+          "updatedAt": "2026-12-01T06:37:47Z"
         }
       ]
     },
@@ -2937,9 +2979,17 @@
       "labels": [],
       "body": "As [briefly discussed at IETF 127](https://datatracker.ietf.org/meeting/127/materials/minutes-127-webbotauth-00#consolidation-and-centralization-risks), using HTTP signatures to uniquely identify bots creates risks of centralization and consolidation -- websites might block all bots except those large enough to be previously known or to have previously-negotiated business arrangements, which would exclude new entrants, researchers and those running bots for public interest purposes. On the Web, we saw large-scale copying of User-Agent strings in order to allow new entrants that wanted to evoke particular behaviors and avoid receiving a degraded experience, but signatures would prohibit this kind of ecosystem behavior.\n\n[RFC 9518](https://datatracker.ietf.org/doc/rfc9518/) would be one useful source; while that's an informational RFC from independent submission, it's a useful documentation of terminology and potential problems. From that taxonomy, I think: _power imbalance_, _limits on innovation_, _constraints on competition_, _reduced availability_ and _self-reinforcement_ would all apply.",
       "createdAt": "2026-11-25T20:56:02Z",
-      "updatedAt": "2026-11-25T20:56:02Z",
+      "updatedAt": "2026-11-30T15:20:56Z",
       "closedAt": null,
-      "comments": []
+      "comments": [
+        {
+          "author": "sarahmck",
+          "authorAssociation": "NONE",
+          "body": "Thanks for filing this, Nick. I think the draft should describe these risks. Identifying bots by signature favors those already large or already known, and the people left out are the ones you list: new entrants, researchers, and public-interest collectors.\n\nAs evidence of who gets excluded, I have been collecting use cases where a client cannot disclose its operator or purpose without harm: 63 so far, with the harm for each, in a public sheet: https://docs.google.com/spreadsheets/d/1ltEPTiUWhGnFu_JuQRyXphmMMrvpJp3IWNy6M3nBZ70/edit?usp=sharing. Exile newsrooms, censorship measurement, discrimination testers and trafficking investigators are in it. Some of those collectors will never be identifiable, so a draft that only offers identified signing leaves them with no sanctioned path.\n\nOne related direction, for the anonymous side: draft-mckenna-webbotauth-collection-attestation-03 (https://datatracker.ietf.org/doc/draft-mckenna-webbotauth-collection-attestation/). A collector logs signed statements of its own conduct (rate, backoff, robots.txt handling) in a common format. Tier 0 is self-attested and costs nothing, so a small collector can build a verifiable record without scale or a prior deal.\n\nLimits. It does not change the direct-signature path, so it does not address the concerns for identified bots. Tier 0 only shows what the collector says it did, and sites decide what to accept. The optional Certifier and Anchor layer is another intermediary and has its own concentration risk. Section 10 of the draft says so, and who operates the transparency services is left open in Section 9. I'm not claiming it resolves the harms you list, only that it is one input on the anonymous side.",
+          "createdAt": "2026-11-30T15:20:56Z",
+          "updatedAt": "2026-11-30T15:20:56Z"
+        }
+      ]
     }
   ],
   "pulls": [
