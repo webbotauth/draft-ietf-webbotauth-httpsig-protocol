@@ -56,6 +56,8 @@ informative:
   OAUTH-BEARER: RFC6750
   QPACK: RFC9204
   RFC8446:
+  RFC9881:
+  RFC9964:
   REGISTRY: I-D.draft-meunier-webbotauth-registry
   OWASP-SSRF:
     title: OWASP Server-Side Request Forgery Prevention Cheat Sheet
@@ -1490,6 +1492,471 @@ Signature-Input: binding=("@authority";req "content-digest")\
  ;keyid="poqkLGiymh_W0uP6PZFw-dvez3QJT5SolqXBCW38r0U"\
  ;tag="http-message-signatures-directory"
 Signature: binding=:l6P8R67tm3kujAxbHWio7ll01qrEZ0dKD/WWlGhNYEmTnFZM8Wt0VQ9zqGfvo7T/UMkBxsigzChM1Gpz7gOVBg==:
+~~~
+
+## ML-DSA-44
+
+The test vectors in this section use the ML-DSA-44 key defined in {{Appendix C.1.1 of RFC9881}} (with JWK thumbprint `XqS8KAWB0Sc42bmWeKxan98eQKcHS4DVOHGc_kr_68E` per {{Section 6 of RFC9964}}) and the `ml-dsa-44` algorithm registered in {{HTTP-MESSAGE-SIGNATURES-IANA}}.
+This section includes non-normative test vectors that may be used as test cases to validate implementation correctness.
+
+### Signature-Agent Included Present on the Request
+
+This example presents a minimal signature using the `ml-dsa-44` algorithm over test-request. The request contains a `Signature-Agent` header.
+
+The corresponding signature base is:
+
+~~~
+NOTE: '\' line wrapping per RFC 8792
+
+"@authority": example.com
+"signature-agent";key="sig2": "https://signature-agent.test/.well-kn\
+ own/http-message-signatures-directory"
+"@signature-params": ("@authority" "signature-agent";key="sig2")\
+ ;created=1735689600\
+ ;keyid="XqS8KAWB0Sc42bmWeKxan98eQKcHS4DVOHGc_kr_68E"\
+ ;alg="ml-dsa-44"\
+ ;expires=4889289600\
+ ;nonce="0GpOm3x7n7gc2TxFwTBs5Wtjicdg7fkyTic7U/t09cYe+NP1hNroK6FuibF\
+ MgOAk59MHu7nPX/LaIZdyA8XMFw=="\
+ ;tag="web-bot-auth"
+~~~
+
+This results in the following Signature-Input and Signature header fields being added to the message under the label `sig2`:
+
+~~~
+NOTE: '\' line wrapping per RFC 8792
+
+Signature-Agent: sig2="https://signature-agent.test/.well-known/http\
+ -message-signatures-directory"
+Signature-Input: sig2=("@authority" "signature-agent";key="sig2")\
+ ;created=1735689600\
+ ;keyid="XqS8KAWB0Sc42bmWeKxan98eQKcHS4DVOHGc_kr_68E"\
+ ;alg="ml-dsa-44"\
+ ;expires=4889289600\
+ ;nonce="0GpOm3x7n7gc2TxFwTBs5Wtjicdg7fkyTic7U/t09cYe+NP1hNroK6FuibF\
+ MgOAk59MHu7nPX/LaIZdyA8XMFw=="\
+ ;tag="web-bot-auth"
+Signature: sig2=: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\
+ cYSQsrS1uLnT1On7AAAAAAsjNUw=:
+~~~
+
+### Signed Directory Response {#example-mldsa44-directory}
+
+This example presents the possession proof described in {{origin-binding-appendix}}, using the `ml-dsa-44` algorithm. The request that fetched the directory is identical to the Ed25519 directory response example above.
+
+The response body is the following JSON Web Key Set, signed exactly as shown, with no trailing newline:
+
+~~~
+NOTE: '\' line wrapping per RFC 8792
+
+{"keys":[{"kty":"AKP","alg":"ML-DSA-44","kid":"XqS8KAWB0Sc42bmWeKxan\
+ 98eQKcHS4DVOHGc_kr_68E","pub":"17K0clSq4NtF55MNSpjSyX2PE5fReJ2voXAk\
+ sxbpvslPyZRtQvGbeadBO7qjPnFJy0LtURVpOsBB-suYit61_g4dhjEYSZW1ksOX0il\
+ OLhT5CqQUujgmiZrEP0zMrLwm6agyuVEY1ctDPL75ZgsAE44IF_YediyidMNq1VTrIq\
+ rBFi5KsBrLoeOMTv2PgLZbMz0PcuVd_nHOnB67mInnxWEGwP1zgDoq7P6v3teqPLLO2\
+ lTRK9jNNqeM-XWUO0er0l6ICsRS5XQu0ejRqCr6huWQx1jBWuTShA2SvKGlCQ9ASWWX\
+ _KfYuVE_GhvabpUKqpjeRnUH1KT1pPBZkhZYLDVy9i7aiQWrNYFnDEoCd3oz4Mpylf2\
+ PT_bRoKOnaD1l9fX3_GDaAj6CbF-SFEwC99G6EHWYdVPqk2f8122ZC3-pnNRa_biDbU\
+ PkWfUYffBYR5cJoB6mg1k1-nBGCZDNPcG6QBupS6sd3kGsZ6szGdysoGBI1MTu8n7hO\
+ pwX0FOPQw8tZC3CQVZg3niHfY2KvHJSOXjAQuQoX0MZhGxEEmJCl2hEwQ5Va6IVtacZ\
+ 5Z0MayqW05hZBx_cws3nUkp77a5U6FsxjoVOj-Ky8-36yXGRKCcKr9HlBEw6T9r9n_M\
+ fkHhLjo5FlhRKDa9YZRHT2ZYrnqla8Ze05fxg8rHtFd46W-9fib3HnZEFHZsoFudPpU\
+ Ux79wcvnTUSIV_R2vNWPIcC2U7O3ak4HamVZowJxhVXMY_dIWaq6uSXwI4YcqM0Pe62\
+ yhx9n1VMm10URNa1F9KG6aRGPuyyKMO7JOS7z-XcGbJrdXHEMxkexUU0hfZWMcBfD6Q\
+ _SDATmdLkEhuk3CjGgAdMvRzl55JBnSefkd_oLdFCPil8jeDErg8Jb04jKCw__dHi69\
+ CtxZn7arJfEaxKWQ-WG5bBVoMIRlG1PNuZ1vtWGD6BCoxXZgmFk1qkjfDWl-_SVSQpb\
+ 1N8ki5XEqud4S2BWcxZqxCRbW0sIKgnpMj5i8geMW3Z4NEbe_XNq06NwLUmwiYRJAKY\
+ YMzl7xEGbMNepegs4fBkRR0xNQbU-Mql3rLbw6nXbZbs55Z5wHnaVfe9vLURVnDGncS\
+ K1IE47XCGfFoixTtC8C4AbPm6C3NQ-nA6fQXRM2YFb0byIINi7Ej8E-s0bG2hd1aKxu\
+ Nu_PtkzZw8JWhgLTxktCLELj6u9_MKyRRjjLuoKXgyQTKhEeACD87DNLQuLavZ7w1W5\
+ SUAl3HsKePqA46Lb_rUTKIUdYHgZjpSTZRrnh-wCUfkiujDp9R32Km1yeEzz3SBTkxd\
+ t-jJKUSvZSXCjbdNKUUqGeR8Os28BRbCatkZRtKAxOymWEaKhxIiRYnWYdooxFAYLpE\
+ Q0ht9RUioc6IswmFwhb45u0XjdVnswSg1Mr7qIKig0LxepqiauWNtjAIPSw1j99WbD9\
+ dYqQoVnvJ6ozpXKoPNUdLC_qPM5olCrTfzyCDvo7vvBBV4Y_hU3DuyyYFZtg_8GshGq\
+ 7EPKKbVMzQD4gVokZe8LRlFcx-QfMSTwnv_3OTCatYspoUWaALzlA46TjJZ49y6w5O5\
+ f2q5m2fhXP8l_xCtJWfS_i2HXhDPoawM11ukZHE2L9IezkFwQjP1qwksM633LfPUfhN\
+ DtaHuV6uscUzwG8NlwI9kqcIJYN7Wbpst9TlawqHwgOGKujzFbpZJejt76Z5NpoiAnZ\
+ hUfFqll-fgeznbMBwtVhp5NuXhM8FyDCzJCyDEg","use":"sig"}]}
+~~~
+
+Those bytes give the following `Content-Digest` field value:
+
+~~~
+NOTE: '\' line wrapping per RFC 8792
+
+Content-Digest: sha-256=:5TCt1Y7wGKJhlOClgXHYakU80dRVdibnuCxTx9OSj+E\
+ =:
+~~~
+
+The corresponding signature base is:
+
+~~~
+NOTE: '\' line wrapping per RFC 8792
+
+"@authority";req: signature-agent.test
+"content-digest": sha-256=:5TCt1Y7wGKJhlOClgXHYakU80dRVdibnuCxTx9OSj\
+ +E=:
+"@signature-params": ("@authority"\
+ ;req "content-digest")\
+ ;created=1735689600\
+ ;expires=4889289600\
+ ;keyid="XqS8KAWB0Sc42bmWeKxan98eQKcHS4DVOHGc_kr_68E"\
+ ;alg="ml-dsa-44"\
+ ;tag="http-message-signatures-directory"
+~~~
+
+This results in the following Content-Digest, Signature-Input and Signature header fields being added to the response under the label `binding0`:
+
+~~~
+NOTE: '\' line wrapping per RFC 8792
+
+Content-Digest: sha-256=:5TCt1Y7wGKJhlOClgXHYakU80dRVdibnuCxTx9OSj+E\
+ =:
+Signature-Input: binding0=("@authority"\
+ ;req "content-digest")\
+ ;created=1735689600\
+ ;expires=4889289600\
+ ;keyid="XqS8KAWB0Sc42bmWeKxan98eQKcHS4DVOHGc_kr_68E"\
+ ;alg="ml-dsa-44"\
+ ;tag="http-message-signatures-directory"
+Signature: binding0=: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\
+ AAAAAAAAAAAAAAAAAAAAAAAAAAsWKjQ=:
+~~~
+
+## Multiple Signatures: Ed25519 and ML-DSA-44
+
+The test vectors in this section combine the Ed25519 key defined in {{Appendix B.1.4 of HTTP-MESSAGE-SIGNATURES}} and the ML-DSA-44 key defined in {{Appendix C.1.1 of RFC9881}} on the same request and directory response. They exercise dual-signature transition deployments where an agent emits both a classical and a post-quantum signature and the verifier chooses which signature(s) to validate according to its policy.
+
+### Dual-Signed Request
+
+This example carries an `ed25519` signature under `sig1` and an `ml-dsa-44` signature under `sig2`, each covering its own `Signature-Agent` dictionary member.
+
+The signature base for `sig1` (`ed25519`) is:
+
+~~~
+NOTE: '\' line wrapping per RFC 8792
+
+"@authority": example.com
+"signature-agent";key="sig1": "https://signature-agent.test/.well-kn\
+ own/http-message-signatures-directory"
+"@signature-params": ("@authority" "signature-agent";key="sig1")\
+ ;created=1735689600\
+ ;keyid="poqkLGiymh_W0uP6PZFw-dvez3QJT5SolqXBCW38r0U"\
+ ;alg="ed25519"\
+ ;expires=4889289600\
+ ;nonce="vRV3V7yl+F3BS8h1WdrEELa7FeAgN+menADutjkZtSDmA7NFRHukLLH6hfW\
+ yhnIevlKQLRUNkmlYcKSecobKEg=="\
+ ;tag="web-bot-auth"
+~~~
+
+The signature base for `sig2` (`ml-dsa-44`) is:
+
+~~~
+NOTE: '\' line wrapping per RFC 8792
+
+"@authority": example.com
+"signature-agent";key="sig2": "https://signature-agent.test/.well-kn\
+ own/http-message-signatures-directory"
+"@signature-params": ("@authority" "signature-agent";key="sig2")\
+ ;created=1735689600\
+ ;keyid="XqS8KAWB0Sc42bmWeKxan98eQKcHS4DVOHGc_kr_68E"\
+ ;alg="ml-dsa-44"\
+ ;expires=4889289600\
+ ;nonce="Ha5RCZFI84jYQDAhfGArFchXCVhkUxDaESuQQDtBAsvtRoUzFZDht8CTYsu\
+ FNcJ1qv+OBYHjJGL6vv3Emsvp7A=="\
+ ;tag="web-bot-auth"
+~~~
+
+This results in the following combined header fields on the request:
+
+~~~
+NOTE: '\' line wrapping per RFC 8792
+
+Signature-Agent: sig1="https://signature-agent.test/.well-known/http\
+ -message-signatures-directory", sig2="https://signature-agent.test/\
+ .well-known/http-message-signatures-directory"
+Signature-Input: sig1=("@authority" "signature-agent";key="sig1")\
+ ;created=1735689600\
+ ;keyid="poqkLGiymh_W0uP6PZFw-dvez3QJT5SolqXBCW38r0U"\
+ ;alg="ed25519"\
+ ;expires=4889289600\
+ ;nonce="vRV3V7yl+F3BS8h1WdrEELa7FeAgN+menADutjkZtSDmA7NFRHukLLH6hfW\
+ yhnIevlKQLRUNkmlYcKSecobKEg=="\
+ ;tag="web-bot-auth", sig2=("@authority" "signature-agent";key="sig2\
+ ")\
+ ;created=1735689600\
+ ;keyid="XqS8KAWB0Sc42bmWeKxan98eQKcHS4DVOHGc_kr_68E"\
+ ;alg="ml-dsa-44"\
+ ;expires=4889289600\
+ ;nonce="Ha5RCZFI84jYQDAhfGArFchXCVhkUxDaESuQQDtBAsvtRoUzFZDht8CTYsu\
+ FNcJ1qv+OBYHjJGL6vv3Emsvp7A=="\
+ ;tag="web-bot-auth"
+Signature: sig1=:/KEUQVPUM9kao3oARo7kfICH5nSzKQBdiCaHvUtLirEOaVg16fV\
+ eZ4Abc4GGlAOcVwSvVNmF9no0uAURK/mzBQ==:, sig2=:cIRxxVRLs9T3e7a33x/xC\
+ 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:
+~~~
+
+### Dual-Key Signed Directory Response
+
+This example publishes both the Ed25519 and ML-DSA-44 public keys in a single directory response, with one possession proof per key (`binding0` for `ed25519` and `binding1` for `ml-dsa-44`).
+
+The response body is the following JSON Web Key Set, signed exactly as shown, with no trailing newline:
+
+~~~
+NOTE: '\' line wrapping per RFC 8792
+
+{"keys":[{"kty":"OKP","crv":"Ed25519","kid":"poqkLGiymh_W0uP6PZFw-dv\
+ ez3QJT5SolqXBCW38r0U","x":"JrQLj5P_89iXES9-vFgrIy29clF9CC_oPPsw3c5D\
+ 0bs","use":"sig"},{"kty":"AKP","alg":"ML-DSA-44","kid":"XqS8KAWB0Sc\
+ 42bmWeKxan98eQKcHS4DVOHGc_kr_68E","pub":"17K0clSq4NtF55MNSpjSyX2PE5\
+ fReJ2voXAksxbpvslPyZRtQvGbeadBO7qjPnFJy0LtURVpOsBB-suYit61_g4dhjEYS\
+ ZW1ksOX0ilOLhT5CqQUujgmiZrEP0zMrLwm6agyuVEY1ctDPL75ZgsAE44IF_Yediyi\
+ dMNq1VTrIqrBFi5KsBrLoeOMTv2PgLZbMz0PcuVd_nHOnB67mInnxWEGwP1zgDoq7P6\
+ v3teqPLLO2lTRK9jNNqeM-XWUO0er0l6ICsRS5XQu0ejRqCr6huWQx1jBWuTShA2SvK\
+ GlCQ9ASWWX_KfYuVE_GhvabpUKqpjeRnUH1KT1pPBZkhZYLDVy9i7aiQWrNYFnDEoCd\
+ 3oz4Mpylf2PT_bRoKOnaD1l9fX3_GDaAj6CbF-SFEwC99G6EHWYdVPqk2f8122ZC3-p\
+ nNRa_biDbUPkWfUYffBYR5cJoB6mg1k1-nBGCZDNPcG6QBupS6sd3kGsZ6szGdysoGB\
+ I1MTu8n7hOpwX0FOPQw8tZC3CQVZg3niHfY2KvHJSOXjAQuQoX0MZhGxEEmJCl2hEwQ\
+ 5Va6IVtacZ5Z0MayqW05hZBx_cws3nUkp77a5U6FsxjoVOj-Ky8-36yXGRKCcKr9HlB\
+ Ew6T9r9n_MfkHhLjo5FlhRKDa9YZRHT2ZYrnqla8Ze05fxg8rHtFd46W-9fib3HnZEF\
+ HZsoFudPpUUx79wcvnTUSIV_R2vNWPIcC2U7O3ak4HamVZowJxhVXMY_dIWaq6uSXwI\
+ 4YcqM0Pe62yhx9n1VMm10URNa1F9KG6aRGPuyyKMO7JOS7z-XcGbJrdXHEMxkexUU0h\
+ fZWMcBfD6Q_SDATmdLkEhuk3CjGgAdMvRzl55JBnSefkd_oLdFCPil8jeDErg8Jb04j\
+ KCw__dHi69CtxZn7arJfEaxKWQ-WG5bBVoMIRlG1PNuZ1vtWGD6BCoxXZgmFk1qkjfD\
+ Wl-_SVSQpb1N8ki5XEqud4S2BWcxZqxCRbW0sIKgnpMj5i8geMW3Z4NEbe_XNq06NwL\
+ UmwiYRJAKYYMzl7xEGbMNepegs4fBkRR0xNQbU-Mql3rLbw6nXbZbs55Z5wHnaVfe9v\
+ LURVnDGncSK1IE47XCGfFoixTtC8C4AbPm6C3NQ-nA6fQXRM2YFb0byIINi7Ej8E-s0\
+ bG2hd1aKxuNu_PtkzZw8JWhgLTxktCLELj6u9_MKyRRjjLuoKXgyQTKhEeACD87DNLQ\
+ uLavZ7w1W5SUAl3HsKePqA46Lb_rUTKIUdYHgZjpSTZRrnh-wCUfkiujDp9R32Km1ye\
+ Ezz3SBTkxdt-jJKUSvZSXCjbdNKUUqGeR8Os28BRbCatkZRtKAxOymWEaKhxIiRYnWY\
+ dooxFAYLpEQ0ht9RUioc6IswmFwhb45u0XjdVnswSg1Mr7qIKig0LxepqiauWNtjAIP\
+ Sw1j99WbD9dYqQoVnvJ6ozpXKoPNUdLC_qPM5olCrTfzyCDvo7vvBBV4Y_hU3DuyyYF\
+ Ztg_8GshGq7EPKKbVMzQD4gVokZe8LRlFcx-QfMSTwnv_3OTCatYspoUWaALzlA46Tj\
+ JZ49y6w5O5f2q5m2fhXP8l_xCtJWfS_i2HXhDPoawM11ukZHE2L9IezkFwQjP1qwksM\
+ 633LfPUfhNDtaHuV6uscUzwG8NlwI9kqcIJYN7Wbpst9TlawqHwgOGKujzFbpZJejt7\
+ 6Z5NpoiAnZhUfFqll-fgeznbMBwtVhp5NuXhM8FyDCzJCyDEg","use":"sig"}]}
+~~~
+
+Those bytes give the following `Content-Digest` field value:
+
+~~~
+NOTE: '\' line wrapping per RFC 8792
+
+Content-Digest: sha-256=:7POkZxvJX7FABJoqD1OYL7J76Q5nUY9UCQrPcv4Po88\
+ =:
+~~~
+
+This results in the following Content-Digest, Signature-Input and Signature header fields being added to the response:
+
+~~~
+NOTE: '\' line wrapping per RFC 8792
+
+Content-Digest: sha-256=:7POkZxvJX7FABJoqD1OYL7J76Q5nUY9UCQrPcv4Po88\
+ =:
+Signature-Input: binding0=("@authority"\
+ ;req "content-digest")\
+ ;created=1735689600\
+ ;expires=4889289600\
+ ;keyid="poqkLGiymh_W0uP6PZFw-dvez3QJT5SolqXBCW38r0U"\
+ ;alg="ed25519"\
+ ;tag="http-message-signatures-directory", binding1=("@authority"\
+ ;req "content-digest")\
+ ;created=1735689600\
+ ;expires=4889289600\
+ ;keyid="XqS8KAWB0Sc42bmWeKxan98eQKcHS4DVOHGc_kr_68E"\
+ ;alg="ml-dsa-44"\
+ ;tag="http-message-signatures-directory"
+Signature: binding0=:Fu81H4NPldcrhhbkbNf4F2C+8O/UBBqwKPwG/VibWOFFoml\
+ OHTp9GgS0s+5ezMcejAszfsImejRNz1hAJ9/gBw==:, binding1=:ERs9AANge4Dl/\
+ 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:
 ~~~
 
 # Implementations
