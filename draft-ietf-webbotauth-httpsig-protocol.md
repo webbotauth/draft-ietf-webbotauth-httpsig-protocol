@@ -43,6 +43,7 @@ normative:
   JWK: RFC7517
   JWK-OKP: RFC8037
   JWK-THUMBPRINT: RFC7638
+  RFC9964:
   STRUCTURED-HEADERS: RFC9651
   URI: RFC3986
   WellKnownURIs:
@@ -330,7 +331,7 @@ Agents MUST include the following `@signature-params` as defined in {{Section 2.
 : as defined in {{Section 2.3 of HTTP-MESSAGE-SIGNATURES}}. It is RECOMMENDED that `expires` be no more than 24 hours after `created`.
 
 `keyid`
-: MUST be a base64url JWK SHA-256 Thumbprint as defined in {{Section 3.2 of JWK-THUMBPRINT}} for RSA and EC, and in {{Appendix A.3 of JWK-OKP}} for ed25519.
+: MUST be a base64url JWK SHA-256 Thumbprint as defined in {{Section 3.2 of JWK-THUMBPRINT}} for RSA and EC, in {{Appendix A.3 of JWK-OKP}} for ed25519, and in {{Section 6 of RFC9964}} for ML-DSA.
 
 `tag`
 : MUST be `web-bot-auth`
@@ -1032,7 +1033,7 @@ to this authority at some unstated time, of no use to a verifier
 consuming it through {{redistributed-key-material}}.
 
 `keyid`
-: MUST be a base64url JWK SHA-256 Thumbprint as defined in {{Section 3.2 of JWK-THUMBPRINT}} for RSA and EC, and in {{Appendix A.3 of JWK-OKP}} for ed25519.
+: MUST be a base64url JWK SHA-256 Thumbprint as defined in {{Section 3.2 of JWK-THUMBPRINT}} for RSA and EC, in {{Appendix A.3 of JWK-OKP}} for ed25519, and in {{Section 6 of RFC9964}} for ML-DSA.
 
 `tag`
 : MUST be `http-message-signatures-directory`
