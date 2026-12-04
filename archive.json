@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-01T14:50:18.617261+00:00",
+  "timestamp": "2026-12-04T00:08:14.810403+00:00",
   "repo": "webbotauth/draft-ietf-webbotauth-httpsig-protocol",
   "labels": [
     {
@@ -192,7 +192,7 @@
       ],
       "body": "This relates to https://github.com/cloudflareresearch/web-bot-auth/issues/4\n\nIt should be fine to limit these vectors to Ed25519 initially.",
       "createdAt": "2025-04-25T07:36:43Z",
-      "updatedAt": "2026-09-05T03:47:21Z",
+      "updatedAt": "2026-12-03T13:47:35Z",
       "closedAt": null,
       "comments": [
         {
@@ -215,6 +215,20 @@
           "body": "Results from running the 17 against our production verifier, as promised. The short version: 15 of 17 outcomes agree, and the two that do not are one sentence in Appendix C.1 rather than a defect on either side. The longer version has a part I owe you plainly.\n\nThree of your vectors found real bugs in our verifier, and two of them were verify-through holes. NV-19: we never checked for repeated component identifiers, built a signature base with @authority twice, and verified a signature over it, which RFC 9421 Section 2.5 forbids outright. NV-13: given several Signature-Agent members and none label-matched, we attributed by header order, which means a request could name a reputable origin first and its own second and we would have attributed to the first, exactly the Section 5.2.2 MUST NOT. NV-17: a directory-type member carrying a path, which Section 5.5 says to ignore; we took the origin, discarded the path, and reported our strongest binding claim for it. Before your set we agreed on 13 of 17; all three are fixed with regression tests and deployed, and the fix for NV-17 is the same one your README discloses for your own verifier. Your set did in an afternoon what our own suite had not done in two months, and I would say that on the record even if it were more comfortable not to.\n\nThe two remaining disagreements, NV-12 and post-fix NV-17, are the same question, and it is the one your Open section already names. You read C.1's \"unverified\" as \"discovery could not run\"; we read it as \"a check we ran could not complete.\" A signed request with no Signature-Agent, or with a sole member the text says to ignore, is definitively non-conforming to a MUST, and we know it without fetching anything, so we say invalid. You say unverified because nothing was checked. Notably you classify those two cells differently from each other on your side and call both defensible, so this is one unresolved word producing three different splits across two implementations. That is a text problem for the group to settle, and the vectors are what surfaced it.\n\nOn granularity, a concession: eleven of your seventeen conditions arrive at a merchant from our verifier as a single name, malformed_signature_header, and in three of those the header is not malformed at all. Your fix texts for NV-07 and NV-05 are correct about the operational cost: a canonicalization disagreement and a forgery both reach us as one Ed25519 verify returning false, and a clock-ahead signer reading our reason name is told the opposite of what is wrong. That is the argument for your set, landing in exactly the layer it is trying to name.\n\nOn your un-vectorable tag contradiction, a third datapoint rather than a resolution: we take the RFC 9421 Section 3.2.1 branch. A signature tagged with another protocol is reported invalid, never treated as unsigned. Two honest caveats. The check sits in our step 1, before any directory I/O, so we chose that branch for pipeline reasons, cheap checks first, and did not know we were picking a side. And we report it under the wrong name, since the header is well formed and merely declares a different protocol. There is also a third position the draft does not draw: a gateway that speaks several agent protocols reads the tag to decide which verifier to run, before any of them concludes anything, so for a gateway an unrecognised tag is routing, not an outcome. The contradiction may be sharper for a single-protocol origin.\n\nCorrecting something I said on Aug 26. Our verifier does attach a conclusive flag to every result it emits, and the three could-not-check reasons are the only ones that ever carry false. But I said our schema enforces the pairing, and it does not. The field is optional on the type, independent of the reason, and coherence is maintained by hand at seven call sites and by review. Nothing would catch a new could-not-check reason that silently inherited the default. That is a large part of why I want the pairing in the vector schema: yours is enforced by generate.mjs and verify.mjs, and ours is a convention.\n\nOn vendoring: the three regressions live in our suite now, and I will pin your JSON the moment a set lands in the draft, the way we did with E.2.3. Until then it is your file, and it has already earned its keep.",
           "createdAt": "2026-09-05T03:47:21Z",
           "updatedAt": "2026-09-05T03:47:21Z"
+        },
+        {
+          "author": "thibmeu",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Some updates on this one: I'm not sure negative test vectors should be part of the IETF spec. We want positive ones, as that's what we define, instead of what we don't define.",
+          "createdAt": "2026-12-02T09:13:38Z",
+          "updatedAt": "2026-12-02T09:13:38Z"
+        },
+        {
+          "author": "ParallaxGrain",
+          "authorAssociation": "NONE",
+          "body": "On \"what we define\": every vector covers a failure that the draft or RFC 9421 already decides. Each one breaks a single stated requirement, cites it, and expects the outcome from Verifier Outcomes, where `invalid` is \"the signature, covered components, key, or freshness checks fail\". NV-19 covers `@authority` twice, and RFC 9421 Section 2.5 says to \"produce an error\". NV-09 covers `content-digest` on a request that has no such field, and the same section says the implementation \"MUST produce an error and not create a signature base\".\n\nOther interop specs publish what has to fail too. RFC 8949 Appendix F.1 lists CBOR items that are not well-formed, and httpwg/structured-field-tests marks the inputs a parser must reject with `must_fail`.\n\nFour other implementations have run the set. In AVA-PAY's verifier it found two verify-through holes (comment above, 5 September).\n\n#158 only adds a pointer under Implementations, and the set lives outside the draft either way. If you'd rather keep the draft to positive vectors, I'm fine with closing it.",
+          "createdAt": "2026-12-03T13:47:35Z",
+          "updatedAt": "2026-12-03T13:47:35Z"
         }
       ]
     },
@@ -2939,7 +2953,7 @@
       "labels": [],
       "body": "ml-dsa-* have been [allocated by IANA](https://www.iana.org/assignments/http-message-signature/http-message-signature.xhtml) as valid HTTP Message Signature algorithm (with a definition).\n\nWe should point to the document that defines how a JWK is computed for these signature schemes.",
       "createdAt": "2026-11-25T09:31:56Z",
-      "updatedAt": "2026-11-25T09:40:47Z",
+      "updatedAt": "2026-12-02T09:12:28Z",
       "closedAt": null,
       "comments": [
         {
@@ -2963,7 +2977,7 @@
       "labels": [],
       "body": "We shohuld evaluate ML_DSA-44 as a possible algorithm for WBA writh HTTP Sig. While generating vectors seems rather straightforward, there are some considerations\n\n1. What are the signing/verification performance, purely locally (not network considerations)\n2. How does the increased signature size interact with existing implementaiton/middleware. I suspect that will work on most implementations, but we need to at least have some brief look into this\n3. How does having two keys in a directory, and two signatures play together. Some implementations might break where they should not. In addition to example with solely ml-dsa-44, we should have one with both ed25519 and ml-dsa-44",
       "createdAt": "2026-11-25T09:35:52Z",
-      "updatedAt": "2026-11-25T09:35:52Z",
+      "updatedAt": "2026-12-02T15:37:56Z",
       "closedAt": null,
       "comments": []
     },
@@ -7875,7 +7889,7 @@
       "labels": [],
       "body": "Refs #11. The set was posted in that issue on 31 August. Two other implementations have run it and fixed defects it found (AVA-PAY/ava-pay#27, ParallaxGrain/webbotauth-negative-vectors#1). This adds it to the list next to the existing vectors, so implementers can find it from the draft. It is one line under Test Vectors and changes no normative text.",
       "createdAt": "2026-11-12T10:20:38Z",
-      "updatedAt": "2026-11-12T10:20:39Z",
+      "updatedAt": "2026-12-02T09:14:13Z",
       "baseRepository": "webbotauth/draft-ietf-webbotauth-httpsig-protocol",
       "baseRefName": "main",
       "baseRefOid": "3f89ab3b4edd5473ebd9ccc40be47b82932c7c70",
@@ -7886,7 +7900,15 @@
       "mergedAt": null,
       "mergedBy": null,
       "mergeCommit": null,
-      "comments": [],
+      "comments": [
+        {
+          "author": "thibmeu",
+          "authorAssociation": "COLLABORATOR",
+          "body": "I'm not sure this is ready to merge. I think we should gain confidence on if we want negative test vectors in the first place #11 ",
+          "createdAt": "2026-12-02T09:14:13Z",
+          "updatedAt": "2026-12-02T09:14:13Z"
+        }
+      ],
       "reviews": []
     },
     {
@@ -7894,25 +7916,227 @@
       "id": "PR_kwDOOXJyWM8AAAABQ2_wgA",
       "title": "Add Storeware to the server implementations",
       "url": "https://github.com/webbotauth/draft-ietf-webbotauth-httpsig-protocol/pull/160",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "frostyhand",
-      "authorAssociation": "NONE",
+      "authorAssociation": "CONTRIBUTOR",
       "assignees": [],
       "labels": [],
       "body": "Storeware is a commerce platform whose API verifies Web Bot Auth signatures from AI agents that shop on behalf of people. Its verifier follows draft 01: `Signature-Agent` values are fetched as JWK Sets (section 5.5), `created` and `expires` are required with a 24-hour maximum window, `keyid` is the RFC 7638 thumbprint, and `Signature-Agent` must be covered. It accepts `ed25519` and `rsa-pss-sha512`.\n\nChecked against the draft 01 vectors E.1.2 and E.2.2, which verify end to end, and against requests signed fresh by the `web-bot-auth` npm package (0.2.0) in production, with both key types (most recently on 21 Nov 2026). The 100-year vectors produce a matching signature base and a valid signature, and are refused only because of the window policy.\n\nThe code is not public, so the link goes to the public documentation of the verified endpoint. Happy to change the link or wording to whatever suits the appendix.\n",
       "createdAt": "2026-11-21T09:22:05Z",
-      "updatedAt": "2026-11-21T15:36:08Z",
+      "updatedAt": "2026-12-02T09:41:56Z",
       "baseRepository": "webbotauth/draft-ietf-webbotauth-httpsig-protocol",
       "baseRefName": "main",
       "baseRefOid": "441a465dc1842354b56a23de95972419111a4bab",
       "headRepository": "frostyhand/draft-ietf-webbotauth-httpsig-protocol",
       "headRefName": "add-storeware-server",
-      "headRefOid": "fe90c9d25dd3bb86033659c41bbf7daddbe435a1",
+      "headRefOid": "550f7b4c69426ed612d442e6c13520092ab566b8",
+      "closedAt": "2026-12-02T09:12:30Z",
+      "mergedAt": "2026-12-02T09:12:30Z",
+      "mergedBy": "thibmeu",
+      "mergeCommit": {
+        "oid": "c9bf045425cca36772c94c39dfe0837ab665fb49"
+      },
+      "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOOXJyWM8AAAABbm88QA",
+          "commit": {
+            "abbreviatedOid": "fe90c9d"
+          },
+          "author": "thibmeu",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-02T09:10:41Z",
+          "updatedAt": "2026-12-02T09:10:41Z",
+          "comments": [
+            {
+              "originalPosition": 6,
+              "body": "```suggestion\n* [Storeware](https://storeware.ai/docs/agents/standing) (TypeScript)\n```",
+              "createdAt": "2026-12-02T09:10:41Z",
+              "updatedAt": "2026-12-02T09:10:41Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOOXJyWM8AAAABbm9pBQ",
+          "commit": {
+            "abbreviatedOid": "550f7b4"
+          },
+          "author": "thibmeu",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "seems good. one thing we'll have to do before the next cut is to actually evaluate the various implementation, rather than adding them as we go @sandormajor ",
+          "createdAt": "2026-12-02T09:11:24Z",
+          "updatedAt": "2026-12-02T09:11:24Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 164,
+      "id": "PR_kwDOOXJyWM8AAAABTfynNA",
+      "title": "[protocol] reference RFC 9964 for AKP/ML-DSA JWK thumbprints",
+      "url": "https://github.com/webbotauth/draft-ietf-webbotauth-httpsig-protocol/pull/164",
+      "state": "OPEN",
+      "author": "thibmeu",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [
+        "thibmeu"
+      ],
+      "labels": [
+        "enhancement"
+      ],
+      "body": "Fixes #161.\n\n@loganaden moving forward with ML-DSA here.\n\n@sandormajor for review",
+      "createdAt": "2026-12-02T09:12:26Z",
+      "updatedAt": "2026-12-02T14:53:07Z",
+      "baseRepository": "webbotauth/draft-ietf-webbotauth-httpsig-protocol",
+      "baseRefName": "main",
+      "baseRefOid": "441a465dc1842354b56a23de95972419111a4bab",
+      "headRepository": "thibmeu/draft-ietf-webbotauth-httpsig-protocol",
+      "headRefName": "issue-161-akp-thumbprint",
+      "headRefOid": "800a44600fdd910753c7d17d8f52b74d18777ce1",
       "closedAt": null,
       "mergedAt": null,
       "mergedBy": null,
       "mergeCommit": null,
       "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOOXJyWM8AAAABbsKAVQ",
+          "commit": {
+            "abbreviatedOid": "800a446"
+          },
+          "author": "punkeel",
+          "authorAssociation": "NONE",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-02T14:53:07Z",
+          "updatedAt": "2026-12-02T14:53:07Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 165,
+      "id": "PR_kwDOOXJyWM8AAAABTlCDUA",
+      "title": "Point the Storeware entry at its verifier documentation",
+      "url": "https://github.com/webbotauth/draft-ietf-webbotauth-httpsig-protocol/pull/165",
+      "state": "OPEN",
+      "author": "frostyhand",
+      "authorAssociation": "CONTRIBUTOR",
+      "assignees": [],
+      "labels": [],
+      "body": "Follow-up to #160. The Storeware entry linked to a page about how a verified agent is identified, which says little about the verifier itself. This points it at the page that does: the draft version it follows, how a Signature-Agent's keys are fetched (200 only, no redirects, size and key-count bounds, private addresses refused, deadline and negative caching), what is recorded, the Appendix E vectors, and a single signed request an implementer can send to check their own signer.\n\nNo change to the entry's text.\n",
+      "createdAt": "2026-12-02T14:50:55Z",
+      "updatedAt": "2026-12-02T14:50:56Z",
+      "baseRepository": "webbotauth/draft-ietf-webbotauth-httpsig-protocol",
+      "baseRefName": "main",
+      "baseRefOid": "c9bf045425cca36772c94c39dfe0837ab665fb49",
+      "headRepository": "frostyhand/draft-ietf-webbotauth-httpsig-protocol",
+      "headRefName": "storeware-link-to-verifier-docs",
+      "headRefOid": "ee49353bd0aca3ba5eb1cb9110842cf881c77e69",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [],
+      "reviews": []
+    },
+    {
+      "number": 166,
+      "id": "PR_kwDOOXJyWM8AAAABTl17sQ",
+      "title": "[protocol] add ML-DSA-44 and dual-signature test vectors",
+      "url": "https://github.com/webbotauth/draft-ietf-webbotauth-httpsig-protocol/pull/166",
+      "state": "OPEN",
+      "author": "thibmeu",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [
+        "thibmeu"
+      ],
+      "labels": [],
+      "body": "Adding ML-DSA-44 test vectors, both single signature and dual signature. Implementation is currently being reviewed in https://github.com/cloudflare/web-bot-auth/pull/218\r\n\r\nI use the private key from https://www.rfc-editor.org/rfc/rfc9881.html#name-example-private-keys\r\n\r\n@sandormajor if you have an implementation you can validate these vectors on\r\n\r\nCloses #162 ",
+      "createdAt": "2026-12-02T15:37:41Z",
+      "updatedAt": "2026-12-03T18:06:19Z",
+      "baseRepository": "webbotauth/draft-ietf-webbotauth-httpsig-protocol",
+      "baseRefName": "main",
+      "baseRefOid": "c9bf045425cca36772c94c39dfe0837ab665fb49",
+      "headRepository": "thibmeu/draft-ietf-webbotauth-httpsig-protocol",
+      "headRefName": "issue-162-mldsa44-test-vectors",
+      "headRefOid": "d1244e764e8f69facb08a3e9bf23bf79089e0d9e",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [
+        {
+          "author": "ParallaxGrain",
+          "authorAssociation": "NONE",
+          "body": "Hi Thibault,\n\nI checked the vectors in this PR with an independent verifier (TypeScript on Node 24 and OpenSSL 3.5, no code shared with web-bot-auth). The single ML-DSA-44 request, the dual-signed request as given and with its two members swapped, and both signed directory responses (the ML-DSA-44 one and the dual-key one with binding0 and binding1) all verify, and the ML-DSA-44 kid matches its RFC 9964 thumbprint. With a resolver that knows only the Ed25519 key, the dual-signed request still verifies on sig1 in either order, which matches your reading of Section 5.2.2 on the list.\n\nThe ML-DSA-44 key is the RFC 9881 example key (Appendix C.1.1), and its private half is printed in that RFC. The Test and Demonstration Keys section (6.8 in -01) names the HTTP-MESSAGE-SIGNATURES example keys, so it may be worth naming this one as well once the vectors land. Verifiers that reject known test keys would then catch it.",
+          "createdAt": "2026-12-03T18:06:19Z",
+          "updatedAt": "2026-12-03T18:06:19Z"
+        }
+      ],
+      "reviews": []
+    },
+    {
+      "number": 167,
+      "id": "PR_kwDOOXJyWM8AAAABTr7CWQ",
+      "title": "Add a PHP signer and key directory to the client implementations",
+      "url": "https://github.com/webbotauth/draft-ietf-webbotauth-httpsig-protocol/pull/167",
+      "state": "OPEN",
+      "author": "Enfiladeguide",
+      "authorAssociation": "NONE",
+      "assignees": [],
+      "labels": [],
+      "body": "This adds one line under Clients, in a new `draft-ietf-webbotauth-httpsig-protocol-01` group placed as the same group is under Servers.\n\nThe library signs requests from PHP and serves the key directory. It needs only `ext-sodium`. Its request signing and directory come from the signer our crawler, EnfiladeBot, has run since September 2026.\n\nWhat it does, against draft 01:\n\n- `Signature-Agent` is always sent as a dictionary member; the value is whatever URL the caller gives, and the documentation tells them to give the URL of the key set (section 5.5). The legacy bare string is not produced.\n- Covers `@authority` and `\"signature-agent\";key=<label>`, with `created`, `expires`, `keyid` (RFC 7638 thumbprint), `alg`, `nonce` and `tag=\"web-bot-auth\"`. Optionally covers `@method`, `@path` and `@query` as well. For the query that is `@query` of RFC 9421, the whole query string, where section 5.2 lists `@target-uri` and `@query-param`.\n- Serves the directory at the well-known URI with the registered media type, `kid` set to the thumbprint, and one response signature per key as in appendix B, so two keys can be published together during a rotation.\n\nHow it was checked:\n\n- Its output matches, byte for byte, the Ed25519 request vector and the signed directory response of appendix E, and the Ed25519 signature of RFC 9421 appendix B.2.6.\n- Requests verify with the TypeScript packages in cloudflare/web-bot-auth at commit 6762be2, and a two-key directory passes the checks of the example verifier in that repository, which we transcribed into a script rather than running the worker itself.\n- Requests and the same directory verify with samesame 1.0.0, run with the directory response signature required. samesame accepts only an origin as the `Signature-Agent` value, so that run uses the origin; the Cloudflare run uses both.\n\nOne thing we would rather say than leave to be found: EnfiladeBot itself still sends the origin (`sig1=\"https://enfilade.guide\"`), which is the pre-01 value. That is why this lists the library and not the crawler.\n\nMIT licence. PHP 8.2 or newer.\n",
+      "createdAt": "2026-12-02T22:48:15Z",
+      "updatedAt": "2026-12-02T22:48:16Z",
+      "baseRepository": "webbotauth/draft-ietf-webbotauth-httpsig-protocol",
+      "baseRefName": "main",
+      "baseRefOid": "c9bf045425cca36772c94c39dfe0837ab665fb49",
+      "headRepository": "Enfiladeguide/draft-ietf-webbotauth-httpsig-protocol",
+      "headRefName": "add-php-signer",
+      "headRefOid": "21d43114cdb0597653d8dde7e1c52461a7bfb4f0",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [],
+      "reviews": []
+    },
+    {
+      "number": 168,
+      "id": "PR_kwDOOXJyWM8AAAABT2ozyw",
+      "title": "Define the keyid thumbprint for ML-DSA keys",
+      "url": "https://github.com/webbotauth/draft-ietf-webbotauth-httpsig-protocol/pull/168",
+      "state": "CLOSED",
+      "author": "frostyhand",
+      "authorAssociation": "CONTRIBUTOR",
+      "assignees": [],
+      "labels": [],
+      "body": "The two `keyid` definitions, for request signatures and for directory response signatures, say the value MUST be a JWK SHA-256 Thumbprint, and name how to compute it for RSA, EC and Ed25519 only. ML-DSA keys use the AKP key type, and their JWK thumbprint is defined in Section 6 of RFC 9964 (the thumbprint input includes `alg`). Without it, an ML-DSA `keyid` has no defined value under the MUST.\n\nThis adds \"and in Section 6 of RFC 9964 for ML-DSA\" to both definitions and lists RFC 9964 as a normative reference, since a MUST now depends on it.\n\nThis complements #166, which adds ML-DSA-44 test vectors and already cites Section 6 of RFC 9964 for their thumbprint. #166 lists RFC 9964 as informative, so if both land, that entry should be dropped. It will already be normative, and keeping both would list it twice.\n\nI checked that the build renders the same with and without this change apart from these two sentences and the reference. This is suggestion A from my list reply on ML-DSA-44 (3 Dec).\n",
+      "createdAt": "2026-12-03T13:21:17Z",
+      "updatedAt": "2026-12-03T13:27:04Z",
+      "baseRepository": "webbotauth/draft-ietf-webbotauth-httpsig-protocol",
+      "baseRefName": "main",
+      "baseRefOid": "c9bf045425cca36772c94c39dfe0837ab665fb49",
+      "headRepository": "frostyhand/draft-ietf-webbotauth-httpsig-protocol",
+      "headRefName": "keyid-ml-dsa-thumbprint",
+      "headRefOid": "3466abd5e3a90ee2498d42521da5f0a6b9de234b",
+      "closedAt": "2026-12-03T13:27:03Z",
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [
+        {
+          "author": "thibmeu",
+          "authorAssociation": "COLLABORATOR",
+          "body": "duplicates https://github.com/webbotauth/draft-ietf-webbotauth-httpsig-protocol/pull/164",
+          "createdAt": "2026-12-03T13:27:03Z",
+          "updatedAt": "2026-12-03T13:27:03Z"
+        }
+      ],
       "reviews": []
     }
   ]
