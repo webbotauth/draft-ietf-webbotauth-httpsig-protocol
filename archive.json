@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-04T00:08:14.810403+00:00",
+  "timestamp": "2026-12-06T06:18:30.875066+00:00",
   "repo": "webbotauth/draft-ietf-webbotauth-httpsig-protocol",
   "labels": [
     {
@@ -2977,9 +2977,17 @@
       "labels": [],
       "body": "We shohuld evaluate ML_DSA-44 as a possible algorithm for WBA writh HTTP Sig. While generating vectors seems rather straightforward, there are some considerations\n\n1. What are the signing/verification performance, purely locally (not network considerations)\n2. How does the increased signature size interact with existing implementaiton/middleware. I suspect that will work on most implementations, but we need to at least have some brief look into this\n3. How does having two keys in a directory, and two signatures play together. Some implementations might break where they should not. In addition to example with solely ml-dsa-44, we should have one with both ed25519 and ml-dsa-44",
       "createdAt": "2026-11-25T09:35:52Z",
-      "updatedAt": "2026-12-02T15:37:56Z",
+      "updatedAt": "2026-12-05T14:58:02Z",
       "closedAt": null,
-      "comments": []
+      "comments": [
+        {
+          "author": "Blackcoin-Dev",
+          "authorAssociation": "NONE",
+          "body": "I checked the middleware question with the actual [request vectors from #166](https://github.com/thibmeu/draft-ietf-webbotauth-httpsig-protocol/blob/d1244e764e8f69facb08a3e9bf23bf79089e0d9e/draft-ietf-webbotauth-httpsig-protocol.md). After unfolding the RFC 8792 examples, I sent them over HTTP/1.1 through Apache httpd 2.4.67 with `mod_proxy_http` and its default header limits to a loopback origin. The origin compared all three signature-related field values byte for byte.\n\n| Request | Signature field value | Signature-Input field value | Origin result |\n|---|---:|---:|---|\n| ML-DSA-44 only | 3,235 bytes | 270 bytes | 204, all three fields identical |\n| Ed25519 + ML-DSA-44 | 3,332 bytes | 540 bytes | 204, all three fields identical |\n| Both, with dictionary members reversed in each field | 3,332 bytes | 540 bytes | 204, reversed order preserved |\n\nThese are field-value lengths, excluding field names and CRLF. This checks transport through one reverse proxy. The signature-verifier interoperability results belong to the separate test in #166.\n",
+          "createdAt": "2026-12-05T14:58:02Z",
+          "updatedAt": "2026-12-05T14:58:02Z"
+        }
+      ]
     },
     {
       "number": 163,
@@ -8057,7 +8065,7 @@
       "labels": [],
       "body": "Adding ML-DSA-44 test vectors, both single signature and dual signature. Implementation is currently being reviewed in https://github.com/cloudflare/web-bot-auth/pull/218\r\n\r\nI use the private key from https://www.rfc-editor.org/rfc/rfc9881.html#name-example-private-keys\r\n\r\n@sandormajor if you have an implementation you can validate these vectors on\r\n\r\nCloses #162 ",
       "createdAt": "2026-12-02T15:37:41Z",
-      "updatedAt": "2026-12-03T18:06:19Z",
+      "updatedAt": "2026-12-04T19:39:24Z",
       "baseRepository": "webbotauth/draft-ietf-webbotauth-httpsig-protocol",
       "baseRefName": "main",
       "baseRefOid": "c9bf045425cca36772c94c39dfe0837ab665fb49",
@@ -8075,6 +8083,13 @@
           "body": "Hi Thibault,\n\nI checked the vectors in this PR with an independent verifier (TypeScript on Node 24 and OpenSSL 3.5, no code shared with web-bot-auth). The single ML-DSA-44 request, the dual-signed request as given and with its two members swapped, and both signed directory responses (the ML-DSA-44 one and the dual-key one with binding0 and binding1) all verify, and the ML-DSA-44 kid matches its RFC 9964 thumbprint. With a resolver that knows only the Ed25519 key, the dual-signed request still verifies on sig1 in either order, which matches your reading of Section 5.2.2 on the list.\n\nThe ML-DSA-44 key is the RFC 9881 example key (Appendix C.1.1), and its private half is printed in that RFC. The Test and Demonstration Keys section (6.8 in -01) names the HTTP-MESSAGE-SIGNATURES example keys, so it may be worth naming this one as well once the vectors land. Verifiers that reject known test keys would then catch it.",
           "createdAt": "2026-12-03T18:06:19Z",
           "updatedAt": "2026-12-03T18:06:19Z"
+        },
+        {
+          "author": "sandormajor",
+          "authorAssociation": "CONTRIBUTOR",
+          "body": "Thanks @ParallaxGrain!\r\n\r\nCould you please test the single ML-DSA-44 request, the dual-signed request as given and with its two members swapped, and both signed directory responses (the ML-DSA-44 one and the dual-key one with binding0 and binding1) using Go with the Tink library? Please share your test implementation through a GitHub repository for reference.",
+          "createdAt": "2026-12-04T19:39:24Z",
+          "updatedAt": "2026-12-04T19:39:24Z"
         }
       ],
       "reviews": []
