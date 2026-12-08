@@ -1535,7 +1535,7 @@ draft-meunier-webbotauth-httpsig-protocol-00
 
 draft-ietf-webbotauth-httpsig-protocol-01
 
-* [Storeware](https://storeware.ai/docs/agents/standing) (TypeScript)
+* [Storeware](https://storeware.ai/docs/agents/web-bot-auth) (TypeScript)
 
 draft-meunier-web-bot-auth-architecture-03
 
