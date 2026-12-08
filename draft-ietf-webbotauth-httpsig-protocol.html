@@ -22,17 +22,17 @@ directory is served.
 <!-- Generator version information:
   xml2rfc 3.35.0
     Python 3.14.10
-    ConfigArgParse 1.10.1
+    ConfigArgParse 1.10.2
     google-i18n-address 3.1.1
     intervaltree 3.2.1
     Jinja2 3.1.6
-    lxml 6.1.1
+    lxml 6.2.1
     natsort 8.4.0
-    platformdirs 4.14.7
+    platformdirs 4.14.9
     pycountry 24.6.1
-    PyYAML 6.0.3
-    requests 2.33.1
-    wcwidth 0.9.4
+    PyYAML 6.0.4
+    requests 2.34.2
+    wcwidth 0.9.6
 -->
 <link href="draft-ietf-webbotauth-httpsig-protocol.xml" rel="alternate" type="application/rfc+xml">
 <link href="#copyright" rel="license">
@@ -1052,7 +1052,7 @@ svg {
 </tr></thead>
 <tfoot><tr>
 <td class="left">Meunier &amp; Major</td>
-<td class="center">Expires 5 June 2027</td>
+<td class="center">Expires 11 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1065,12 +1065,12 @@ svg {
 <dd class="internet-draft">draft-ietf-webbotauth-httpsig-protocol-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-12-02" class="published">2 December 2026</time>
+<time datetime="2026-12-08" class="published">8 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Standards Track</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-06-05">5 June 2027</time></dd>
+<dd class="expires"><time datetime="2027-06-11">11 June 2027</time></dd>
 <dt class="label-authors">Authors:</dt>
 <dd class="authors">
 <div class="author">
@@ -1130,7 +1130,7 @@ directory is served.<a href="#section-abstract-2" class="pilcrow">¶</a></p>
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 5 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 11 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1834,7 +1834,7 @@ requirements.<a href="#section-5.1-1" class="pilcrow">¶</a></p>
           <dd class="break"></dd>
 <dt id="section-5.2-5.5"><code>keyid</code></dt>
           <dd style="margin-left: 1.5em" id="section-5.2-5.6">
-            <p id="section-5.2-5.6.1"><span class="bcp14">MUST</span> be a base64url JWK SHA-256 Thumbprint as defined in <span><a href="https://rfc-editor.org/rfc/rfc7638#section-3.2" class="relref">Section 3.2</a> of [<a href="#JWK-THUMBPRINT" class="cite xref">JWK-THUMBPRINT</a>]</span> for RSA and EC, and in <span><a href="https://rfc-editor.org/rfc/rfc8037#appendix-A.3" class="relref">Appendix A.3</a> of [<a href="#JWK-OKP" class="cite xref">JWK-OKP</a>]</span> for ed25519.<a href="#section-5.2-5.6.1" class="pilcrow">¶</a></p>
+            <p id="section-5.2-5.6.1"><span class="bcp14">MUST</span> be a base64url JWK SHA-256 Thumbprint as defined in <span><a href="https://rfc-editor.org/rfc/rfc7638#section-3.2" class="relref">Section 3.2</a> of [<a href="#JWK-THUMBPRINT" class="cite xref">JWK-THUMBPRINT</a>]</span> for RSA and EC, in <span><a href="https://rfc-editor.org/rfc/rfc8037#appendix-A.3" class="relref">Appendix A.3</a> of [<a href="#JWK-OKP" class="cite xref">JWK-OKP</a>]</span> for ed25519, and in <span><a href="https://rfc-editor.org/rfc/rfc9964#section-6" class="relref">Section 6</a> of [<a href="#JWK-AKP" class="cite xref">JWK-AKP</a>]</span> for AKP (including ML-DSA).<a href="#section-5.2-5.6.1" class="pilcrow">¶</a></p>
 </dd>
           <dd class="break"></dd>
 <dt id="section-5.2-5.7"><code>tag</code></dt>
@@ -2763,6 +2763,10 @@ the purpose of validating signatures.<a href="#section-8.3.1-1.18.1" class="pilc
         <dd>
 <span class="refAuthor">Jones, M.</span>, <span class="refTitle">"JSON Web Key (JWK)"</span>, <span class="seriesInfo">RFC 7517</span>, <span class="seriesInfo">DOI 10.17487/RFC7517</span>, <time datetime="2015-05" class="refDate">May 2015</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc7517">https://www.rfc-editor.org/rfc/rfc7517</a>&gt;</span>. </dd>
 <dd class="break"></dd>
+<dt id="JWK-AKP">[JWK-AKP]</dt>
+        <dd>
+<span class="refAuthor">Prorock, M.</span> and <span class="refAuthor">O. Steele</span>, <span class="refTitle">"ML-DSA for JSON Object Signing and Encryption (JOSE) and CBOR Object Signing and Encryption (COSE)"</span>, <span class="seriesInfo">RFC 9964</span>, <span class="seriesInfo">DOI 10.17487/RFC9964</span>, <time datetime="2026-05" class="refDate">May 2026</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc9964">https://www.rfc-editor.org/rfc/rfc9964</a>&gt;</span>. </dd>
+<dd class="break"></dd>
 <dt id="JWK-OKP">[JWK-OKP]</dt>
         <dd>
 <span class="refAuthor">Liusvaara, I.</span>, <span class="refTitle">"CFRG Elliptic Curve Diffie-Hellman (ECDH) and Signatures in JSON Object Signing and Encryption (JOSE)"</span>, <span class="seriesInfo">RFC 8037</span>, <span class="seriesInfo">DOI 10.17487/RFC8037</span>, <time datetime="2017-01" class="refDate">January 2017</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8037">https://www.rfc-editor.org/rfc/rfc8037</a>&gt;</span>. </dd>
@@ -2968,7 +2972,7 @@ consuming it through <a href="#redistributed-key-material" class="auto internal 
 <span class="break"></span><dl class="dlParallel" id="appendix-B.1-7">
           <dt id="appendix-B.1-7.1"><code>keyid</code></dt>
           <dd style="margin-left: 1.5em" id="appendix-B.1-7.2">
-            <p id="appendix-B.1-7.2.1"><span class="bcp14">MUST</span> be a base64url JWK SHA-256 Thumbprint as defined in <span><a href="https://rfc-editor.org/rfc/rfc7638#section-3.2" class="relref">Section 3.2</a> of [<a href="#JWK-THUMBPRINT" class="cite xref">JWK-THUMBPRINT</a>]</span> for RSA and EC, and in <span><a href="https://rfc-editor.org/rfc/rfc8037#appendix-A.3" class="relref">Appendix A.3</a> of [<a href="#JWK-OKP" class="cite xref">JWK-OKP</a>]</span> for ed25519.<a href="#appendix-B.1-7.2.1" class="pilcrow">¶</a></p>
+            <p id="appendix-B.1-7.2.1"><span class="bcp14">MUST</span> be a base64url JWK SHA-256 Thumbprint as defined in <span><a href="https://rfc-editor.org/rfc/rfc7638#section-3.2" class="relref">Section 3.2</a> of [<a href="#JWK-THUMBPRINT" class="cite xref">JWK-THUMBPRINT</a>]</span> for RSA and EC, in <span><a href="https://rfc-editor.org/rfc/rfc8037#appendix-A.3" class="relref">Appendix A.3</a> of [<a href="#JWK-OKP" class="cite xref">JWK-OKP</a>]</span> for ed25519, and in <span><a href="https://rfc-editor.org/rfc/rfc9964#section-6" class="relref">Section 6</a> of [<a href="#JWK-AKP" class="cite xref">JWK-AKP</a>]</span> for AKP (including ML-DSA).<a href="#appendix-B.1-7.2.1" class="pilcrow">¶</a></p>
 </dd>
           <dd class="break"></dd>
 <dt id="appendix-B.1-7.3"><code>tag</code></dt>

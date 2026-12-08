@@ -5,8 +5,8 @@
 Web Bot Auth                                                  T. Meunier
 Internet-Draft                                                Cloudflare
 Intended status: Standards Track                                S. Major
-Expires: 5 June 2027                                              Google
-                                                         2 December 2026
+Expires: 11 June 2027                                             Google
+                                                         8 December 2026
 
 
              HTTP Message Signatures for automated traffic
@@ -56,7 +56,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 5 June 2027.
+   This Internet-Draft will expire on 11 June 2027.
 
 Copyright Notice
 
@@ -440,8 +440,9 @@ Table of Contents
       created.
 
    keyid  MUST be a base64url JWK SHA-256 Thumbprint as defined in
-      Section 3.2 of [JWK-THUMBPRINT] for RSA and EC, and in
-      Appendix A.3 of [JWK-OKP] for ed25519.
+      Section 3.2 of [JWK-THUMBPRINT] for RSA and EC, in Appendix A.3 of
+      [JWK-OKP] for ed25519, and in Section 6 of [JWK-AKP] for AKP
+      (including ML-DSA).
 
    tag  MUST be web-bot-auth
 
@@ -1125,6 +1126,11 @@ Signature-Agent: sig="https://signer.example.com/.well-known/http-message-signat
               DOI 10.17487/RFC7517, May 2015,
               <https://www.rfc-editor.org/rfc/rfc7517>.
 
+   [JWK-AKP]  Prorock, M. and O. Steele, "ML-DSA for JSON Object Signing
+              and Encryption (JOSE) and CBOR Object Signing and
+              Encryption (COSE)", RFC 9964, DOI 10.17487/RFC9964, May
+              2026, <https://www.rfc-editor.org/rfc/rfc9964>.
+
    [JWK-OKP]  Liusvaara, I., "CFRG Elliptic Curve Diffie-Hellman (ECDH)
               and Signatures in JSON Object Signing and Encryption
               (JOSE)", RFC 8037, DOI 10.17487/RFC8037, January 2017,
@@ -1292,8 +1298,9 @@ B.1.  Possession Proof on the Directory Response
    verifier consuming it through Section 5.5.3.
 
    keyid  MUST be a base64url JWK SHA-256 Thumbprint as defined in
-      Section 3.2 of [JWK-THUMBPRINT] for RSA and EC, and in
-      Appendix A.3 of [JWK-OKP] for ed25519.
+      Section 3.2 of [JWK-THUMBPRINT] for RSA and EC, in Appendix A.3 of
+      [JWK-OKP] for ed25519, and in Section 6 of [JWK-AKP] for AKP
+      (including ML-DSA).
 
    tag  MUST be http-message-signatures-directory
 
