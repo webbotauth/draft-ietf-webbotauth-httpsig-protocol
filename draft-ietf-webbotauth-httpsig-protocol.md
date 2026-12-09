@@ -1509,6 +1509,10 @@ draft-meunier-webbotauth-httpsig-protocol-00
 
 * [Rust binaries](https://github.com/cloudflare/web-bot-auth) (Rust)
 
+draft-ietf-webbotauth-httpsig-protocol-01
+
+* [PHP signer and key directory](https://github.com/Enfiladeguide/web-bot-auth-php) (PHP)
+
 draft-meunier-web-bot-auth-architecture-03
 
 * [Puppeteer script](https://github.com/stytchauth/web-bot-auth-example) (JavaScript)
