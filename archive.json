@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-06T06:18:30.875066+00:00",
+  "timestamp": "2026-12-10T13:28:51.816685+00:00",
   "repo": "webbotauth/draft-ietf-webbotauth-httpsig-protocol",
   "labels": [
     {
@@ -2946,15 +2946,15 @@
       "id": "I_kwDOOXJyWM8AAAABiXl1pg",
       "title": "Add ML-DSA-44 for JWK thumbprint generation",
       "url": "https://github.com/webbotauth/draft-ietf-webbotauth-httpsig-protocol/issues/161",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "thibmeu",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
       "body": "ml-dsa-* have been [allocated by IANA](https://www.iana.org/assignments/http-message-signature/http-message-signature.xhtml) as valid HTTP Message Signature algorithm (with a definition).\n\nWe should point to the document that defines how a JWK is computed for these signature schemes.",
       "createdAt": "2026-11-25T09:31:56Z",
-      "updatedAt": "2026-12-02T09:12:28Z",
-      "closedAt": null,
+      "updatedAt": "2026-12-08T20:12:06Z",
+      "closedAt": "2026-12-08T20:12:06Z",
       "comments": [
         {
           "author": "thibmeu",
@@ -2977,17 +2977,9 @@
       "labels": [],
       "body": "We shohuld evaluate ML_DSA-44 as a possible algorithm for WBA writh HTTP Sig. While generating vectors seems rather straightforward, there are some considerations\n\n1. What are the signing/verification performance, purely locally (not network considerations)\n2. How does the increased signature size interact with existing implementaiton/middleware. I suspect that will work on most implementations, but we need to at least have some brief look into this\n3. How does having two keys in a directory, and two signatures play together. Some implementations might break where they should not. In addition to example with solely ml-dsa-44, we should have one with both ed25519 and ml-dsa-44",
       "createdAt": "2026-11-25T09:35:52Z",
-      "updatedAt": "2026-12-05T14:58:02Z",
+      "updatedAt": "2026-12-08T13:54:56Z",
       "closedAt": null,
-      "comments": [
-        {
-          "author": "Blackcoin-Dev",
-          "authorAssociation": "NONE",
-          "body": "I checked the middleware question with the actual [request vectors from #166](https://github.com/thibmeu/draft-ietf-webbotauth-httpsig-protocol/blob/d1244e764e8f69facb08a3e9bf23bf79089e0d9e/draft-ietf-webbotauth-httpsig-protocol.md). After unfolding the RFC 8792 examples, I sent them over HTTP/1.1 through Apache httpd 2.4.67 with `mod_proxy_http` and its default header limits to a loopback origin. The origin compared all three signature-related field values byte for byte.\n\n| Request | Signature field value | Signature-Input field value | Origin result |\n|---|---:|---:|---|\n| ML-DSA-44 only | 3,235 bytes | 270 bytes | 204, all three fields identical |\n| Ed25519 + ML-DSA-44 | 3,332 bytes | 540 bytes | 204, all three fields identical |\n| Both, with dictionary members reversed in each field | 3,332 bytes | 540 bytes | 204, reversed order preserved |\n\nThese are field-value lengths, excluding field names and CRLF. This checks transport through one reverse proxy. The signature-verifier interoperability results belong to the separate test in #166.\n",
-          "createdAt": "2026-12-05T14:58:02Z",
-          "updatedAt": "2026-12-05T14:58:02Z"
-        }
-      ]
+      "comments": []
     },
     {
       "number": 163,
@@ -3012,6 +3004,22 @@
           "updatedAt": "2026-11-30T15:20:56Z"
         }
       ]
+    },
+    {
+      "number": 169,
+      "id": "I_kwDOOXJyWM8AAAABmdvcvg",
+      "title": "Greasing recommendations",
+      "url": "https://github.com/webbotauth/draft-ietf-webbotauth-httpsig-protocol/issues/169",
+      "state": "OPEN",
+      "author": "thibmeu",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "As part of #162 , one of the challenge we see is that there is potential ossification of WBA deployment stack: older Signature-Agent, specific algorithm support, one signature at most.\n\nWe should consider guidance from the IAB on [Grease and Variability](https://datatracker.ietf.org/doc/html/draft-iab-protocol-greasing-02).",
+      "createdAt": "2026-12-08T16:53:25Z",
+      "updatedAt": "2026-12-08T16:53:25Z",
+      "closedAt": null,
+      "comments": []
     }
   ],
   "pulls": [
@@ -7986,7 +7994,7 @@
       "id": "PR_kwDOOXJyWM8AAAABTfynNA",
       "title": "[protocol] reference RFC 9964 for AKP/ML-DSA JWK thumbprints",
       "url": "https://github.com/webbotauth/draft-ietf-webbotauth-httpsig-protocol/pull/164",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "thibmeu",
       "authorAssociation": "COLLABORATOR",
       "assignees": [
@@ -7997,17 +8005,19 @@
       ],
       "body": "Fixes #161.\n\n@loganaden moving forward with ML-DSA here.\n\n@sandormajor for review",
       "createdAt": "2026-12-02T09:12:26Z",
-      "updatedAt": "2026-12-02T14:53:07Z",
+      "updatedAt": "2026-12-08T20:12:12Z",
       "baseRepository": "webbotauth/draft-ietf-webbotauth-httpsig-protocol",
       "baseRefName": "main",
       "baseRefOid": "441a465dc1842354b56a23de95972419111a4bab",
       "headRepository": "thibmeu/draft-ietf-webbotauth-httpsig-protocol",
       "headRefName": "issue-161-akp-thumbprint",
       "headRefOid": "800a44600fdd910753c7d17d8f52b74d18777ce1",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
+      "closedAt": "2026-12-08T20:12:05Z",
+      "mergedAt": "2026-12-08T20:12:05Z",
+      "mergedBy": "thibmeu",
+      "mergeCommit": {
+        "oid": "4c3dd9a5b905dbebec8514f76b6f770e12139977"
+      },
       "comments": [],
       "reviews": [
         {
@@ -8021,6 +8031,19 @@
           "body": "",
           "createdAt": "2026-12-02T14:53:07Z",
           "updatedAt": "2026-12-02T14:53:07Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOOXJyWM8AAAABdHLaWA",
+          "commit": {
+            "abbreviatedOid": "800a446"
+          },
+          "author": "sandormajor",
+          "authorAssociation": "CONTRIBUTOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-08T20:11:07Z",
+          "updatedAt": "2026-12-08T20:11:07Z",
           "comments": []
         }
       ]
@@ -8065,7 +8088,7 @@
       "labels": [],
       "body": "Adding ML-DSA-44 test vectors, both single signature and dual signature. Implementation is currently being reviewed in https://github.com/cloudflare/web-bot-auth/pull/218\r\n\r\nI use the private key from https://www.rfc-editor.org/rfc/rfc9881.html#name-example-private-keys\r\n\r\n@sandormajor if you have an implementation you can validate these vectors on\r\n\r\nCloses #162 ",
       "createdAt": "2026-12-02T15:37:41Z",
-      "updatedAt": "2026-12-04T19:39:24Z",
+      "updatedAt": "2026-12-08T20:12:01Z",
       "baseRepository": "webbotauth/draft-ietf-webbotauth-httpsig-protocol",
       "baseRefName": "main",
       "baseRefOid": "c9bf045425cca36772c94c39dfe0837ab665fb49",
@@ -8090,9 +8113,30 @@
           "body": "Thanks @ParallaxGrain!\r\n\r\nCould you please test the single ML-DSA-44 request, the dual-signed request as given and with its two members swapped, and both signed directory responses (the ML-DSA-44 one and the dual-key one with binding0 and binding1) using Go with the Tink library? Please share your test implementation through a GitHub repository for reference.",
           "createdAt": "2026-12-04T19:39:24Z",
           "updatedAt": "2026-12-04T19:39:24Z"
+        },
+        {
+          "author": "ParallaxGrain",
+          "authorAssociation": "NONE",
+          "body": "Hi Sandor,\n\nHere it is: https://github.com/ParallaxGrain/webbotauth-mldsa44-tink-check\n\nIt is a small Go program (Go 1.27.4, tink-go v2.9.0). It reads the vectors from the draft text at this PR's head (d1244e7), unfolds the RFC 8792 wrapping, rebuilds each signature base and verifies it with Tink's `signature/ed25519` and `signature/mldsa` (ML-DSA-44, no output prefix, empty context). Everything you listed passes:\n\n- the single ML-DSA-44 request;\n- the dual-signed request as given and with the members of `Signature-Agent`, `Signature-Input` and `Signature` swapped, both signatures in each case; with only the Ed25519 key loaded, `sig1` still verifies in either order and `sig2` has no key;\n- both signed directory responses: `Content-Digest` matches each body, `binding0` verifies in the ML-DSA-44 one, and `binding0` (Ed25519) and `binding1` (ML-DSA-44) verify in the dual-key one.\n\nWhere the draft prints a signature base, the rebuilt one matches it byte for byte, and each `kid` equals its JWK thumbprint (RFC 7638 for Ed25519, RFC 9964 Section 6 for ML-DSA-44). As controls, a flipped bit in each signature, a different `@authority` and a changed `Signature-Agent` member are all rejected. `go run .` reproduces the run.",
+          "createdAt": "2026-12-08T10:53:59Z",
+          "updatedAt": "2026-12-08T10:53:59Z"
         }
       ],
-      "reviews": []
+      "reviews": [
+        {
+          "id": "PRR_kwDOOXJyWM8AAAABdHMPFQ",
+          "commit": {
+            "abbreviatedOid": "d1244e7"
+          },
+          "author": "sandormajor",
+          "authorAssociation": "CONTRIBUTOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-08T20:12:01Z",
+          "updatedAt": "2026-12-08T20:12:01Z",
+          "comments": []
+        }
+      ]
     },
     {
       "number": 167,
