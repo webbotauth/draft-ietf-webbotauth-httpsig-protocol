@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-10T13:28:51.816685+00:00",
+  "timestamp": "2026-12-15T18:45:43.100800+00:00",
   "repo": "webbotauth/draft-ietf-webbotauth-httpsig-protocol",
   "labels": [
     {
@@ -2888,7 +2888,7 @@
       "labels": [],
       "body": "-01 \u00a75.5 says \"The URL the verifier resolved is the identifier, with any query discarded. The verifier fetches the member value as sent, so the query is dropped from the identifier and not from the request.\"\n\nSo a verifier that caches per identifier stores the result of fetching `https://a.example/jwks?x=1` under `https://a.example/jwks`, the same entry every other spelling of that identifier reads. A client chooses the query. It needs no key for that identifier, because key material is fetched before the signature can be checked (\u00a75.4). If the directory host answers some query differently, two things follow:\n\n- A 200 with a different key set is evidence under \u00a76.10. Under \u00a74.4 the newer pair wins \"including when it omits a key that older resolution included\". The operator's real keys stop verifying everywhere that cache is shared, until the next refresh, and the client can repeat it.\n- An error is not evidence (\u00a76.10). With nothing cached, though, the identifier stays unresolved for the negative-cache period (C.5), and the client can repeat that too.\n\nWhile implementing -01 we closed this by fetching the identifier itself, so the query is never sent. That keeps \u00a75.5's stated aim, one identifier per key set, and adds no new identifiers. If the WG prefers to keep fetch-as-sent, a Security Considerations sentence would help: a response fetched under a spelling other than the identifier itself must not replace the cached key set for that identifier.\n\nHappy to send a PR for either wording.",
       "createdAt": "2026-11-03T20:33:32Z",
-      "updatedAt": "2026-11-21T09:22:22Z",
+      "updatedAt": "2026-12-15T13:50:26Z",
       "closedAt": null,
       "comments": [
         {
@@ -2900,10 +2900,17 @@
         },
         {
           "author": "frostyhand",
-          "authorAssociation": "NONE",
+          "authorAssociation": "CONTRIBUTOR",
           "body": "+1 to fetching the identifier itself. Data point from implementing draft 01 in Storeware: we fetched the member value as sent and cached per spelling, which avoids the cross-spelling eviction described here. But attribution still crossed spellings, because a key set fetched at `?x=1` earned standing for the identifier without the query. Fetching the identifier closes both, and that is what we now ship.\n",
           "createdAt": "2026-11-21T09:22:22Z",
           "updatedAt": "2026-11-21T09:22:22Z"
+        },
+        {
+          "author": "giladHaimov",
+          "authorAssociation": "NONE",
+          "body": "One more vote for fetching the identifier itself \u2014 and exact wording, since the thread has agreement from two implementers but no text yet.\n\nThe damage lands in two places the draft already specifies. In \"What the URL Endorses\", a newer resolution replaces the cached pair \"including when it omits a key that older resolution included\", and a 200 fetched under a client-chosen spelling counts as that newer resolution. And under \"Negative Caching and Retry\", a failed first fetch can be cached against the identifier for up to five minutes, repeatably. In both cases the client needs no key of its own, because key material is fetched before the signature can be checked.\n\nSuggested replacement for the paragraph in \"Key Distribution and Discovery\":\n\n> The URL the verifier resolved is the identifier, with any query discarded. The verifier fetches the identifier itself, so the query is dropped from both the identifier and the request. Otherwise one key set would yield an identifier per spelling, and an Agent could mint them at will. Fetching a spelling the client chose would also let that client pick which response is cached under the identifier, and a client needs no key to make that choice, because key material is fetched before the signature can be checked.\n\nOne consequence this makes explicit: the key set served at the identifier is the only one that counts. A directory whose response varies with the query is already ambiguous under the current text \u2014 whichever spelling was fetched last wins \u2014 so dropping the query from the request makes the bare URL the single source deliberately, not by accident.\n\nIf the group prefers to keep fetching the value as sent, the fallback sentence for Security Considerations:\n\n> A response fetched under a spelling other than the identifier itself MUST NOT replace the key set cached for that identifier, and a failed fetch under such a spelling MUST NOT be negatively cached against the identifier.\n\nI can turn either version into a PR if the editors want one.",
+          "createdAt": "2026-12-15T13:50:26Z",
+          "updatedAt": "2026-12-15T13:50:26Z"
         }
       ]
     },
@@ -3017,9 +3024,17 @@
       "labels": [],
       "body": "As part of #162 , one of the challenge we see is that there is potential ossification of WBA deployment stack: older Signature-Agent, specific algorithm support, one signature at most.\n\nWe should consider guidance from the IAB on [Grease and Variability](https://datatracker.ietf.org/doc/html/draft-iab-protocol-greasing-02).",
       "createdAt": "2026-12-08T16:53:25Z",
-      "updatedAt": "2026-12-08T16:53:25Z",
+      "updatedAt": "2026-12-14T04:10:28Z",
       "closedAt": null,
-      "comments": []
+      "comments": [
+        {
+          "author": "frostyhand",
+          "authorAssociation": "CONTRIBUTOR",
+          "body": "+1. I have some data on this from the interop round I ran on 4 December against the 15 implementations in the Implementations appendix ([findings](https://github.com/frostyhand/webbotauth-conformance/blob/main/results/2026-12/FINDINGS.md)), and from running the dual-signed request in #166 through the verifiers I could get working. All three things you list have already happened somewhere.\n\n**Older Signature-Agent.** The draft says a verifier MUST ignore a member that carries parameters. `web-bot-auth` 0.2.0, the latest npm release until 9 December, did not (case S08). On the signer side, the Guzzle middleware still sends `;type=jwks_uri` members from draft-meunier-02, so Cloudflare's live verifier rejects its requests. The Stytch Puppeteer example sends the String form, and so did Linzer's integration spec until 0.8.2. Variability is ossifying in the other direction too: two listed clients send a bare origin and depend on the demo verifier trying the well-known path when the path is `/`, which the draft does not describe.\n\n**Specific algorithms.** Each of the four verifier libraries I tested is set up for its algorithms in advance (an allow list, or one verifier object per algorithm). Turning on ML-DSA-44 means a library upgrade plus a config change, not just a new key in the directory.\n\n**One signature at most.** With only the Ed25519 key, three of the four verifier libraries failed the #166 dual-signed request: `web-bot-auth` 0.2.0 wanted an explicit label, the Rust crate failed when the ML-DSA-44 signature came first, and Python `http-message-signatures` 3.1.0 rejected it. The draft text was already fine here (validate each signature on its own; step 5 lets a verifier discard a signature whose `keyid` it does not know). The bug only showed up because someone sent a second signature. It is fixed in `web-bot-auth` 0.3.0 and crate 0.9.0 (cloudflare/web-bot-auth#224), but that is the argument for greasing: the text was right and nothing was exercising it.\n\nMapping that to draft-iab-protocol-greasing, here are some places a signer could grease without new registries:\n\n1. **A second signature nobody can verify.** A signer occasionally adds a `web-bot-auth` signature whose `keyid` is in no directory, under a random label, at a random position among the members. That exercises multiple signatures, label choice and member order all at once (sections 2.3 and 3). One question: section 2.4 says grease only works where ignoring unknown values is the default. Step 5 is a MAY today, so a verifier that rejects the whole request for an unknown `keyid` would still conform. Is the MAY enough, or should the text say that an unverifiable signature does not by itself make the request fail when another signature verifies?\n2. **Extra Signature-Agent members.** The draft says each signer provides a member for its label. It does not say what a verifier does with a member that no signature is keyed to. A signer could send one with a random key, and the text could say such members are ignored. The parameter rule is a different case: signers MUST NOT send parameters, so nothing compliant ever exercises the MUST ignore. 0.2.0 shows what happens to a rule like that.\n3. **Directory keys.** A directory could occasionally list a JWK with an unrecognised `kty` or `alg`. RFC 7517 Section 5 already says implementations SHOULD ignore those. A pointer to that in Directory Format would help, since a parser that fails the whole set on one unknown key type breaks as soon as a directory lists an AKP key next to its Ed25519 one.\n\nBefore any of this turns into text, I can add these grease cases to the conformance suite and rerun all 15 implementations. Then the group would have numbers on what a greased request breaks today, which is roughly the measurement step section 2.3 suggests. Happy to do that if it helps.\n",
+          "createdAt": "2026-12-14T04:10:28Z",
+          "updatedAt": "2026-12-14T04:10:28Z"
+        }
+      ]
     }
   ],
   "pulls": [
