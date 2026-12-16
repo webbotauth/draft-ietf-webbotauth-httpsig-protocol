@@ -839,7 +839,7 @@ requests and can request a signature as described in
 Verifying a signature establishes the signer's identifier ({{trust-model}}), not
 authorization to perform the requested action. Verifiers and downstream access
 control MUST NOT treat a valid signature as authorization, delegation, or
-consent; any such determination is outside this protocol (see also
+consent. Any such determination is outside this protocol (see also
 {{multiple-signatures}}).
 
 A verification result holds only as of the key set the verifier used. A later
