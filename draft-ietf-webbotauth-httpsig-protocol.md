@@ -44,6 +44,8 @@ normative:
   JWK-AKP: RFC9964
   JWK-OKP: RFC8037
   JWK-THUMBPRINT: RFC7638
+  PROBLEM: RFC9457
+  PROBLEM-HEADER: I-D.draft-nottingham-problem-header
   STRUCTURED-HEADERS: RFC9651
   URI: RFC3986
   WellKnownURIs:
@@ -549,6 +551,54 @@ that provides a key it learned from another, and attribute that request to the U
 asserted. The party whose URL is asserted cannot detect or stop this: its own
 directory is never fetched, so no rotation or removal has any effect.
 
+## Reporting Verification Errors {#reporting-verification-errors}
+
+When an Origin refuses a request because Web Bot Auth signature verification
+failed, it SHOULD report the reason using the `Problem-Details` HTTP header
+field ({{PROBLEM-HEADER}}) with one of the problem types registered in
+{{iana-problem-types}}. The same problem details object MAY also be carried as
+`application/problem+json` content ({{PROBLEM}}).
+
+The following problem types are defined:
+
+`https://iana.org/assignments/http-problem-types#signature-invalid`
+: The signature could not be verified: the signature fields are malformed, a
+  required component or parameter is missing, the algorithm is unsupported, or
+  the cryptographic signature does not verify.
+
+`https://iana.org/assignments/http-problem-types#signature-expired`
+: The signature is outside its validity window: `expires` has passed, `created`
+  is outside the verifier's allowed clock-skew window, or the signature
+  lifetime exceeds the verifier's policy.
+
+`https://iana.org/assignments/http-problem-types#signature-key-unknown`
+: The verifier has no usable key to verify the signature, whether because the
+  key is absent from the directory or because the directory could not be
+  obtained.
+
+These problem types are header-compatible ({{Section 3 of PROBLEM-HEADER}}) and
+define one OPTIONAL extension member:
+
+`label`
+: A String ({{Section 3.3.3 of STRUCTURED-HEADERS}}) naming the signature label
+  in `Signature-Input` and `Signature` to which the error applies.
+
+~~~
+NOTE: '\' line wrapping per RFC 8792
+
+HTTP/1.1 403 Forbidden
+Cache-Control: no-store
+Problem-Details: type="https://iana.org/assignments/http-problem-\
+  types#signature-key-unknown", title=%"Signature Key Unknown", \
+  label="sig1"
+~~~
+
+Verifiers SHOULD NOT distinguish directory fetch failures from missing keys in
+error responses; reporting both as `signature-key-unknown` avoids exposing
+verifier reachability or cache state. Verifiers SHOULD NOT use these problem
+types when refusing a request whose signature verified, as acceptance remains a
+separate policy decision.
+
 ## Key Distribution and Discovery {#key-distribution-and-discovery}
 
 This section describes how a verifier resolves a `Signature-Agent` URL to key
@@ -867,6 +917,17 @@ Protocol (HTTP) Field Name Registry" ({{Section 16.3 of HTTP}}):
 | Field Name | Status | Structured Type | Reference | Comments |
 | :--- | :--- | :--- | :--- | :--- |
 | `Signature-Agent` | permanent | Dictionary | {{signature-agent}} of this document | None |
+
+## HTTP Problem Types Registration {#iana-problem-types}
+
+IANA is requested to register the following entries in the "HTTP Problem Types"
+registry ({{Section 4.2 of PROBLEM}}):
+
+| Type URI | Title | Recommended HTTP Status Code | Reference |
+| :--- | :--- | :--- | :--- |
+| `https://iana.org/assignments/http-problem-types#signature-invalid` | Signature Invalid | 401, 403 | {{reporting-verification-errors}} of this document |
+| `https://iana.org/assignments/http-problem-types#signature-expired` | Signature Expired | 401, 403 | {{reporting-verification-errors}} of this document |
+| `https://iana.org/assignments/http-problem-types#signature-key-unknown` | Signature Key Unknown | 401, 403 | {{reporting-verification-errors}} of this document |
 
 ## Well-Known 'http-message-signatures-directory' URI {#wkuri-reg}
 
