@@ -564,9 +564,12 @@ status code. A verifier MUST treat all other HTTP status codes as discovery
 failures and MUST NOT automatically follow HTTP redirects.
 
 The URL the verifier resolved is the identifier, with any query discarded. The
-verifier fetches the member value as sent, so the query is dropped from the
-identifier and not from the request. Otherwise one key set would yield an
-identifier per spelling, and an Agent could mint them at will.
+verifier fetches the identifier itself, so the query is dropped from both the
+identifier and the request. Otherwise one key set would yield an identifier per
+spelling, and an Agent could mint them at will. Fetching a client-chosen query
+would also let an unauthenticated client influence which response is cached
+under the identifier, because key material is fetched before the signature can
+be verified.
 
 Identifiers are compared after normalization as described in
 {{Section 6.2.2 of URI}} and {{Section 6.2.3 of URI}}. Two identifiers are the
