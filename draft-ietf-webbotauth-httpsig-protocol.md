@@ -834,6 +834,19 @@ or whether it is evading identification. Origins decide how to handle unsigned
 requests and can request a signature as described in
 {{requesting-message-signature}}.
 
+## Verification Is Not Authorization {#verification-is-not-authorization}
+
+Verifying a signature establishes the signer's identifier ({{trust-model}}), not
+authorization to perform the requested action. Verifiers and downstream access
+control MUST NOT treat a valid signature as authorization, delegation, or
+consent; any such determination is outside this protocol (see also
+{{multiple-signatures}}).
+
+A verification result holds only as of the key set the verifier used. A later
+read of the directory does not re-establish it, and cannot distinguish a key
+removed after compromise from one removed during routine rotation
+({{key-rotation}}).
+
 # Privacy Considerations {#privacy-considerations}
 
 ## Identification and Correlation
