@@ -5,8 +5,8 @@
 Web Bot Auth                                                  T. Meunier
 Internet-Draft                                                Cloudflare
 Intended status: Standards Track                                S. Major
-Expires: 11 June 2027                                             Google
-                                                         8 December 2026
+Expires: 19 June 2027                                             Google
+                                                        16 December 2026
 
 
              HTTP Message Signatures for automated traffic
@@ -56,7 +56,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 11 June 2027.
+   This Internet-Draft will expire on 19 June 2027.
 
 Copyright Notice
 
@@ -1817,7 +1817,8 @@ F.2.  Servers
 
    draft-ietf-webbotauth-httpsig-protocol-01
 
-   *  Storeware (https://storeware.ai/docs/agents/standing) (TypeScript)
+   *  Storeware (https://storeware.ai/docs/agents/web-bot-auth)
+      (TypeScript)
 
    draft-meunier-web-bot-auth-architecture-03
 
