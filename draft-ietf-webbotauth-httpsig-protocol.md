@@ -594,7 +594,7 @@ Problem-Details: type="https://iana.org/assignments/http-problem-\
 ~~~
 
 Verifiers SHOULD NOT distinguish directory fetch failures from missing keys in
-error responses; reporting both as `signature-key-unknown` avoids exposing
+error responses. Reporting both as `signature-key-unknown` avoids exposing
 verifier reachability or cache state. Verifiers SHOULD NOT use these problem
 types when refusing a request whose signature verified, as acceptance remains a
 separate policy decision.
