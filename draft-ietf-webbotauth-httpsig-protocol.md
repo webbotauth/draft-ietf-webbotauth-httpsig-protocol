@@ -52,6 +52,7 @@ normative:
 
 
 informative:
+  CENTRALIZATION: RFC9518
   HPACK: RFC7541
   HTTP-BEST-PRACTICES: RFC9205
   OAUTH-BEARER: RFC6750
@@ -853,6 +854,17 @@ keys or metadata expose more about the signing service than verification
 requires. Verifiers fetching a directory also reveal something about their
 verification patterns, so directory servers should avoid logging personally
 identifiable information from directory requests.
+
+## Centralization and Exclusion Risks {#centralization-risks}
+
+Requiring cryptographic identification for automated traffic introduces
+centralization and consolidation risks as described in {{CENTRALIZATION}},
+including power imbalance, limits on innovation, constraints on competition,
+and self-reinforcement. Origins that accept only large or pre-registered
+signers can exclude new entrants, independent researchers, and public-interest
+crawlers that cannot easily establish reputation or operate key infrastructure.
+Origins should avoid making signed identification a prerequisite for general
+access where unauthenticated access is feasible.
 
 
 # IANA Considerations
