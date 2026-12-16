@@ -443,13 +443,15 @@ no additional nonce requirements.
 
 ### Additional Headers
 
-Agents MAY include additional components, such as specific HTTP headers, in the signature.
-This can be prompted by the origin requesting additional headers, as described in {{requesting-message-signature}},
-or initiated by the agent to provide more information within the signature scope.
-For example, an agent might include an HTTP header expressing its intent and sign it.
+Agents MAY include additional components, such as specific HTTP headers, in the
+signature at their own initiative to provide more information within the
+signature scope. For example, an agent might include an HTTP header expressing
+its intent and sign it.
 
-Origins MAY ignore certain headers at their own discretion,
-and request a new signature, as described in {{requesting-message-signature}}.
+Origins MAY ignore additional covered headers they do not use, and MUST NOT
+require signers to cover components beyond the minimal baseline defined in
+{{generating-http-message-signature}} and {{signature-agent}} unless agreed
+out of band.
 
 ### Sending a Request {#sending-request}
 
@@ -498,38 +500,20 @@ first request rather than before it. Later requests verify from cache
 ~~~
 {: title="Key resolution follows the first request"}
 
-## Requesting a Message Signature {#requesting-message-signature}
+## Refusing Requests {#refusing-requests}
 
-An Origin that expects a signature SHOULD request one from clients that did not
-provide it, using the `Accept-Signature` field defined in
-{{Section 5 of HTTP-MESSAGE-SIGNATURES}}.
-If an Agent signs in response, the signature MUST satisfy the requirements in
-{{generating-http-message-signature}}. The Origin MAY
-request additional parameters defined by {{HTTP-MESSAGE-SIGNATURES}}, including
-`nonce`.
-
-Signature requests MUST be consistent with the requirements in
-{{generating-http-message-signature}}. Agents MAY ignore
-signature requests that do not fit their signing policy, as described in
-{{Section 5.2 of HTTP-MESSAGE-SIGNATURES}}.
+This document does not define an in-band mechanism for Origins to signal
+signature support or to negotiate additional covered components beyond the
+baseline in {{generating-http-message-signature}} and {{signature-agent}}.
 
 An Origin can refuse requests without valid signatures using an appropriate HTTP
-status code, usually 403 (Forbidden) ({{Section 15.5.4 of HTTP}}). The Origin
-SHOULD include `Accept-Signature` in that response to indicate its signature
-requirements. A valid signature does not guarantee that the request will be
-accepted; acceptance remains subject to the Origin's policy.
-
-An Origin can also accept a request without a valid signature and send
-`Accept-Signature` in the successful response to indicate that a signed request
-would receive different treatment.
-
-Origins that do not send `Accept-Signature` in either case SHOULD NOT rely on
-clients sending signatures unless the parties have a private arrangement. Such
-arrangements need to specify when and how signatures are sent.
+status code, usually 403 (Forbidden) ({{Section 15.5.4 of HTTP}}). A valid
+signature does not guarantee that the request will be accepted; acceptance
+remains subject to the Origin's policy.
 
 An Origin that detects a signature or nonce has been used more often than its
-policy permits MAY request a new signature and respond with 429 Too Many
-Requests as defined in {{Section 4 of HTTP-MORE-STATUS-CODE}}.
+policy permits MAY respond with 429 Too Many Requests as defined in
+{{Section 4 of HTTP-MORE-STATUS-CODE}}.
 
 ## Validating Message Signature
 
@@ -832,8 +816,7 @@ verifier whose cache expires in the same window.
 
 An unsigned request does not establish whether the sender is human or automated,
 or whether it is evading identification. Origins decide how to handle unsigned
-requests and can request a signature as described in
-{{requesting-message-signature}}.
+requests ({{refusing-requests}}).
 
 ## Verification Is Not Authorization {#verification-is-not-authorization}
 
@@ -1185,10 +1168,11 @@ faster revocation is publishing more often, not signing shorter.
 
 ## Signing Conditionally
 
-Agents can sign every request or sign only when an origin requests a signature
-({{requesting-message-signature}}). Conditional signing adds a round trip when
-the origin requires a signature. Non-idempotent requests cannot be automatically
-retried without additional protocol mechanisms; see {{Section 9.2.2 of HTTP}}.
+Agents can sign every request or sign conditionally based on local policy or
+prior refusals ({{refusing-requests}}). Conditional signing adds a round trip
+when the origin requires a signature. Non-idempotent requests cannot be
+automatically retried without additional protocol mechanisms; see
+{{Section 9.2.2 of HTTP}}.
 
 ## Rollout and Fallback
 
