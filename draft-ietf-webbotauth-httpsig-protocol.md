@@ -508,7 +508,7 @@ baseline in {{generating-http-message-signature}} and {{signature-agent}}.
 
 An Origin can refuse requests without valid signatures using an appropriate HTTP
 status code, usually 403 (Forbidden) ({{Section 15.5.4 of HTTP}}). A valid
-signature does not guarantee that the request will be accepted; acceptance
+signature does not guarantee that the request will be accepted. Acceptance
 remains subject to the Origin's policy.
 
 An Origin that detects a signature or nonce has been used more often than its
@@ -1156,7 +1156,7 @@ faster revocation is publishing more often, not signing shorter.
 Agents can sign every request or sign conditionally based on local policy or
 prior refusals ({{refusing-requests}}). Conditional signing adds a round trip
 when the origin requires a signature. Non-idempotent requests cannot be
-automatically retried without additional protocol mechanisms; see
+automatically retried without additional protocol mechanisms. See
 {{Section 9.2.2 of HTTP}}.
 
 ## Rollout and Fallback
