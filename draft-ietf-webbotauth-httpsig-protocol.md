@@ -52,6 +52,7 @@ normative:
 
 
 informative:
+  GREASING: I-D.draft-iab-protocol-greasing
   HPACK: RFC7541
   HTTP-BEST-PRACTICES: RFC9205
   OAUTH-BEARER: RFC6750
@@ -380,8 +381,8 @@ buffer request bodies it would otherwise stream.
 {{Section 3.2 of STRUCTURED-HEADERS}}. Its member values MUST be String Items
 that contain an absolute {{URI}}, whose scheme MUST be `https`. Dictionary
 members MUST NOT carry parameters. A verifier MUST ignore a member that carries
-parameters. If dictionary values are not valid URIs, the entire header field
-MAY be ignored.
+parameters, and MUST ignore any member that is not referenced by a signature. If
+dictionary values are not valid URIs, the entire header field MAY be ignored.
 
 Earlier versions of this protocol defined `Signature-Agent` as a bare String,
 and deployments still send it ({{example-legacy}}). A verifier MAY accept that
@@ -1204,6 +1205,20 @@ Key directories contain public key material. If browser-based verifiers need to
 fetch them cross-origin, a directory server can use a permissive CORS policy such
 as `Access-Control-Allow-Origin: *` without credentials. CORS is not key
 authentication and does not replace signature validation.
+
+## Greasing {#greasing}
+
+To reduce protocol ossification ({{GREASING}}), signers and directories can
+periodically exercise verifier extensibility paths:
+
+* Signers MAY include an extra `Signature-Agent` dictionary member under a
+  random key that no signature references, exercising the requirement to ignore
+  unreferenced members ({{signature-agent}}).
+* Signers MAY include a second Web Bot Auth signature with an unknown `keyid`
+  under a random label and position, exercising multi-signature handling
+  ({{multiple-signatures}}).
+* Directories MAY include a JWK with an unrecognized `kty` or `alg` member,
+  exercising {{Section 5 of JWK}}.
 
 ## Deployment Anti-Patterns {#deployment-anti-patterns}
 
