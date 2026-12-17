@@ -114,6 +114,7 @@ Table of Contents
      6.9.  Static Signatures
      6.10. Discovery Failure
      6.11. Unsigned Requests
+     6.12. Verification Is Not Authorization
    7.  Privacy Considerations
      7.1.  Identification and Correlation
      7.2.  Directory Content and Access Patterns
@@ -996,6 +997,19 @@ Signature-Agent: sig="https://signer.example.com/.well-known/http-message-signat
    automated, or whether it is evading identification.  Origins decide
    how to handle unsigned requests and can request a signature as
    described in Section 5.3.
+
+6.12.  Verification Is Not Authorization
+
+   Verifying a signature establishes the signer's identifier
+   (Section 4), not authorization to perform the requested action.
+   Verifiers and downstream access control MUST NOT treat a valid
+   signature as authorization, delegation, or consent.  Any such
+   determination is outside this protocol (see also Section 5.2.2).
+
+   A verification result holds only as of the key set the verifier used.
+   A later read of the directory does not re-establish it, and cannot
+   distinguish a key removed after compromise from one removed during
+   routine rotation (Section 5.5.2).
 
 7.  Privacy Considerations
 

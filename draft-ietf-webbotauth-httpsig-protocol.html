@@ -1291,6 +1291,9 @@ directory is served.<a href="#section-abstract-2" class="pilcrow">¶</a></p>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.11">
                 <p id="section-toc.1-1.6.2.11.1"><a href="#section-6.11" class="auto internal xref">6.11</a>. <a href="#name-unsigned-requests" class="internal xref">Unsigned Requests</a></p>
 </li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.12">
+                <p id="section-toc.1-1.6.2.12.1"><a href="#section-6.12" class="auto internal xref">6.12</a>. <a href="#name-verification-is-not-authori" class="internal xref">Verification Is Not Authorization</a></p>
+</li>
             </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7">
@@ -2508,6 +2511,22 @@ verifier whose cache expires in the same window.<a href="#section-6.10-3" class=
 or whether it is evading identification. Origins decide how to handle unsigned
 requests and can request a signature as described in
 <a href="#requesting-message-signature" class="auto internal xref">Section 5.3</a>.<a href="#section-6.11-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="verification-is-not-authorization">
+<section id="section-6.12">
+        <h3 id="name-verification-is-not-authori">
+<a href="#section-6.12" class="section-number selfRef">6.12. </a><a href="#name-verification-is-not-authori" class="section-name selfRef">Verification Is Not Authorization</a>
+        </h3>
+<p id="section-6.12-1">Verifying a signature establishes the signer's identifier (<a href="#trust-model" class="auto internal xref">Section 4</a>), not
+authorization to perform the requested action. Verifiers and downstream access
+control <span class="bcp14">MUST NOT</span> treat a valid signature as authorization, delegation, or
+consent. Any such determination is outside this protocol (see also
+<a href="#multiple-signatures" class="auto internal xref">Section 5.2.2</a>).<a href="#section-6.12-1" class="pilcrow">¶</a></p>
+<p id="section-6.12-2">A verification result holds only as of the key set the verifier used. A later
+read of the directory does not re-establish it, and cannot distinguish a key
+removed after compromise from one removed during routine rotation
+(<a href="#key-rotation" class="auto internal xref">Section 5.5.2</a>).<a href="#section-6.12-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
