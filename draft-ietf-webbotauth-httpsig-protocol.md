@@ -2040,6 +2040,7 @@ Signature: binding0=:Fu81H4NPldcrhhbkbNf4F2C+8O/UBBqwKPwG/VibWOFFoml\
 {:numbered="false"}
 
 The editor would also like to thank the following individuals (listed in alphabetical order) for feedback, insight, and implementation of this document -
+Gauri Baraskar,
 Marwan Fayed,
 Maxime Guerreiro,
 Scott Hendrickson,
@@ -2057,7 +2058,6 @@ Tanya Verma.
 {::comment}
 Pending permission to acknowledge. Add to the list above once each has agreed.
 Femi Alla,
-Gauri Baraskar,
 Richard Barnes,
 Pier-Luc Caron St-Pierre,
 Max Gerber,
