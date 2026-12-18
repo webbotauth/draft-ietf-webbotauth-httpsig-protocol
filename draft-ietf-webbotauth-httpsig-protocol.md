@@ -59,11 +59,9 @@ informative:
   RFC8446:
   RFC9881:
   RFC9964:
-  REGISTRY: I-D.draft-meunier-webbotauth-registry
   OWASP-SSRF:
     title: OWASP Server-Side Request Forgery Prevention Cheat Sheet
     target: https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html
-  USE-CASES: I-D.draft-nottingham-webbotauth-use-cases
   WELLKNOWN-URI: RFC8615
 
 --- abstract
@@ -666,7 +664,7 @@ The main requirement is to terminate the TLS connection.
 A verifier polling a directory on its own schedule is resolving it. So is a
 control plane polling on behalf of the verifiers it serves. None of these options
 constitute redistribution. Nor is a list that names directory URLs rather than embedding
-keys. For instance, {{REGISTRY}} works that way, and the verifier still resolves them.
+keys. The verifier still resolves them.
 
 ## Session Considerations {#sessions}
 
@@ -986,9 +984,8 @@ Change controller:
 
 # Use Cases and What They Need {#use-cases}
 
-{{USE-CASES}} collects the use cases this group has discussed. Most are served
-by the URL alone. The table below records which ones need the domain binding in
-{{origin-binding-appendix}}, and why.
+Most use cases are served by the URL alone. The table below records which ones
+need the domain binding in {{origin-binding-appendix}}, and why.
 
 | Use case | What the origin does | Needs |
 |:---------|:---------------------|:------|
