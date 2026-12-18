@@ -2038,6 +2038,7 @@ Scott Hendrickson,
 Jonathan Hoyland,
 Nikhil Kandoi,
 Akshat Mahajan,
+Tejaswi Naidu,
 Mark Nottingham,
 Eugenio Panero,
 Lucas Pardue,
@@ -2047,15 +2048,27 @@ Tanya Verma.
 
 {::comment}
 Pending permission to acknowledge. Add to the list above once each has agreed.
+Femi Alla,
+Gauri Baraskar,
 Richard Barnes,
+Pier-Luc Caron St-Pierre,
 Max Gerber,
+Gilad Haimov,
 Dick Hardt,
+Ethan Heilman,
+James Huang,
 Dennis Jackson,
+Dirk Jagdmann,
+Eli-Shaoul Khedouri,
+Nick Mathews,
 Blake Morrison,
+Scott Motte,
 Kaveh Ranjbar,
 Eric Rescorla,
 Justin Richer,
-Martin Thomson.
+Stephen D. Smith,
+Martin Thomson,
+Kevin Zhang.
 {:/comment}
 
 # Changelog
