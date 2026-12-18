@@ -1973,61 +1973,6 @@ Signature: binding0=:Fu81H4NPldcrhhbkbNf4F2C+8O/UBBqwKPwG/VibWOFFoml\
  2zwNb09QV8r7q+4wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4WKS8=:
 ~~~
 
-# Implementations
-
-This draft has a couple of public implementations. A demonstration server has been deployed to [https://http-message-signatures-example.research.cloudflare.com/](https://http-message-signatures-example.research.cloudflare.com/).
-
-It uses ed25519 example signing and verifying keys defined in {{Appendix B.1.4 of HTTP-MESSAGE-SIGNATURES}}.
-
-## Clients
-
-draft-meunier-webbotauth-httpsig-protocol-00
-
-* [Chrome MV3](https://github.com/cloudflare/web-bot-auth) (TypeScript)
-
-* [Cloudflare Workers](https://github.com/cloudflare/web-bot-auth) (TypeScript)
-
-* [Rust binaries](https://github.com/cloudflare/web-bot-auth) (Rust)
-
-draft-meunier-web-bot-auth-architecture-03
-
-* [Puppeteer script](https://github.com/stytchauth/web-bot-auth-example) (JavaScript)
-
-* [Guzzle middleware](https://github.com/olipayne/guzzle-web-bot-auth-middleware) (PHP)
-
-* [Python script](https://zenn.dev/oymk/articles/944069e5eddc27) (Python)
-
-* [Bot-Authentication](https://github.com/cyberstormdotmu/bot-authentication) (Python)
-
-* [HTTPie plugin](https://github.com/cloudflare/web-bot-auth) (Python)
-
-* [Web scrapers (scrapy/crawl4ai)](https://github.com/cyberstormdotmu/bot-authentication) (Python)
-
-* [HUMAN Verified AI Agents](https://github.com/HumanSecurity/human-verified-ai-agent) (Python)
-
-* [Linzer](https://github.com/nomadium/linzer/blob/master/spec/integration/cloudflare_example_research_spec.rb) (Ruby)
-
-## Servers
-
-draft-meunier-webbotauth-httpsig-protocol-00
-
-* [Cloudflare Workers](https://github.com/cloudflare/web-bot-auth) (TypeScript)
-
-draft-ietf-webbotauth-httpsig-protocol-01
-
-* [Storeware](https://storeware.ai/docs/agents/web-bot-auth) (TypeScript)
-
-draft-meunier-web-bot-auth-architecture-03
-
-* [Caddy plugin](https://github.com/cloudflare/web-bot-auth) (Go)
-
-* [Apache module](https://github.com/garyillyes/web-bot-auth-apache) (C)
-
-## Test Vectors
-
-* In [JSON format](https://github.com/cloudflare/web-bot-auth/blob/main/packages/web-bot-auth/test/test_data/web_bot_auth_architecture_v2.json)
-
-
 # Acknowledgments
 {:numbered="false"}
 
