@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-17T04:57:45.294393+00:00",
+  "timestamp": "2026-12-20T03:58:28.714120+00:00",
   "repo": "webbotauth/draft-ietf-webbotauth-httpsig-protocol",
   "labels": [
     {
@@ -183,7 +183,7 @@
       "id": "I_kwDOOXJyWM6z9hV0",
       "title": "Consider negative test vectors",
       "url": "https://github.com/webbotauth/draft-ietf-webbotauth-httpsig-protocol/issues/11",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "thibmeu",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
@@ -192,8 +192,8 @@
       ],
       "body": "This relates to https://github.com/cloudflareresearch/web-bot-auth/issues/4\n\nIt should be fine to limit these vectors to Ed25519 initially.",
       "createdAt": "2025-04-25T07:36:43Z",
-      "updatedAt": "2026-12-03T13:47:35Z",
-      "closedAt": null,
+      "updatedAt": "2026-12-17T15:06:25Z",
+      "closedAt": "2026-12-17T15:06:25Z",
       "comments": [
         {
           "author": "AVAVERIFY",
@@ -343,15 +343,15 @@
       "id": "I_kwDOOXJyWM62OuIF",
       "title": "Consider integration of `Signature-Agent` with robots.txt",
       "url": "https://github.com/webbotauth/draft-ietf-webbotauth-httpsig-protocol/issues/19",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "thibmeu",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
       "body": "In addition to using User-Agent directive as per [RFC 9309](https://datatracker.ietf.org/doc/html/rfc9309), it would be interesting for robots.txt to support Signature-Agent header.",
       "createdAt": "2025-05-12T15:11:01Z",
-      "updatedAt": "2025-06-27T10:44:30Z",
-      "closedAt": null,
+      "updatedAt": "2026-12-17T15:33:16Z",
+      "closedAt": "2026-12-17T15:33:16Z",
       "comments": [
         {
           "author": "thibmeu",
@@ -387,6 +387,13 @@
           "body": "Hello!\nI've spoken with @thibmeu around this and he asked me to add our (BBC) current-known use case. I _think_ this is probably the most appropriate existing issue but please let me know if you want me to move it.\n\nWe have some folks in BBC Studios who are looking at the potential for licensing our content (or subsets of it) for use in various ways e.g. LLM training, paid-for reformatting/summarisation etc.\n\nRight now, we use robots.txt where we can in the usual/standard way but this is a seriously poor whack-a-mole experience from our PoV because:\n\n* Bot documentation quality is extremely variable so it's not always easy/possible to work out what a specific bot's intent (purpose) is\n* Sometimes the intent of a bot changes over time (or there may be multiple intents for a single bot)\n* The User-Agent string isn't necessarily the same as the robots.txt token\n* We end up with loads of robots.txt `disallow` entries which is hard to manage\n\nWhat we'd dearly love is a broader intent-based system (with the intent included in the bot signature) whereby we could e.g. `disallow` all bots which have a stated intent of \"LLM training\" then have specific `allow`-based exceptions to that for any companies with which we have a commercial usage contract. This'd obviously be a divergence from the current robots.txt system which lists per-bot/UA tokens but it would be so much more manageable.\n\nHope all that makes sense!\n\n",
           "createdAt": "2025-06-27T10:44:30Z",
           "updatedAt": "2025-06-27T10:44:30Z"
+        },
+        {
+          "author": "thibmeu",
+          "authorAssociation": "COLLABORATOR",
+          "body": "It seems to be beyond the scope of the draft. That can be a distinct document",
+          "createdAt": "2026-12-17T15:33:16Z",
+          "updatedAt": "2026-12-17T15:33:16Z"
         }
       ]
     },
@@ -522,7 +529,7 @@
       "id": "I_kwDOOXJyWM63l2ay",
       "title": "Consider describing chaining",
       "url": "https://github.com/webbotauth/draft-ietf-webbotauth-httpsig-protocol/issues/27",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "thibmeu",
       "authorAssociation": "COLLABORATOR",
       "assignees": [
@@ -533,8 +540,8 @@
       ],
       "body": "Chaining should be possible with the draft as it stand.\n\n1. Off path, use x5c field of the JWK\n2. On path, pass the directory base64 encoded within Signature-Agent header with a JWK containing x5c.\n\nThe use case seems to be required by a message on [web-bot-auth](https://mailarchive.ietf.org/arch/msg/web-bot-auth/azPrcKBzKpdnAKJG8-ZpPN1WD04/) list. If there is interest, we should consider fleshing it out as its own section.",
       "createdAt": "2025-05-21T12:57:07Z",
-      "updatedAt": "2026-08-05T17:05:45Z",
-      "closedAt": null,
+      "updatedAt": "2026-12-17T15:32:20Z",
+      "closedAt": "2026-12-17T15:32:20Z",
       "comments": [
         {
           "author": "thibmeu",
@@ -549,6 +556,13 @@
           "body": "Chaining has been moved off as it is likely a complement, not core to the protocol. Removal was done in #104 \n\nWorth noting that #106 makes multiple signature a pattern. This is NOT chaining or delegation though",
           "createdAt": "2026-08-05T17:05:45Z",
           "updatedAt": "2026-08-05T17:05:45Z"
+        },
+        {
+          "author": "thibmeu",
+          "authorAssociation": "COLLABORATOR",
+          "body": "This would be a distinct document.",
+          "createdAt": "2026-12-17T15:32:20Z",
+          "updatedAt": "2026-12-17T15:32:20Z"
         }
       ]
     },
@@ -742,7 +756,7 @@
       "id": "I_kwDOOXJyWM68IU-v",
       "title": "Directory endpoint should support nonce signing",
       "url": "https://github.com/webbotauth/draft-ietf-webbotauth-httpsig-protocol/issues/45",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "thibmeu",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
@@ -751,9 +765,17 @@
       ],
       "body": "When a client fetches a directory endpoint on `/.well-known/...`, the directory signs the `@authority` with every keys.\n\nIt'd be interesting to have a `nonce` be signed, with the nonce provided by the client. It would ensure ownership of the domain.\n\nThere are security considerations, given the directory has to dynamically sign client input instead of serving a static resources.\n\nThere are likely other mechanism to consider. We should understand if this is an issue shared among bots and verifiers, and if the solution seems amenable.",
       "createdAt": "2025-06-18T10:17:18Z",
-      "updatedAt": "2025-06-18T10:17:18Z",
-      "closedAt": null,
-      "comments": []
+      "updatedAt": "2026-12-17T15:32:41Z",
+      "closedAt": "2026-12-17T15:32:41Z",
+      "comments": [
+        {
+          "author": "thibmeu",
+          "authorAssociation": "COLLABORATOR",
+          "body": "won't do",
+          "createdAt": "2026-12-17T15:32:41Z",
+          "updatedAt": "2026-12-17T15:32:41Z"
+        }
+      ]
     },
     {
       "number": 46,
@@ -2395,9 +2417,17 @@
       "labels": [],
       "body": "The protocol specification suggest to sign `Content-Digest`. This is affected by encoding.\n\nWe may suggest using `Unencoded-Digest` which is introduced by https://datatracker.ietf.org/doc/draft-ietf-httpbis-unencoded-digest/\n\n@sandormajor",
       "createdAt": "2026-08-18T15:20:21Z",
-      "updatedAt": "2026-10-12T23:12:29Z",
+      "updatedAt": "2026-12-17T15:31:30Z",
       "closedAt": null,
-      "comments": []
+      "comments": [
+        {
+          "author": "thibmeu",
+          "authorAssociation": "COLLABORATOR",
+          "body": "@thibmeu @sandormajor to open a PR to add Unencoded-Digest. It should not be a MUST sign but a recommendation",
+          "createdAt": "2026-12-17T15:31:30Z",
+          "updatedAt": "2026-12-17T15:31:30Z"
+        }
+      ]
     },
     {
       "number": 128,
@@ -2712,7 +2742,7 @@
       ],
       "body": "Raised on the [mailing](https://mailarchive.ietf.org/arch/msg/web-bot-auth/UgZUzO6wFX1WSDQbIJ3cwHePr8M/)\n\nThe current draft uses `tag=\"web-bot-auth\"` within HTTP Message Signature for client and servers to identify the usage of web bot auth usage.\n\nThere are no namespace for `tag`. This means that there might be another draft which would rely on web-bot-auth tag down the line, without a clear way to manage conflict resolution.\n\n@mnot proposes four path forward\n1) Carve out a standards-managed space inside \"tag\" (messy)\n2) Create an extension attribute that is reserved for standards use (\"registered-tag\"?)\n3) Define a different header field set with identical syntax and processing (e.g., WBA-Signature)\n4) Create an extension attribute that is \"webbotauth\"",
       "createdAt": "2026-10-13T20:32:54Z",
-      "updatedAt": "2026-11-18T00:53:46Z",
+      "updatedAt": "2026-12-17T15:26:19Z",
       "closedAt": null,
       "comments": [
         {
@@ -2742,6 +2772,13 @@
           "body": "WBA @ IETF 127: consensus in the room was to use a boolean parameter",
           "createdAt": "2026-11-18T00:53:46Z",
           "updatedAt": "2026-11-18T00:53:46Z"
+        },
+        {
+          "author": "thibmeu",
+          "authorAssociation": "COLLABORATOR",
+          "body": "@thibmeu @sandormajor to open a draft PR. Then go to the list",
+          "createdAt": "2026-12-17T15:26:19Z",
+          "updatedAt": "2026-12-17T15:26:19Z"
         }
       ]
     },
@@ -2977,16 +3014,24 @@
       "id": "I_kwDOOXJyWM8AAAABiXp40g",
       "title": "Add ML-DSA-44 test vectors",
       "url": "https://github.com/webbotauth/draft-ietf-webbotauth-httpsig-protocol/issues/162",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "thibmeu",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
       "body": "We shohuld evaluate ML_DSA-44 as a possible algorithm for WBA writh HTTP Sig. While generating vectors seems rather straightforward, there are some considerations\n\n1. What are the signing/verification performance, purely locally (not network considerations)\n2. How does the increased signature size interact with existing implementaiton/middleware. I suspect that will work on most implementations, but we need to at least have some brief look into this\n3. How does having two keys in a directory, and two signatures play together. Some implementations might break where they should not. In addition to example with solely ml-dsa-44, we should have one with both ed25519 and ml-dsa-44",
       "createdAt": "2026-11-25T09:35:52Z",
-      "updatedAt": "2026-12-08T13:54:56Z",
-      "closedAt": null,
-      "comments": []
+      "updatedAt": "2026-12-17T15:11:09Z",
+      "closedAt": "2026-12-17T15:11:09Z",
+      "comments": [
+        {
+          "author": "Blackcoin-Dev",
+          "authorAssociation": "NONE",
+          "body": "I checked the middleware question with the actual [request vectors from #166](https://github.com/thibmeu/draft-ietf-webbotauth-httpsig-protocol/blob/d1244e764e8f69facb08a3e9bf23bf79089e0d9e/draft-ietf-webbotauth-httpsig-protocol.md). After unfolding the RFC 8792 examples, I sent them over HTTP/1.1 through Apache httpd 2.4.67 with `mod_proxy_http` and its default header limits to a loopback origin. The origin compared all three signature-related field values byte for byte.\n\n| Request | Signature field value | Signature-Input field value | Origin result |\n|---|---:|---:|---|\n| ML-DSA-44 only | 3,235 bytes | 270 bytes | 204, all three fields identical |\n| Ed25519 + ML-DSA-44 | 3,332 bytes | 540 bytes | 204, all three fields identical |\n| Both, with dictionary members reversed in each field | 3,332 bytes | 540 bytes | 204, reversed order preserved |\n\nThese are field-value lengths, excluding field names and CRLF. This checks transport through one reverse proxy. The signature-verifier interoperability results belong to the separate test in #166.\n",
+          "createdAt": "2026-12-05T14:58:02Z",
+          "updatedAt": "2026-12-05T14:58:02Z"
+        }
+      ]
     },
     {
       "number": 163,
@@ -3042,6 +3087,54 @@
           "updatedAt": "2026-12-14T04:10:28Z"
         }
       ]
+    },
+    {
+      "number": 176,
+      "id": "I_kwDOOXJyWM8AAAABphUPgg",
+      "title": "Move the implementation list off the specification to the README",
+      "url": "https://github.com/webbotauth/draft-ietf-webbotauth-httpsig-protocol/issues/176",
+      "state": "OPEN",
+      "author": "thibmeu",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "There are a lot of implementations. They used to make sense, but not anymore.\n\nLet's migrate them to the README",
+      "createdAt": "2026-12-17T15:24:40Z",
+      "updatedAt": "2026-12-18T16:24:11Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 177,
+      "id": "I_kwDOOXJyWM8AAAABphZUMw",
+      "title": "Remove reference to draft-nottingham-webbotauth-use-cases-02",
+      "url": "https://github.com/webbotauth/draft-ietf-webbotauth-httpsig-protocol/issues/177",
+      "state": "OPEN",
+      "author": "thibmeu",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "",
+      "createdAt": "2026-12-17T15:28:19Z",
+      "updatedAt": "2026-12-18T16:32:07Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 178,
+      "id": "I_kwDOOXJyWM8AAAABphZ0Hw",
+      "title": "Remove reference to draft-meunier-webbotauth-registry-04",
+      "url": "https://github.com/webbotauth/draft-ietf-webbotauth-httpsig-protocol/issues/178",
+      "state": "OPEN",
+      "author": "thibmeu",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "",
+      "createdAt": "2026-12-17T15:28:41Z",
+      "updatedAt": "2026-12-18T16:32:08Z",
+      "closedAt": null,
+      "comments": []
     }
   ],
   "pulls": [
@@ -7920,21 +8013,21 @@
       "id": "PR_kwDOOXJyWM8AAAABOnNLeQ",
       "title": "Implementations: list the negative test vectors from #11",
       "url": "https://github.com/webbotauth/draft-ietf-webbotauth-httpsig-protocol/pull/158",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "ParallaxGrain",
       "authorAssociation": "NONE",
       "assignees": [],
       "labels": [],
       "body": "Refs #11. The set was posted in that issue on 31 August. Two other implementations have run it and fixed defects it found (AVA-PAY/ava-pay#27, ParallaxGrain/webbotauth-negative-vectors#1). This adds it to the list next to the existing vectors, so implementers can find it from the draft. It is one line under Test Vectors and changes no normative text.",
       "createdAt": "2026-11-12T10:20:38Z",
-      "updatedAt": "2026-12-02T09:14:13Z",
+      "updatedAt": "2026-12-17T15:06:30Z",
       "baseRepository": "webbotauth/draft-ietf-webbotauth-httpsig-protocol",
       "baseRefName": "main",
       "baseRefOid": "3f89ab3b4edd5473ebd9ccc40be47b82932c7c70",
       "headRepository": "ParallaxGrain/draft-ietf-webbotauth-httpsig-protocol",
       "headRefName": "negative-vectors-link",
       "headRefOid": "9f474e0e0157e347162dd66f79f7f0a4bf46d0e0",
-      "closedAt": null,
+      "closedAt": "2026-12-17T15:06:30Z",
       "mergedAt": null,
       "mergedBy": null,
       "mergeCommit": null,
@@ -8117,7 +8210,7 @@
       "id": "PR_kwDOOXJyWM8AAAABTl17sQ",
       "title": "[protocol] add ML-DSA-44 and dual-signature test vectors",
       "url": "https://github.com/webbotauth/draft-ietf-webbotauth-httpsig-protocol/pull/166",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "thibmeu",
       "authorAssociation": "COLLABORATOR",
       "assignees": [
@@ -8126,17 +8219,19 @@
       "labels": [],
       "body": "Adding ML-DSA-44 test vectors, both single signature and dual signature. Implementation is currently being reviewed in https://github.com/cloudflare/web-bot-auth/pull/218\r\n\r\nI use the private key from https://www.rfc-editor.org/rfc/rfc9881.html#name-example-private-keys\r\n\r\n@sandormajor if you have an implementation you can validate these vectors on\r\n\r\nCloses #162 ",
       "createdAt": "2026-12-02T15:37:41Z",
-      "updatedAt": "2026-12-08T20:12:01Z",
+      "updatedAt": "2026-12-17T15:11:33Z",
       "baseRepository": "webbotauth/draft-ietf-webbotauth-httpsig-protocol",
       "baseRefName": "main",
       "baseRefOid": "c9bf045425cca36772c94c39dfe0837ab665fb49",
       "headRepository": "thibmeu/draft-ietf-webbotauth-httpsig-protocol",
       "headRefName": "issue-162-mldsa44-test-vectors",
       "headRefOid": "d1244e764e8f69facb08a3e9bf23bf79089e0d9e",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
+      "closedAt": "2026-12-17T15:11:07Z",
+      "mergedAt": "2026-12-17T15:11:07Z",
+      "mergedBy": "thibmeu",
+      "mergeCommit": {
+        "oid": "240c116a10d340fe9b7bf7d05183aa5a01677395"
+      },
       "comments": [
         {
           "author": "ParallaxGrain",
@@ -8158,6 +8253,13 @@
           "body": "Hi Sandor,\n\nHere it is: https://github.com/ParallaxGrain/webbotauth-mldsa44-tink-check\n\nIt is a small Go program (Go 1.27.4, tink-go v2.9.0). It reads the vectors from the draft text at this PR's head (d1244e7), unfolds the RFC 8792 wrapping, rebuilds each signature base and verifies it with Tink's `signature/ed25519` and `signature/mldsa` (ML-DSA-44, no output prefix, empty context). Everything you listed passes:\n\n- the single ML-DSA-44 request;\n- the dual-signed request as given and with the members of `Signature-Agent`, `Signature-Input` and `Signature` swapped, both signatures in each case; with only the Ed25519 key loaded, `sig1` still verifies in either order and `sig2` has no key;\n- both signed directory responses: `Content-Digest` matches each body, `binding0` verifies in the ML-DSA-44 one, and `binding0` (Ed25519) and `binding1` (ML-DSA-44) verify in the dual-key one.\n\nWhere the draft prints a signature base, the rebuilt one matches it byte for byte, and each `kid` equals its JWK thumbprint (RFC 7638 for Ed25519, RFC 9964 Section 6 for ML-DSA-44). As controls, a flipped bit in each signature, a different `@authority` and a changed `Signature-Agent` member are all rejected. `go run .` reproduces the run.",
           "createdAt": "2026-12-08T10:53:59Z",
           "updatedAt": "2026-12-08T10:53:59Z"
+        },
+        {
+          "author": "thibmeu",
+          "authorAssociation": "COLLABORATOR",
+          "body": "We'll do a second PR to address some of the comments from the mailing. But nothing blocking atm",
+          "createdAt": "2026-12-17T15:11:25Z",
+          "updatedAt": "2026-12-17T15:11:25Z"
         }
       ],
       "reviews": [
@@ -8274,7 +8376,7 @@
       "labels": [],
       "body": "Closes #142.\n\nAdds minimal, focused verification error reporting using the `Problem-Details` header (`draft-nottingham-problem-header`) and RFC 9457:\n- Registers three problem types directly in the IANA HTTP Problem Types registry: `signature-invalid`, `signature-expired`, and `signature-key-unknown` (intentionally not exposing directory fetch state).\n- Defines a single optional header-compatible extension member, `label` (String), to point at the relevant signature.\n- Uses `SHOULD` on verification failure refusals, without adding a separate reason-code registry or check endpoint.",
       "createdAt": "2026-12-16T13:38:23Z",
-      "updatedAt": "2026-12-16T13:45:58Z",
+      "updatedAt": "2026-12-17T15:18:24Z",
       "baseRepository": "webbotauth/draft-ietf-webbotauth-httpsig-protocol",
       "baseRefName": "main",
       "baseRefOid": "4c3dd9a5b905dbebec8514f76b6f770e12139977",
@@ -8285,7 +8387,15 @@
       "mergedAt": null,
       "mergedBy": null,
       "mergeCommit": null,
-      "comments": [],
+      "comments": [
+        {
+          "author": "thibmeu",
+          "authorAssociation": "COLLABORATOR",
+          "body": "@thibmeu to be sent to the list as there is a thread already",
+          "createdAt": "2026-12-17T15:18:24Z",
+          "updatedAt": "2026-12-17T15:18:24Z"
+        }
+      ],
       "reviews": []
     },
     {
@@ -8300,7 +8410,7 @@
       "labels": [],
       "body": "Closes #145.\n\nFollowing IETF 127 discussion:\n- Removes `Accept-Signature` negotiation and does not introduce origin-side signaling.\n- Fixes the minimal baseline of covered components in the protocol; agents may cover additional components at their own initiative, and origins must not require extra components in-band.\n- Updates cross-references in Additional Headers, Unsigned Requests, and Signing Conditionally.",
       "createdAt": "2026-12-16T13:38:58Z",
-      "updatedAt": "2026-12-16T13:46:12Z",
+      "updatedAt": "2026-12-17T18:04:05Z",
       "baseRepository": "webbotauth/draft-ietf-webbotauth-httpsig-protocol",
       "baseRefName": "main",
       "baseRefOid": "4c3dd9a5b905dbebec8514f76b6f770e12139977",
@@ -8311,7 +8421,22 @@
       "mergedAt": null,
       "mergedBy": null,
       "mergeCommit": null,
-      "comments": [],
+      "comments": [
+        {
+          "author": "thibmeu",
+          "authorAssociation": "COLLABORATOR",
+          "body": "@thibmeu @sandormajor to discuss on the list as this is a conclusion from IETF 127. We'll likely merge",
+          "createdAt": "2026-12-17T15:22:49Z",
+          "updatedAt": "2026-12-17T15:22:49Z"
+        },
+        {
+          "author": "ynachiket",
+          "authorAssociation": "NONE",
+          "body": "Supportive of this direction. As a storefront operator, I'd sign-require only account, cart, checkout and limited-release endpoints, and fixing the baseline so I can't ask for more is fine.\n\nOne gap remains, which I think #171 doesn't cover: its problem types describe a signature that failed verification, not a request that arrived with none. With Accept-Signature gone, a refusal is the only place an origin can tell an agent that a signature was expected on *this* resource (the per-endpoint case in #148, which is part of the #145 discussion).\n\nSuggested addition to {{refusing-requests}} (or a fourth problem type in #171, e.g. `signature-required`):\n\n> An Origin that refuses an unsigned request because a signature is expected for the requested resource SHOULD say so in the refusal, for example with a Problem Details type ({{PROBLEM}}), and MAY use 401 ({{Section 15.5.2 of HTTP}}). Agents MAY treat this as applying to that resource only.\n\nAgents then learn per endpoint without negotiation, and #148 could be closed as covered. Happy to send a small PR.\n",
+          "createdAt": "2026-12-17T18:04:05Z",
+          "updatedAt": "2026-12-17T18:04:05Z"
+        }
+      ],
       "reviews": []
     },
     {
@@ -8345,26 +8470,50 @@
       "id": "PR_kwDOOXJyWM8AAAABXaalog",
       "title": "docs: add Verification Is Not Authorization security consideration",
       "url": "https://github.com/webbotauth/draft-ietf-webbotauth-httpsig-protocol/pull/174",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "thibmeu",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
       "body": "Adds a concise Security Considerations subsection based on the `draft-ietf-webbotauth-httpsig-protocol-01: identity is not authorization` mailing list thread (Stephen D. Smith and Kevin Zhang):\n\n- Clarifies at the base protocol level that verification establishes identity, not authorization, delegation, or consent.\n- Notes that a verification result holds only as of the key set used at the time and cannot be re-established from a later directory read.",
       "createdAt": "2026-12-16T13:39:54Z",
-      "updatedAt": "2026-12-16T13:46:26Z",
+      "updatedAt": "2026-12-17T15:16:54Z",
       "baseRepository": "webbotauth/draft-ietf-webbotauth-httpsig-protocol",
       "baseRefName": "main",
       "baseRefOid": "4c3dd9a5b905dbebec8514f76b6f770e12139977",
       "headRepository": "thibmeu/draft-ietf-webbotauth-httpsig-protocol",
       "headRefName": "verification-is-not-authorization",
       "headRefOid": "360b289cc985f300c02eea4587d521989f547960",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
-      "comments": [],
-      "reviews": []
+      "closedAt": "2026-12-17T15:16:54Z",
+      "mergedAt": "2026-12-17T15:16:54Z",
+      "mergedBy": "thibmeu",
+      "mergeCommit": {
+        "oid": "e1ce9ba574b0824e5c5ca44e036e05d2cf02dc92"
+      },
+      "comments": [
+        {
+          "author": "thibmeu",
+          "authorAssociation": "COLLABORATOR",
+          "body": "@sandormajor ",
+          "createdAt": "2026-12-17T15:13:58Z",
+          "updatedAt": "2026-12-17T15:13:58Z"
+        }
+      ],
+      "reviews": [
+        {
+          "id": "PRR_kwDOOXJyWM8AAAABfR7CfA",
+          "commit": {
+            "abbreviatedOid": "360b289"
+          },
+          "author": "sandormajor",
+          "authorAssociation": "CONTRIBUTOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-17T15:16:21Z",
+          "updatedAt": "2026-12-17T15:16:21Z",
+          "comments": []
+        }
+      ]
     },
     {
       "number": 175,
@@ -8385,6 +8534,110 @@
       "headRepository": "thibmeu/draft-ietf-webbotauth-httpsig-protocol",
       "headRefName": "issue-169-greasing",
       "headRefOid": "6bc4cd326e0f379083939f55425932fc10cb78e2",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [],
+      "reviews": []
+    },
+    {
+      "number": 179,
+      "id": "PR_kwDOOXJyWM8AAAABYDTGew",
+      "title": "docs: update acknowledgments and pending list",
+      "url": "https://github.com/webbotauth/draft-ietf-webbotauth-httpsig-protocol/pull/179",
+      "state": "OPEN",
+      "author": "thibmeu",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [
+        "thibmeu"
+      ],
+      "labels": [
+        "enhancement"
+      ],
+      "body": "@sandormajor going through the list and github\n\nWe'll need to contact folks at some point",
+      "createdAt": "2026-12-18T14:36:16Z",
+      "updatedAt": "2026-12-19T15:04:33Z",
+      "baseRepository": "webbotauth/draft-ietf-webbotauth-httpsig-protocol",
+      "baseRefName": "main",
+      "baseRefOid": "e1ce9ba574b0824e5c5ca44e036e05d2cf02dc92",
+      "headRepository": "thibmeu/draft-ietf-webbotauth-httpsig-protocol",
+      "headRefName": "update-acknowledgments",
+      "headRefOid": "d686e958e8106aab073becad39d952c90655212d",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOOXJyWM8AAAABfuZcgQ",
+          "commit": {
+            "abbreviatedOid": "9d3896a"
+          },
+          "author": "slpcdr",
+          "authorAssociation": "NONE",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-19T13:44:31Z",
+          "updatedAt": "2026-12-19T13:44:31Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 180,
+      "id": "PR_kwDOOXJyWM8AAAABYE-YxQ",
+      "title": "docs: move implementations list to README",
+      "url": "https://github.com/webbotauth/draft-ietf-webbotauth-httpsig-protocol/pull/180",
+      "state": "OPEN",
+      "author": "thibmeu",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [
+        "thibmeu"
+      ],
+      "labels": [
+        "enhancement"
+      ],
+      "body": "Closes #176\r\n\r\n@sandormajor ",
+      "createdAt": "2026-12-18T16:24:09Z",
+      "updatedAt": "2026-12-18T16:31:43Z",
+      "baseRepository": "webbotauth/draft-ietf-webbotauth-httpsig-protocol",
+      "baseRefName": "main",
+      "baseRefOid": "e1ce9ba574b0824e5c5ca44e036e05d2cf02dc92",
+      "headRepository": "thibmeu/draft-ietf-webbotauth-httpsig-protocol",
+      "headRefName": "issue-176-implementations-readme",
+      "headRefOid": "9ab82df50aaa353427608c1ee608469ec1b5e0e2",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [],
+      "reviews": []
+    },
+    {
+      "number": 181,
+      "id": "PR_kwDOOXJyWM8AAAABYFFytQ",
+      "title": "docs: remove references to use-cases and registry drafts",
+      "url": "https://github.com/webbotauth/draft-ietf-webbotauth-httpsig-protocol/pull/181",
+      "state": "OPEN",
+      "author": "thibmeu",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [
+        "thibmeu"
+      ],
+      "labels": [
+        "enhancement"
+      ],
+      "body": "Closes #177\r\nCloses #178\r\n\r\nRemoves the informative references to `draft-nottingham-webbotauth-use-cases` and `draft-meunier-webbotauth-registry` and trims their two citations in the text.\r\n\r\n@sandormajor ",
+      "createdAt": "2026-12-18T16:32:06Z",
+      "updatedAt": "2026-12-18T16:34:06Z",
+      "baseRepository": "webbotauth/draft-ietf-webbotauth-httpsig-protocol",
+      "baseRefName": "main",
+      "baseRefOid": "e1ce9ba574b0824e5c5ca44e036e05d2cf02dc92",
+      "headRepository": "thibmeu/draft-ietf-webbotauth-httpsig-protocol",
+      "headRefName": "issue-177-178-remove-draft-refs",
+      "headRefOid": "ba7ca69c7489e9d5a1010d8495e4bc0a4d811e99",
       "closedAt": null,
       "mergedAt": null,
       "mergedBy": null,
