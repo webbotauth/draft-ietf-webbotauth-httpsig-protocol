@@ -574,7 +574,8 @@ The following problem types are defined:
 `https://iana.org/assignments/http-problem-types#signature-key-unknown`
 : The verifier has no usable key to verify the signature, whether because the
   key is absent from the directory or because the directory could not be
-  obtained.
+  obtained. A single report does not establish that the key is absent from
+  the directory.
 
 These problem types are header-compatible ({{Section 3 of PROBLEM-HEADER}}) and
 define one OPTIONAL extension member:
