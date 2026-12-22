@@ -1226,7 +1226,7 @@ directory is served.<a href="#section-abstract-2" class="pilcrow">¶</a></p>
                 </ul>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.3">
-                <p id="section-toc.1-1.5.2.3.1"><a href="#section-5.3" class="auto internal xref">5.3</a>.  <a href="#name-requesting-a-message-signat" class="internal xref">Requesting a Message Signature</a></p>
+                <p id="section-toc.1-1.5.2.3.1"><a href="#section-5.3" class="auto internal xref">5.3</a>.  <a href="#name-refusing-requests" class="internal xref">Refusing Requests</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.4">
                 <p id="section-toc.1-1.5.2.4.1"><a href="#section-5.4" class="auto internal xref">5.4</a>.  <a href="#name-validating-message-signatur" class="internal xref">Validating Message Signature</a></p>
@@ -1974,12 +1974,14 @@ no additional nonce requirements.<a href="#section-5.2.3-1" class="pilcrow">¶</
           <h4 id="name-additional-headers">
 <a href="#section-5.2.4" class="section-number selfRef">5.2.4. </a><a href="#name-additional-headers" class="section-name selfRef">Additional Headers</a>
           </h4>
-<p id="section-5.2.4-1">Agents <span class="bcp14">MAY</span> include additional components, such as specific HTTP headers, in the signature.
-This can be prompted by the origin requesting additional headers, as described in <a href="#requesting-message-signature" class="auto internal xref">Section 5.3</a>,
-or initiated by the agent to provide more information within the signature scope.
-For example, an agent might include an HTTP header expressing its intent and sign it.<a href="#section-5.2.4-1" class="pilcrow">¶</a></p>
-<p id="section-5.2.4-2">Origins <span class="bcp14">MAY</span> ignore certain headers at their own discretion,
-and request a new signature, as described in <a href="#requesting-message-signature" class="auto internal xref">Section 5.3</a>.<a href="#section-5.2.4-2" class="pilcrow">¶</a></p>
+<p id="section-5.2.4-1">Agents <span class="bcp14">MAY</span> include additional components, such as specific HTTP headers, in the
+signature at their own initiative to provide more information within the
+signature scope. For example, an agent might include an HTTP header expressing
+its intent and sign it.<a href="#section-5.2.4-1" class="pilcrow">¶</a></p>
+<p id="section-5.2.4-2">Origins <span class="bcp14">MAY</span> ignore additional covered headers they do not use, and <span class="bcp14">MUST NOT</span>
+require signers to cover components beyond the minimal baseline defined in
+<a href="#generating-http-message-signature" class="auto internal xref">Section 5.2</a> and <a href="#signature-agent" class="auto internal xref">Section 5.2.1</a> unless agreed
+out of band.<a href="#section-5.2.4-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="sending-request">
@@ -2088,36 +2090,21 @@ first request rather than before it. Later requests verify from cache
 </div>
 </section>
 </div>
-<div id="requesting-message-signature">
+<div id="refusing-requests">
 <section id="section-5.3">
-        <h3 id="name-requesting-a-message-signat">
-<a href="#section-5.3" class="section-number selfRef">5.3. </a><a href="#name-requesting-a-message-signat" class="section-name selfRef">Requesting a Message Signature</a>
+        <h3 id="name-refusing-requests">
+<a href="#section-5.3" class="section-number selfRef">5.3. </a><a href="#name-refusing-requests" class="section-name selfRef">Refusing Requests</a>
         </h3>
-<p id="section-5.3-1">An Origin that expects a signature <span class="bcp14">SHOULD</span> request one from clients that did not
-provide it, using the <code>Accept-Signature</code> field defined in
-<span><a href="https://rfc-editor.org/rfc/rfc9421#section-5" class="relref">Section 5</a> of [<a href="#HTTP-MESSAGE-SIGNATURES" class="cite xref">HTTP-MESSAGE-SIGNATURES</a>]</span>.
-If an Agent signs in response, the signature <span class="bcp14">MUST</span> satisfy the requirements in
-<a href="#generating-http-message-signature" class="auto internal xref">Section 5.2</a>. The Origin <span class="bcp14">MAY</span>
-request additional parameters defined by <span>[<a href="#HTTP-MESSAGE-SIGNATURES" class="cite xref">HTTP-MESSAGE-SIGNATURES</a>]</span>, including
-<code>nonce</code>.<a href="#section-5.3-1" class="pilcrow">¶</a></p>
-<p id="section-5.3-2">Signature requests <span class="bcp14">MUST</span> be consistent with the requirements in
-<a href="#generating-http-message-signature" class="auto internal xref">Section 5.2</a>. Agents <span class="bcp14">MAY</span> ignore
-signature requests that do not fit their signing policy, as described in
-<span><a href="https://rfc-editor.org/rfc/rfc9421#section-5.2" class="relref">Section 5.2</a> of [<a href="#HTTP-MESSAGE-SIGNATURES" class="cite xref">HTTP-MESSAGE-SIGNATURES</a>]</span>.<a href="#section-5.3-2" class="pilcrow">¶</a></p>
-<p id="section-5.3-3">An Origin can refuse requests without valid signatures using an appropriate HTTP
-status code, usually 403 (Forbidden) (<span><a href="https://rfc-editor.org/rfc/rfc9110#section-15.5.4" class="relref">Section 15.5.4</a> of [<a href="#HTTP" class="cite xref">HTTP</a>]</span>). The Origin
-<span class="bcp14">SHOULD</span> include <code>Accept-Signature</code> in that response to indicate its signature
-requirements. A valid signature does not guarantee that the request will be
-accepted; acceptance remains subject to the Origin's policy.<a href="#section-5.3-3" class="pilcrow">¶</a></p>
-<p id="section-5.3-4">An Origin can also accept a request without a valid signature and send
-<code>Accept-Signature</code> in the successful response to indicate that a signed request
-would receive different treatment.<a href="#section-5.3-4" class="pilcrow">¶</a></p>
-<p id="section-5.3-5">Origins that do not send <code>Accept-Signature</code> in either case <span class="bcp14">SHOULD NOT</span> rely on
-clients sending signatures unless the parties have a private arrangement. Such
-arrangements need to specify when and how signatures are sent.<a href="#section-5.3-5" class="pilcrow">¶</a></p>
-<p id="section-5.3-6">An Origin that detects a signature or nonce has been used more often than its
-policy permits <span class="bcp14">MAY</span> request a new signature and respond with 429 Too Many
-Requests as defined in <span><a href="https://rfc-editor.org/rfc/rfc6585#section-4" class="relref">Section 4</a> of [<a href="#HTTP-MORE-STATUS-CODE" class="cite xref">HTTP-MORE-STATUS-CODE</a>]</span>.<a href="#section-5.3-6" class="pilcrow">¶</a></p>
+<p id="section-5.3-1">This document does not define an in-band mechanism for Origins to signal
+signature support or to negotiate additional covered components beyond the
+baseline in <a href="#generating-http-message-signature" class="auto internal xref">Section 5.2</a> and <a href="#signature-agent" class="auto internal xref">Section 5.2.1</a>.<a href="#section-5.3-1" class="pilcrow">¶</a></p>
+<p id="section-5.3-2">An Origin can refuse requests without valid signatures using an appropriate HTTP
+status code, usually 403 (Forbidden) (<span><a href="https://rfc-editor.org/rfc/rfc9110#section-15.5.4" class="relref">Section 15.5.4</a> of [<a href="#HTTP" class="cite xref">HTTP</a>]</span>). A valid
+signature does not guarantee that the request will be accepted. Acceptance
+remains subject to the Origin's policy.<a href="#section-5.3-2" class="pilcrow">¶</a></p>
+<p id="section-5.3-3">An Origin that detects a signature or nonce has been used more often than its
+policy permits <span class="bcp14">MAY</span> respond with 429 Too Many Requests as defined in
+<span><a href="https://rfc-editor.org/rfc/rfc6585#section-4" class="relref">Section 4</a> of [<a href="#HTTP-MORE-STATUS-CODE" class="cite xref">HTTP-MORE-STATUS-CODE</a>]</span>.<a href="#section-5.3-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="validating-message-signature">
@@ -2498,8 +2485,7 @@ verifier whose cache expires in the same window.<a href="#section-6.10-3" class=
         </h3>
 <p id="section-6.11-1">An unsigned request does not establish whether the sender is human or automated,
 or whether it is evading identification. Origins decide how to handle unsigned
-requests and can request a signature as described in
-<a href="#requesting-message-signature" class="auto internal xref">Section 5.3</a>.<a href="#section-6.11-1" class="pilcrow">¶</a></p>
+requests (<a href="#refusing-requests" class="auto internal xref">Section 5.3</a>).<a href="#section-6.11-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="verification-is-not-authorization">
@@ -3186,10 +3172,11 @@ faster revocation is publishing more often, not signing shorter.<a href="#append
         <h3 id="name-signing-conditionally">
 <a href="#appendix-C.9" class="section-number selfRef">C.9. </a><a href="#name-signing-conditionally" class="section-name selfRef">Signing Conditionally</a>
         </h3>
-<p id="appendix-C.9-1">Agents can sign every request or sign only when an origin requests a signature
-(<a href="#requesting-message-signature" class="auto internal xref">Section 5.3</a>). Conditional signing adds a round trip when
-the origin requires a signature. Non-idempotent requests cannot be automatically
-retried without additional protocol mechanisms; see <span><a href="https://rfc-editor.org/rfc/rfc9110#section-9.2.2" class="relref">Section 9.2.2</a> of [<a href="#HTTP" class="cite xref">HTTP</a>]</span>.<a href="#appendix-C.9-1" class="pilcrow">¶</a></p>
+<p id="appendix-C.9-1">Agents can sign every request or sign conditionally based on local policy or
+prior refusals (<a href="#refusing-requests" class="auto internal xref">Section 5.3</a>). Conditional signing adds a round trip
+when the origin requires a signature. Non-idempotent requests cannot be
+automatically retried without additional protocol mechanisms. See
+<span><a href="https://rfc-editor.org/rfc/rfc9110#section-9.2.2" class="relref">Section 9.2.2</a> of [<a href="#HTTP" class="cite xref">HTTP</a>]</span>.<a href="#appendix-C.9-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="rollout-and-fallback">

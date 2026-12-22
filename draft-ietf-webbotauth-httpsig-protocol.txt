@@ -94,7 +94,7 @@ Table of Contents
        5.2.3.  Replay Protection
        5.2.4.  Additional Headers
        5.2.5.  Sending a Request
-     5.3.  Requesting a Message Signature
+     5.3.  Refusing Requests
      5.4.  Validating Message Signature
      5.5.  Key Distribution and Discovery
        5.5.1.  Directory Format
@@ -566,14 +566,14 @@ Table of Contents
 5.2.4.  Additional Headers
 
    Agents MAY include additional components, such as specific HTTP
-   headers, in the signature.  This can be prompted by the origin
-   requesting additional headers, as described in Section 5.3, or
-   initiated by the agent to provide more information within the
-   signature scope.  For example, an agent might include an HTTP header
-   expressing its intent and sign it.
+   headers, in the signature at their own initiative to provide more
+   information within the signature scope.  For example, an agent might
+   include an HTTP header expressing its intent and sign it.
 
-   Origins MAY ignore certain headers at their own discretion, and
-   request a new signature, as described in Section 5.3.
+   Origins MAY ignore additional covered headers they do not use, and
+   MUST NOT require signers to cover components beyond the minimal
+   baseline defined in Section 5.2 and Section 5.2.1 unless agreed out
+   of band.
 
 5.2.5.  Sending a Request
 
@@ -621,40 +621,20 @@ Signature-Agent: sig="https://signer.example.com/.well-known/http-message-signat
 
              Figure 2: Key resolution follows the first request
 
-5.3.  Requesting a Message Signature
+5.3.  Refusing Requests
 
-   An Origin that expects a signature SHOULD request one from clients
-   that did not provide it, using the Accept-Signature field defined in
-   Section 5 of [HTTP-MESSAGE-SIGNATURES].  If an Agent signs in
-   response, the signature MUST satisfy the requirements in Section 5.2.
-   The Origin MAY request additional parameters defined by
-   [HTTP-MESSAGE-SIGNATURES], including nonce.
-
-   Signature requests MUST be consistent with the requirements in
-   Section 5.2.  Agents MAY ignore signature requests that do not fit
-   their signing policy, as described in Section 5.2 of
-   [HTTP-MESSAGE-SIGNATURES].
+   This document does not define an in-band mechanism for Origins to
+   signal signature support or to negotiate additional covered
+   components beyond the baseline in Section 5.2 and Section 5.2.1.
 
    An Origin can refuse requests without valid signatures using an
    appropriate HTTP status code, usually 403 (Forbidden) (Section 15.5.4
-   of [HTTP]).  The Origin SHOULD include Accept-Signature in that
-   response to indicate its signature requirements.  A valid signature
-   does not guarantee that the request will be accepted; acceptance
-   remains subject to the Origin's policy.
-
-   An Origin can also accept a request without a valid signature and
-   send Accept-Signature in the successful response to indicate that a
-   signed request would receive different treatment.
-
-   Origins that do not send Accept-Signature in either case SHOULD NOT
-   rely on clients sending signatures unless the parties have a private
-   arrangement.  Such arrangements need to specify when and how
-   signatures are sent.
+   of [HTTP]).  A valid signature does not guarantee that the request
+   will be accepted.  Acceptance remains subject to the Origin's policy.
 
    An Origin that detects a signature or nonce has been used more often
-   than its policy permits MAY request a new signature and respond with
-   429 Too Many Requests as defined in Section 4 of
-   [HTTP-MORE-STATUS-CODE].
+   than its policy permits MAY respond with 429 Too Many Requests as
+   defined in Section 4 of [HTTP-MORE-STATUS-CODE].
 
 5.4.  Validating Message Signature
 
@@ -994,8 +974,7 @@ Signature-Agent: sig="https://signer.example.com/.well-known/http-message-signat
 
    An unsigned request does not establish whether the sender is human or
    automated, or whether it is evading identification.  Origins decide
-   how to handle unsigned requests and can request a signature as
-   described in Section 5.3.
+   how to handle unsigned requests (Section 5.3).
 
 6.12.  Verification Is Not Authorization
 
@@ -1456,11 +1435,11 @@ C.8.  Directory Response Signature Lifetimes
 
 C.9.  Signing Conditionally
 
-   Agents can sign every request or sign only when an origin requests a
-   signature (Section 5.3).  Conditional signing adds a round trip when
-   the origin requires a signature.  Non-idempotent requests cannot be
-   automatically retried without additional protocol mechanisms; see
-   Section 9.2.2 of [HTTP].
+   Agents can sign every request or sign conditionally based on local
+   policy or prior refusals (Section 5.3).  Conditional signing adds a
+   round trip when the origin requires a signature.  Non-idempotent
+   requests cannot be automatically retried without additional protocol
+   mechanisms.  See Section 9.2.2 of [HTTP].
 
 C.10.  Rollout and Fallback
 
