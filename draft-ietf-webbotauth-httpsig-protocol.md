@@ -926,9 +926,9 @@ registry ({{Section 4.2 of PROBLEM}}):
 
 | Type URI | Title | Recommended HTTP Status Code | Reference |
 | :--- | :--- | :--- | :--- |
-| `https://iana.org/assignments/http-problem-types#signature-invalid` | Signature Invalid | 401, 403 | {{reporting-verification-errors}} of this document |
-| `https://iana.org/assignments/http-problem-types#signature-expired` | Signature Expired | 401, 403 | {{reporting-verification-errors}} of this document |
-| `https://iana.org/assignments/http-problem-types#signature-key-unknown` | Signature Key Unknown | 401, 403 | {{reporting-verification-errors}} of this document |
+| `https://iana.org/assignments/http-problem-types#signature-invalid` | Signature Invalid | 403 | {{reporting-verification-errors}} of this document |
+| `https://iana.org/assignments/http-problem-types#signature-expired` | Signature Expired | 403 | {{reporting-verification-errors}} of this document |
+| `https://iana.org/assignments/http-problem-types#signature-key-unknown` | Signature Key Unknown | 403 | {{reporting-verification-errors}} of this document |
 
 ## Well-Known 'http-message-signatures-directory' URI {#wkuri-reg}
 
