@@ -379,7 +379,7 @@ buffer request bodies it would otherwise stream.
 {{Section 3.2 of STRUCTURED-HEADERS}}. Its member values MUST be String Items
 that contain an absolute {{URI}}, whose scheme MUST be `https`. Dictionary
 members MUST NOT carry parameters. A verifier MUST ignore a member that carries
-parameters, and MUST ignore any member that is not referenced by a signature. If
+parameters, and MUST ignore any member that is not covered by a signature. If
 dictionary values are not valid URIs, the entire header field MAY be ignored.
 
 Earlier versions of this protocol defined `Signature-Agent` as a bare String,
@@ -543,6 +543,7 @@ Additional requirements are placed on this validation:
 - During step 4, the Origin MAY discard signatures for which the `tag` is not set to `web-bot-auth`.
 - During step 5, the Origin MAY discard signatures for which it does not know the `keyid` for the `Signature-Agent` URL the signature covers.
 - During step 5, if the `keyid` is not known for that URL, the Origin MAY fetch key material as indicated by the `Signature-Agent` header defined in {{signature-agent}}. Fetching key material affects only whether verification is possible, not what a valid signature means ({{discovery-is-not-trust}}).
+- During step 5, a signature for which the Origin does not know the `keyid` MUST NOT cause the request to fail validation if another signature verifies.
 
 Key lookup MUST be keyed on the (URL, key) pair, not on the key alone. A
 verifier that indexes by `keyid` alone will verify a request as coming from one URL
@@ -792,7 +793,7 @@ detected in key directories or out-of-band configuration.
 
 ## Static Signatures
 
-Deployments MUST NOT treat a precomputed Web Bot Auth signature as a long-lived
+Deployments MUST NOT treat a precomputed signature as a long-lived
 access credential. A reusable static signature has bearer-token semantics and can
 be replayed until the covered signature parameters, key, or verifier policy make
 it unusable.
@@ -809,7 +810,7 @@ own limits ({{ssrf}}). All have the same outcome for the request in hand. The
 verifier holds no association between that URL and the signing key, so under
 {{discovery-is-not-trust}} it MUST NOT attribute the request to that URL. It may
 still verify the signature if it holds the key by other means, in which case the
-identifier is the thumbprint ({{no-url}}); otherwise the request is unverified.
+identifier is the thumbprint ({{no-url}}); otherwise the signature is unverified.
 
 They differ in what they say about cached state, and verifiers MUST keep them
 apart. A directory that resolves and does not contain the key is evidence: it is
@@ -1088,7 +1089,7 @@ Origins can apply local policy to each outcome. During deployment, treating
 ## Directory Availability
 
 Directory resources are bootstrap material. Operators serving a directory should
-make it reachable without requiring Web Bot Auth on the directory request. They
+make it reachable without requiring authentication on the directory request. They
 should also avoid bot protection rules that block ordinary verifier fetches of
 the well-known resource.
 
@@ -1209,13 +1210,14 @@ authentication and does not replace signature validation.
 To reduce protocol ossification ({{GREASING}}), signers and directories can
 periodically exercise verifier extensibility paths:
 
-* Signers MAY include an extra `Signature-Agent` dictionary member under a
-  random key that no signature references, exercising the requirement to ignore
-  unreferenced members ({{signature-agent}}).
-* Signers MAY include a second Web Bot Auth signature with an unknown `keyid`
+* Signers can include an extra `Signature-Agent` dictionary member under a
+  random key that no signature covers, exercising the requirement to ignore
+  such members ({{signature-agent}}).
+* Signers can include a second signature with an unknown `keyid`
   under a random label and position, exercising multi-signature handling
-  ({{multiple-signatures}}).
-* Directories MAY include a JWK with an unrecognized `kty` or `alg` member,
+  ({{multiple-signatures}}). Its `Signature-Agent` member should name the
+  signer's own directory.
+* Directories can include a JWK with an unrecognized `kty` or `alg` member,
   exercising {{Section 5 of JWK}}.
 
 ## Deployment Anti-Patterns {#deployment-anti-patterns}
