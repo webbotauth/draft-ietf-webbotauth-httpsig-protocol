@@ -2271,7 +2271,7 @@ to the key thumbprint (<a href="#no-url" class="auto internal xref">Section 4.3<
 A verifier polling a directory on its own schedule is resolving it. So is a
 control plane polling on behalf of the verifiers it serves. None of these options
 constitute redistribution. Nor is a list that names directory URLs rather than embedding
-keys. For instance, <span>[<a href="#REGISTRY" class="cite xref">REGISTRY</a>]</span> works that way, and the verifier still resolves them.<a href="#section-5.5.3-3" class="pilcrow">¶</a></p>
+keys. The verifier still resolves them.<a href="#section-5.5.3-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -2854,10 +2854,6 @@ the purpose of validating signatures.<a href="#section-8.3.1-1.18.1" class="pilc
         <dd>
 <span class="refAuthor">Krasic, C.</span>, <span class="refAuthor">Bishop, M.</span>, and <span class="refAuthor">A. Frindell, Ed.</span>, <span class="refTitle">"QPACK: Field Compression for HTTP/3"</span>, <span class="seriesInfo">RFC 9204</span>, <span class="seriesInfo">DOI 10.17487/RFC9204</span>, <time datetime="2022-06" class="refDate">June 2022</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc9204">https://www.rfc-editor.org/rfc/rfc9204</a>&gt;</span>. </dd>
 <dd class="break"></dd>
-<dt id="REGISTRY">[REGISTRY]</dt>
-        <dd>
-<span class="refAuthor">Guerreiro, M.</span>, <span class="refAuthor">Kirazci, U.</span>, and <span class="refAuthor">T. Meunier</span>, <span class="refTitle">"Registry and Signature Agent card for Web bot auth"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-meunier-webbotauth-registry-04</span>, <time datetime="2026-10-27" class="refDate">27 October 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-meunier-webbotauth-registry-04">https://datatracker.ietf.org/doc/html/draft-meunier-webbotauth-registry-04</a>&gt;</span>. </dd>
-<dd class="break"></dd>
 <dt id="RFC8446">[RFC8446]</dt>
         <dd>
 <span class="refAuthor">Rescorla, E.</span>, <span class="refTitle">"The Transport Layer Security (TLS) Protocol Version 1.3"</span>, <span class="seriesInfo">RFC 8446</span>, <span class="seriesInfo">DOI 10.17487/RFC8446</span>, <time datetime="2018-08" class="refDate">August 2018</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8446">https://www.rfc-editor.org/rfc/rfc8446</a>&gt;</span>. </dd>
@@ -2869,10 +2865,6 @@ the purpose of validating signatures.<a href="#section-8.3.1-1.18.1" class="pilc
 <dt id="RFC9964">[RFC9964]</dt>
         <dd>
 <span class="refAuthor">Prorock, M.</span> and <span class="refAuthor">O. Steele</span>, <span class="refTitle">"ML-DSA for JSON Object Signing and Encryption (JOSE) and CBOR Object Signing and Encryption (COSE)"</span>, <span class="seriesInfo">RFC 9964</span>, <span class="seriesInfo">DOI 10.17487/RFC9964</span>, <time datetime="2026-05" class="refDate">May 2026</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc9964">https://www.rfc-editor.org/rfc/rfc9964</a>&gt;</span>. </dd>
-<dd class="break"></dd>
-<dt id="USE-CASES">[USE-CASES]</dt>
-        <dd>
-<span class="refAuthor">Nottingham, M.</span>, <span class="refTitle">"Use Cases for Authentication of Web Bots"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-nottingham-webbotauth-use-cases-02</span>, <time datetime="2026-04-01" class="refDate">1 April 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-nottingham-webbotauth-use-cases-02">https://datatracker.ietf.org/doc/html/draft-nottingham-webbotauth-use-cases-02</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="WELLKNOWN-URI">[WELLKNOWN-URI]</dt>
       <dd>
@@ -2888,9 +2880,8 @@ the purpose of validating signatures.<a href="#section-8.3.1-1.18.1" class="pilc
       <h2 id="name-use-cases-and-what-they-nee">
 <a href="#appendix-A" class="section-number selfRef">Appendix A. </a><a href="#name-use-cases-and-what-they-nee" class="section-name selfRef">Use Cases and What They Need</a>
       </h2>
-<p id="appendix-A-1"><span>[<a href="#USE-CASES" class="cite xref">USE-CASES</a>]</span> collects the use cases this group has discussed. Most are served
-by the URL alone. The table below records which ones need the domain binding in
-<a href="#origin-binding-appendix" class="auto internal xref">Appendix B</a>, and why.<a href="#appendix-A-1" class="pilcrow">¶</a></p>
+<p id="appendix-A-1">Most use cases are served by the URL alone. The table below records which ones
+need the domain binding in <a href="#origin-binding-appendix" class="auto internal xref">Appendix B</a>, and why.<a href="#appendix-A-1" class="pilcrow">¶</a></p>
 <span id="name-use-cases-and-the-identifie"></span><table class="center" id="table-3">
         <caption>
 <a href="#table-3" class="selfRef">Table 3</a>:

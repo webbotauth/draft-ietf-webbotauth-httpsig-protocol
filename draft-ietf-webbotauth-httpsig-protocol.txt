@@ -810,8 +810,8 @@ Signature-Agent: sig="https://signer.example.com/.well-known/http-message-signat
    polling a directory on its own schedule is resolving it.  So is a
    control plane polling on behalf of the verifiers it serves.  None of
    these options constitute redistribution.  Nor is a list that names
-   directory URLs rather than embedding keys.  For instance, [REGISTRY]
-   works that way, and the verifier still resolves them.
+   directory URLs rather than embedding keys.  The verifier still
+   resolves them.
 
 5.6.  Session Considerations
 
@@ -1212,12 +1212,6 @@ Signature-Agent: sig="https://signer.example.com/.well-known/http-message-signat
               DOI 10.17487/RFC9204, June 2022,
               <https://www.rfc-editor.org/rfc/rfc9204>.
 
-   [REGISTRY] Guerreiro, M., Kirazci, U., and T. Meunier, "Registry and
-              Signature Agent card for Web bot auth", Work in Progress,
-              Internet-Draft, draft-meunier-webbotauth-registry-04, 27
-              October 2026, <https://datatracker.ietf.org/doc/html/
-              draft-meunier-webbotauth-registry-04>.
-
    [RFC8446]  Rescorla, E., "The Transport Layer Security (TLS) Protocol
               Version 1.3", RFC 8446, DOI 10.17487/RFC8446, August 2018,
               <https://www.rfc-editor.org/rfc/rfc8446>.
@@ -1234,13 +1228,6 @@ Signature-Agent: sig="https://signer.example.com/.well-known/http-message-signat
               Encryption (COSE)", RFC 9964, DOI 10.17487/RFC9964, May
               2026, <https://www.rfc-editor.org/rfc/rfc9964>.
 
-   [USE-CASES]
-              Nottingham, M., "Use Cases for Authentication of Web
-              Bots", Work in Progress, Internet-Draft, draft-nottingham-
-              webbotauth-use-cases-02, 1 April 2026,
-              <https://datatracker.ietf.org/doc/html/draft-nottingham-
-              webbotauth-use-cases-02>.
-
    [WELLKNOWN-URI]
               Nottingham, M., "Well-Known Uniform Resource Identifiers
               (URIs)", RFC 8615, DOI 10.17487/RFC8615, May 2019,
@@ -1248,9 +1235,8 @@ Signature-Agent: sig="https://signer.example.com/.well-known/http-message-signat
 
 Appendix A.  Use Cases and What They Need
 
-   [USE-CASES] collects the use cases this group has discussed.  Most
-   are served by the URL alone.  The table below records which ones need
-   the domain binding in Appendix B, and why.
+   Most use cases are served by the URL alone.  The table below records
+   which ones need the domain binding in Appendix B, and why.
 
    +=============================+===========================+========+
    | Use case                    | What the origin does      | Needs  |
