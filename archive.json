@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-20T03:58:28.714120+00:00",
+  "timestamp": "2026-12-22T05:51:35.295259+00:00",
   "repo": "webbotauth/draft-ietf-webbotauth-httpsig-protocol",
   "labels": [
     {
@@ -8350,7 +8350,7 @@
       "labels": [],
       "body": "Closes #154.\n\nUpdates Key Distribution and Discovery so the verifier fetches the query-stripped identifier itself rather than the member value as sent, preventing unauthenticated clients from replacing or negatively caching a directory under that identifier via arbitrary query strings.",
       "createdAt": "2026-12-16T13:37:50Z",
-      "updatedAt": "2026-12-16T13:37:50Z",
+      "updatedAt": "2026-12-21T20:04:50Z",
       "baseRepository": "webbotauth/draft-ietf-webbotauth-httpsig-protocol",
       "baseRefName": "main",
       "baseRefOid": "4c3dd9a5b905dbebec8514f76b6f770e12139977",
@@ -8362,7 +8362,21 @@
       "mergedBy": null,
       "mergeCommit": null,
       "comments": [],
-      "reviews": []
+      "reviews": [
+        {
+          "id": "PRR_kwDOOXJyWM8AAAABgE_LLQ",
+          "commit": {
+            "abbreviatedOid": "243e046"
+          },
+          "author": "sandormajor",
+          "authorAssociation": "CONTRIBUTOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-21T20:04:50Z",
+          "updatedAt": "2026-12-21T20:04:50Z",
+          "comments": []
+        }
+      ]
     },
     {
       "number": 171,
@@ -8376,13 +8390,13 @@
       "labels": [],
       "body": "Closes #142.\n\nAdds minimal, focused verification error reporting using the `Problem-Details` header (`draft-nottingham-problem-header`) and RFC 9457:\n- Registers three problem types directly in the IANA HTTP Problem Types registry: `signature-invalid`, `signature-expired`, and `signature-key-unknown` (intentionally not exposing directory fetch state).\n- Defines a single optional header-compatible extension member, `label` (String), to point at the relevant signature.\n- Uses `SHOULD` on verification failure refusals, without adding a separate reason-code registry or check endpoint.",
       "createdAt": "2026-12-16T13:38:23Z",
-      "updatedAt": "2026-12-17T15:18:24Z",
+      "updatedAt": "2026-12-21T13:14:26Z",
       "baseRepository": "webbotauth/draft-ietf-webbotauth-httpsig-protocol",
       "baseRefName": "main",
       "baseRefOid": "4c3dd9a5b905dbebec8514f76b6f770e12139977",
       "headRepository": "thibmeu/draft-ietf-webbotauth-httpsig-protocol",
       "headRefName": "issue-142-problem-details",
-      "headRefOid": "18d6c8438bea682976ded75c5ca49e94c2d6af3e",
+      "headRefOid": "4aa176781dae913bcb087b37524058bdf3aa3065",
       "closedAt": null,
       "mergedAt": null,
       "mergedBy": null,
@@ -8394,9 +8408,37 @@
           "body": "@thibmeu to be sent to the list as there is a thread already",
           "createdAt": "2026-12-17T15:18:24Z",
           "updatedAt": "2026-12-17T15:18:24Z"
+        },
+        {
+          "author": "frostyhand",
+          "authorAssociation": "CONTRIBUTOR",
+          "body": "Glad to see this land in the protocol draft. One point, from the clock discussion in #142.\n\n`signature-expired` covers both a passed `expires` and a `created` that is later than the verifier's clock allows. The agent has to do different things for each. A passed `expires` means sign again. A `created` in the future means one of the two clocks is off, and signing again with the same clock fails the same way, so the agent retries forever and nobody looks at the clock.\n\nStephen Smith and I ended up splitting these in #142 for that reason. Would you take a separate type for the future `created` case (something like `signature-created-ahead`)? Happy to send the text.\n",
+          "createdAt": "2026-12-21T02:17:50Z",
+          "updatedAt": "2026-12-21T02:17:50Z"
         }
       ],
-      "reviews": []
+      "reviews": [
+        {
+          "id": "PRR_kwDOOXJyWM8AAAABf-bybA",
+          "commit": {
+            "abbreviatedOid": "4aa1767"
+          },
+          "author": "antunjurkovic-collab",
+          "authorAssociation": "NONE",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-21T13:14:26Z",
+          "updatedAt": "2026-12-21T13:14:26Z",
+          "comments": [
+            {
+              "originalPosition": 76,
+              "body": "Should these rows recommend only `403` for a standalone Web Bot Auth verification refusal? A `401` requires an applicable `WWW-Authenticate` challenge ([RFC 9110 \u00a715.5.2](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.2)), and this draft doesn't define one. Listing only `403` would match the reasoning in [commit 6131752](https://github.com/webbotauth/draft-ietf-webbotauth-httpsig-protocol/commit/6131752) without ruling out `401` when an origin sends an applicable challenge.",
+              "createdAt": "2026-12-21T13:14:26Z",
+              "updatedAt": "2026-12-21T13:14:26Z"
+            }
+          ]
+        }
+      ]
     },
     {
       "number": 172,
@@ -8410,7 +8452,7 @@
       "labels": [],
       "body": "Closes #145.\n\nFollowing IETF 127 discussion:\n- Removes `Accept-Signature` negotiation and does not introduce origin-side signaling.\n- Fixes the minimal baseline of covered components in the protocol; agents may cover additional components at their own initiative, and origins must not require extra components in-band.\n- Updates cross-references in Additional Headers, Unsigned Requests, and Signing Conditionally.",
       "createdAt": "2026-12-16T13:38:58Z",
-      "updatedAt": "2026-12-17T18:04:05Z",
+      "updatedAt": "2026-12-21T19:17:44Z",
       "baseRepository": "webbotauth/draft-ietf-webbotauth-httpsig-protocol",
       "baseRefName": "main",
       "baseRefOid": "4c3dd9a5b905dbebec8514f76b6f770e12139977",
@@ -8437,7 +8479,21 @@
           "updatedAt": "2026-12-17T18:04:05Z"
         }
       ],
-      "reviews": []
+      "reviews": [
+        {
+          "id": "PRR_kwDOOXJyWM8AAAABgESoPQ",
+          "commit": {
+            "abbreviatedOid": "1ece41b"
+          },
+          "author": "sandormajor",
+          "authorAssociation": "CONTRIBUTOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-21T19:17:44Z",
+          "updatedAt": "2026-12-21T19:17:44Z",
+          "comments": []
+        }
+      ]
     },
     {
       "number": 173,
@@ -8451,7 +8507,7 @@
       "labels": [],
       "body": "Closes #163.\n\nAdds a minimal subsection in Privacy Considerations noting centralization, consolidation, and exclusion risks of requiring signed bot identification, referencing RFC 9518.",
       "createdAt": "2026-12-16T13:39:25Z",
-      "updatedAt": "2026-12-16T13:43:00Z",
+      "updatedAt": "2026-12-21T19:14:03Z",
       "baseRepository": "webbotauth/draft-ietf-webbotauth-httpsig-protocol",
       "baseRefName": "main",
       "baseRefOid": "4c3dd9a5b905dbebec8514f76b6f770e12139977",
@@ -8463,7 +8519,21 @@
       "mergedBy": null,
       "mergeCommit": null,
       "comments": [],
-      "reviews": []
+      "reviews": [
+        {
+          "id": "PRR_kwDOOXJyWM8AAAABgEPqBA",
+          "commit": {
+            "abbreviatedOid": "d8be156"
+          },
+          "author": "sandormajor",
+          "authorAssociation": "CONTRIBUTOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-21T19:14:03Z",
+          "updatedAt": "2026-12-21T19:14:03Z",
+          "comments": []
+        }
+      ]
     },
     {
       "number": 174,
@@ -8527,7 +8597,7 @@
       "labels": [],
       "body": "Closes #169.\n\n- Clarifies in `Signature-Agent` that verifiers MUST ignore members not referenced by a signature.\n- Adds a concise `Greasing` subsection in Deployment Guidance referencing `draft-iab-protocol-greasing` (unreferenced `Signature-Agent` members, unverifiable sibling signatures, and unrecognized JWK `kty`/`alg` entries).",
       "createdAt": "2026-12-16T13:40:35Z",
-      "updatedAt": "2026-12-16T13:43:52Z",
+      "updatedAt": "2026-12-21T19:12:15Z",
       "baseRepository": "webbotauth/draft-ietf-webbotauth-httpsig-protocol",
       "baseRefName": "main",
       "baseRefOid": "4c3dd9a5b905dbebec8514f76b6f770e12139977",
@@ -8538,8 +8608,30 @@
       "mergedAt": null,
       "mergedBy": null,
       "mergeCommit": null,
-      "comments": [],
-      "reviews": []
+      "comments": [
+        {
+          "author": "frostyhand",
+          "authorAssociation": "CONTRIBUTOR",
+          "body": "I ran the three grease patterns from this PR against the verifiers I could reach. The unreferenced `Signature-Agent` member is fine everywhere, first or last.\n\nThe second signature breaks today. With no label from the caller, web-bot-auth 0.3.0 and the live demo verifier reject the request when the grease signature has the same `alg` as the real one (\"An explicit label is required when multiple signatures share the highest-precedence algorithm\"). With a different `alg` it goes through. So a signer following this bullet as written gets refused by the reference library, and the verifier can't pass a label because the grease label is random.\n\nI see two fixes. One is to say the grease signature uses an `alg` the real one doesn't. The other is to say a verifier must not refuse a request just because one signature has an unknown `keyid` while another one verifies, and have the library try each candidate. I'd go with the second, since the first just moves the ossification onto `alg`. Which do you prefer?\n\nCases and results: https://github.com/frostyhand/webbotauth-conformance/tree/main/results/2026-12-grease\n",
+          "createdAt": "2026-12-21T01:52:55Z",
+          "updatedAt": "2026-12-21T01:52:55Z"
+        }
+      ],
+      "reviews": [
+        {
+          "id": "PRR_kwDOOXJyWM8AAAABgEOKRQ",
+          "commit": {
+            "abbreviatedOid": "6bc4cd3"
+          },
+          "author": "sandormajor",
+          "authorAssociation": "CONTRIBUTOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-21T19:12:15Z",
+          "updatedAt": "2026-12-21T19:12:15Z",
+          "comments": []
+        }
+      ]
     },
     {
       "number": 179,
@@ -8557,7 +8649,7 @@
       ],
       "body": "@sandormajor going through the list and github\n\nWe'll need to contact folks at some point",
       "createdAt": "2026-12-18T14:36:16Z",
-      "updatedAt": "2026-12-19T15:04:33Z",
+      "updatedAt": "2026-12-21T19:10:03Z",
       "baseRepository": "webbotauth/draft-ietf-webbotauth-httpsig-protocol",
       "baseRefName": "main",
       "baseRefOid": "e1ce9ba574b0824e5c5ca44e036e05d2cf02dc92",
@@ -8582,6 +8674,19 @@
           "createdAt": "2026-12-19T13:44:31Z",
           "updatedAt": "2026-12-19T13:44:31Z",
           "comments": []
+        },
+        {
+          "id": "PRR_kwDOOXJyWM8AAAABgEMMiA",
+          "commit": {
+            "abbreviatedOid": "d686e95"
+          },
+          "author": "sandormajor",
+          "authorAssociation": "CONTRIBUTOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-21T19:10:03Z",
+          "updatedAt": "2026-12-21T19:10:03Z",
+          "comments": []
         }
       ]
     },
@@ -8601,7 +8706,7 @@
       ],
       "body": "Closes #176\r\n\r\n@sandormajor ",
       "createdAt": "2026-12-18T16:24:09Z",
-      "updatedAt": "2026-12-18T16:31:43Z",
+      "updatedAt": "2026-12-21T19:09:31Z",
       "baseRepository": "webbotauth/draft-ietf-webbotauth-httpsig-protocol",
       "baseRefName": "main",
       "baseRefOid": "e1ce9ba574b0824e5c5ca44e036e05d2cf02dc92",
@@ -8613,7 +8718,21 @@
       "mergedBy": null,
       "mergeCommit": null,
       "comments": [],
-      "reviews": []
+      "reviews": [
+        {
+          "id": "PRR_kwDOOXJyWM8AAAABgELxTw",
+          "commit": {
+            "abbreviatedOid": "9ab82df"
+          },
+          "author": "sandormajor",
+          "authorAssociation": "CONTRIBUTOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-21T19:09:31Z",
+          "updatedAt": "2026-12-21T19:09:31Z",
+          "comments": []
+        }
+      ]
     },
     {
       "number": 181,
@@ -8631,7 +8750,7 @@
       ],
       "body": "Closes #177\r\nCloses #178\r\n\r\nRemoves the informative references to `draft-nottingham-webbotauth-use-cases` and `draft-meunier-webbotauth-registry` and trims their two citations in the text.\r\n\r\n@sandormajor ",
       "createdAt": "2026-12-18T16:32:06Z",
-      "updatedAt": "2026-12-18T16:34:06Z",
+      "updatedAt": "2026-12-21T19:08:02Z",
       "baseRepository": "webbotauth/draft-ietf-webbotauth-httpsig-protocol",
       "baseRefName": "main",
       "baseRefOid": "e1ce9ba574b0824e5c5ca44e036e05d2cf02dc92",
@@ -8643,7 +8762,21 @@
       "mergedBy": null,
       "mergeCommit": null,
       "comments": [],
-      "reviews": []
+      "reviews": [
+        {
+          "id": "PRR_kwDOOXJyWM8AAAABgEKnaQ",
+          "commit": {
+            "abbreviatedOid": "ba7ca69"
+          },
+          "author": "sandormajor",
+          "authorAssociation": "CONTRIBUTOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-21T19:08:02Z",
+          "updatedAt": "2026-12-21T19:08:02Z",
+          "comments": []
+        }
+      ]
     }
   ]
 }
