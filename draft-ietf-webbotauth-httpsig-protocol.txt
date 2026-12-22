@@ -5,8 +5,8 @@
 Web Bot Auth                                                  T. Meunier
 Internet-Draft                                                Cloudflare
 Intended status: Standards Track                                S. Major
-Expires: 20 June 2027                                             Google
-                                                        17 December 2026
+Expires: 25 June 2027                                             Google
+                                                        22 December 2026
 
 
              HTTP Message Signatures for automated traffic
@@ -56,7 +56,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 20 June 2027.
+   This Internet-Draft will expire on 25 June 2027.
 
 Copyright Notice
 
@@ -710,10 +710,13 @@ Signature-Agent: sig="https://signer.example.com/.well-known/http-message-signat
    redirects.
 
    The URL the verifier resolved is the identifier, with any query
-   discarded.  The verifier fetches the member value as sent, so the
-   query is dropped from the identifier and not from the request.
-   Otherwise one key set would yield an identifier per spelling, and an
-   Agent could mint them at will.
+   discarded.  The verifier fetches the identifier itself, so the query
+   is dropped from both the identifier and the request.  Otherwise one
+   key set would yield an identifier per spelling, and an Agent could
+   mint them at will.  Fetching a client-chosen query would also let an
+   unauthenticated client influence which response is cached under the
+   identifier, because key material is fetched before the signature can
+   be verified.
 
    Identifiers are compared after normalization as described in
    Section 6.2.2 of [URI] and Section 6.2.3 of [URI].  Two identifiers

@@ -1052,7 +1052,7 @@ svg {
 </tr></thead>
 <tfoot><tr>
 <td class="left">Meunier &amp; Major</td>
-<td class="center">Expires 20 June 2027</td>
+<td class="center">Expires 25 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1065,12 +1065,12 @@ svg {
 <dd class="internet-draft">draft-ietf-webbotauth-httpsig-protocol-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-12-17" class="published">17 December 2026</time>
+<time datetime="2026-12-22" class="published">22 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Standards Track</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-06-20">20 June 2027</time></dd>
+<dd class="expires"><time datetime="2027-06-25">25 June 2027</time></dd>
 <dt class="label-authors">Authors:</dt>
 <dd class="authors">
 <div class="author">
@@ -1130,7 +1130,7 @@ directory is served.<a href="#section-abstract-2" class="pilcrow">¶</a></p>
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 20 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 25 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -2178,9 +2178,12 @@ and interprets the response as a JWK Set.<a href="#section-5.5-2" class="pilcrow
 status code. A verifier <span class="bcp14">MUST</span> treat all other HTTP status codes as discovery
 failures and <span class="bcp14">MUST NOT</span> automatically follow HTTP redirects.<a href="#section-5.5-3" class="pilcrow">¶</a></p>
 <p id="section-5.5-4">The URL the verifier resolved is the identifier, with any query discarded. The
-verifier fetches the member value as sent, so the query is dropped from the
-identifier and not from the request. Otherwise one key set would yield an
-identifier per spelling, and an Agent could mint them at will.<a href="#section-5.5-4" class="pilcrow">¶</a></p>
+verifier fetches the identifier itself, so the query is dropped from both the
+identifier and the request. Otherwise one key set would yield an identifier per
+spelling, and an Agent could mint them at will. Fetching a client-chosen query
+would also let an unauthenticated client influence which response is cached
+under the identifier, because key material is fetched before the signature can
+be verified.<a href="#section-5.5-4" class="pilcrow">¶</a></p>
 <p id="section-5.5-5">Identifiers are compared after normalization as described in
 <span><a href="https://rfc-editor.org/rfc/rfc3986#section-6.2.2" class="relref">Section 6.2.2</a> of [<a href="#URI" class="cite xref">URI</a>]</span> and <span><a href="https://rfc-editor.org/rfc/rfc3986#section-6.2.3" class="relref">Section 6.2.3</a> of [<a href="#URI" class="cite xref">URI</a>]</span>. Two identifiers are the
 same when their normalized forms are equal octet for octet.<a href="#section-5.5-5" class="pilcrow">¶</a></p>
