@@ -1459,27 +1459,13 @@ directory is served.<a href="#section-abstract-2" class="pilcrow">¶</a></p>
             </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.15">
-            <p id="section-toc.1-1.15.1"><a href="#appendix-F" class="auto internal xref">Appendix F</a>.  <a href="#name-implementations" class="internal xref">Implementations</a></p>
-<ul class="compact toc ulBare ulEmpty">
-<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.15.2.1">
-                <p id="section-toc.1-1.15.2.1.1"><a href="#appendix-F.1" class="auto internal xref">F.1</a>.  <a href="#name-clients" class="internal xref">Clients</a></p>
-</li>
-              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.15.2.2">
-                <p id="section-toc.1-1.15.2.2.1"><a href="#appendix-F.2" class="auto internal xref">F.2</a>.  <a href="#name-servers" class="internal xref">Servers</a></p>
-</li>
-              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.15.2.3">
-                <p id="section-toc.1-1.15.2.3.1"><a href="#appendix-F.3" class="auto internal xref">F.3</a>.  <a href="#name-test-vectors-2" class="internal xref">Test Vectors</a></p>
-</li>
-            </ul>
+            <p id="section-toc.1-1.15.1"><a href="#appendix-F" class="auto internal xref"></a><a href="#name-acknowledgments" class="internal xref">Acknowledgments</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.16">
-            <p id="section-toc.1-1.16.1"><a href="#appendix-G" class="auto internal xref"></a><a href="#name-acknowledgments" class="internal xref">Acknowledgments</a></p>
+            <p id="section-toc.1-1.16.1"><a href="#appendix-G" class="auto internal xref"></a><a href="#name-changelog" class="internal xref">Changelog</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.17">
-            <p id="section-toc.1-1.17.1"><a href="#appendix-H" class="auto internal xref"></a><a href="#name-changelog" class="internal xref">Changelog</a></p>
-</li>
-          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.18">
-            <p id="section-toc.1-1.18.1"><a href="#appendix-I" class="auto internal xref"></a><a href="#name-authors-addresses" class="internal xref">Authors' Addresses</a></p>
+            <p id="section-toc.1-1.17.1"><a href="#appendix-H" class="auto internal xref"></a><a href="#name-authors-addresses" class="internal xref">Authors' Addresses</a></p>
 </li>
         </ul>
 </nav>
@@ -4092,107 +4078,12 @@ Signature: binding0=:Fu81H4NPldcrhhbkbNf4F2C+8O/UBBqwKPwG/VibWOFFoml\
 </div>
 </section>
 </div>
-<div id="implementations">
-<section id="appendix-F">
-      <h2 id="name-implementations">
-<a href="#appendix-F" class="section-number selfRef">Appendix F. </a><a href="#name-implementations" class="section-name selfRef">Implementations</a>
-      </h2>
-<p id="appendix-F-1">This draft has a couple of public implementations. A demonstration server has been deployed to <a href="https://http-message-signatures-example.research.cloudflare.com/">https://http-message-signatures-example.research.cloudflare.com/</a>.<a href="#appendix-F-1" class="pilcrow">¶</a></p>
-<p id="appendix-F-2">It uses ed25519 example signing and verifying keys defined in <span><a href="https://rfc-editor.org/rfc/rfc9421#appendix-B.1.4" class="relref">Appendix B.1.4</a> of [<a href="#HTTP-MESSAGE-SIGNATURES" class="cite xref">HTTP-MESSAGE-SIGNATURES</a>]</span>.<a href="#appendix-F-2" class="pilcrow">¶</a></p>
-<div id="clients">
-<section id="appendix-F.1">
-        <h3 id="name-clients">
-<a href="#appendix-F.1" class="section-number selfRef">F.1. </a><a href="#name-clients" class="section-name selfRef">Clients</a>
-        </h3>
-<p id="appendix-F.1-1">draft-meunier-webbotauth-httpsig-protocol-00<a href="#appendix-F.1-1" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="appendix-F.1-2.1">
-            <p id="appendix-F.1-2.1.1"><a href="https://github.com/cloudflare/web-bot-auth">Chrome MV3</a> (TypeScript)<a href="#appendix-F.1-2.1.1" class="pilcrow">¶</a></p>
-</li>
-          <li class="normal" id="appendix-F.1-2.2">
-            <p id="appendix-F.1-2.2.1"><a href="https://github.com/cloudflare/web-bot-auth">Cloudflare Workers</a> (TypeScript)<a href="#appendix-F.1-2.2.1" class="pilcrow">¶</a></p>
-</li>
-          <li class="normal" id="appendix-F.1-2.3">
-            <p id="appendix-F.1-2.3.1"><a href="https://github.com/cloudflare/web-bot-auth">Rust binaries</a> (Rust)<a href="#appendix-F.1-2.3.1" class="pilcrow">¶</a></p>
-</li>
-        </ul>
-<p id="appendix-F.1-3">draft-meunier-web-bot-auth-architecture-03<a href="#appendix-F.1-3" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="appendix-F.1-4.1">
-            <p id="appendix-F.1-4.1.1"><a href="https://github.com/stytchauth/web-bot-auth-example">Puppeteer script</a> (JavaScript)<a href="#appendix-F.1-4.1.1" class="pilcrow">¶</a></p>
-</li>
-          <li class="normal" id="appendix-F.1-4.2">
-            <p id="appendix-F.1-4.2.1"><a href="https://github.com/olipayne/guzzle-web-bot-auth-middleware">Guzzle middleware</a> (PHP)<a href="#appendix-F.1-4.2.1" class="pilcrow">¶</a></p>
-</li>
-          <li class="normal" id="appendix-F.1-4.3">
-            <p id="appendix-F.1-4.3.1"><a href="https://zenn.dev/oymk/articles/944069e5eddc27">Python script</a> (Python)<a href="#appendix-F.1-4.3.1" class="pilcrow">¶</a></p>
-</li>
-          <li class="normal" id="appendix-F.1-4.4">
-            <p id="appendix-F.1-4.4.1"><a href="https://github.com/cyberstormdotmu/bot-authentication">Bot-Authentication</a> (Python)<a href="#appendix-F.1-4.4.1" class="pilcrow">¶</a></p>
-</li>
-          <li class="normal" id="appendix-F.1-4.5">
-            <p id="appendix-F.1-4.5.1"><a href="https://github.com/cloudflare/web-bot-auth">HTTPie plugin</a> (Python)<a href="#appendix-F.1-4.5.1" class="pilcrow">¶</a></p>
-</li>
-          <li class="normal" id="appendix-F.1-4.6">
-            <p id="appendix-F.1-4.6.1"><a href="https://github.com/cyberstormdotmu/bot-authentication">Web scrapers (scrapy/crawl4ai)</a> (Python)<a href="#appendix-F.1-4.6.1" class="pilcrow">¶</a></p>
-</li>
-          <li class="normal" id="appendix-F.1-4.7">
-            <p id="appendix-F.1-4.7.1"><a href="https://github.com/HumanSecurity/human-verified-ai-agent">HUMAN Verified AI Agents</a> (Python)<a href="#appendix-F.1-4.7.1" class="pilcrow">¶</a></p>
-</li>
-          <li class="normal" id="appendix-F.1-4.8">
-            <p id="appendix-F.1-4.8.1"><a href="https://github.com/nomadium/linzer/blob/master/spec/integration/cloudflare_example_research_spec.rb">Linzer</a> (Ruby)<a href="#appendix-F.1-4.8.1" class="pilcrow">¶</a></p>
-</li>
-        </ul>
-</section>
-</div>
-<div id="servers">
-<section id="appendix-F.2">
-        <h3 id="name-servers">
-<a href="#appendix-F.2" class="section-number selfRef">F.2. </a><a href="#name-servers" class="section-name selfRef">Servers</a>
-        </h3>
-<p id="appendix-F.2-1">draft-meunier-webbotauth-httpsig-protocol-00<a href="#appendix-F.2-1" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="appendix-F.2-2.1">
-            <p id="appendix-F.2-2.1.1"><a href="https://github.com/cloudflare/web-bot-auth">Cloudflare Workers</a> (TypeScript)<a href="#appendix-F.2-2.1.1" class="pilcrow">¶</a></p>
-</li>
-        </ul>
-<p id="appendix-F.2-3">draft-ietf-webbotauth-httpsig-protocol-01<a href="#appendix-F.2-3" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="appendix-F.2-4.1">
-            <p id="appendix-F.2-4.1.1"><a href="https://storeware.ai/docs/agents/web-bot-auth">Storeware</a> (TypeScript)<a href="#appendix-F.2-4.1.1" class="pilcrow">¶</a></p>
-</li>
-        </ul>
-<p id="appendix-F.2-5">draft-meunier-web-bot-auth-architecture-03<a href="#appendix-F.2-5" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="appendix-F.2-6.1">
-            <p id="appendix-F.2-6.1.1"><a href="https://github.com/cloudflare/web-bot-auth">Caddy plugin</a> (Go)<a href="#appendix-F.2-6.1.1" class="pilcrow">¶</a></p>
-</li>
-          <li class="normal" id="appendix-F.2-6.2">
-            <p id="appendix-F.2-6.2.1"><a href="https://github.com/garyillyes/web-bot-auth-apache">Apache module</a> (C)<a href="#appendix-F.2-6.2.1" class="pilcrow">¶</a></p>
-</li>
-        </ul>
-</section>
-</div>
-<div id="test-vectors-1">
-<section id="appendix-F.3">
-        <h3 id="name-test-vectors-2">
-<a href="#appendix-F.3" class="section-number selfRef">F.3. </a><a href="#name-test-vectors-2" class="section-name selfRef">Test Vectors</a>
-        </h3>
-<ul class="normal">
-<li class="normal" id="appendix-F.3-1.1">
-            <p id="appendix-F.3-1.1.1">In <a href="https://github.com/cloudflare/web-bot-auth/blob/main/packages/web-bot-auth/test/test_data/web_bot_auth_architecture_v2.json">JSON format</a><a href="#appendix-F.3-1.1.1" class="pilcrow">¶</a></p>
-</li>
-        </ul>
-</section>
-</div>
-</section>
-</div>
 <div id="acknowledgments">
-<section id="appendix-G">
+<section id="appendix-F">
       <h2 id="name-acknowledgments">
 <a href="#name-acknowledgments" class="section-name selfRef">Acknowledgments</a>
       </h2>
-<p id="appendix-G-1">The editor would also like to thank the following individuals (listed in alphabetical order) for feedback, insight, and implementation of this document -
+<p id="appendix-F-1">The editor would also like to thank the following individuals (listed in alphabetical order) for feedback, insight, and implementation of this document -
 Marwan Fayed,
 Maxime Guerreiro,
 Scott Hendrickson,
@@ -4204,288 +4095,288 @@ Eugenio Panero,
 Lucas Pardue,
 Malte Ubl,
 Loganaden Velvindron,
-Tanya Verma.<a href="#appendix-G-1" class="pilcrow">¶</a></p>
+Tanya Verma.<a href="#appendix-F-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="changelog">
-<section id="appendix-H">
+<section id="appendix-G">
       <h2 id="name-changelog">
 <a href="#name-changelog" class="section-name selfRef">Changelog</a>
       </h2>
-<p id="appendix-H-1">draft-ietf-webbotauth-httpsig-protocol-01<a href="#appendix-H-1" class="pilcrow">¶</a></p>
+<p id="appendix-G-1">draft-ietf-webbotauth-httpsig-protocol-01<a href="#appendix-G-1" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="appendix-H-2.1">
-          <p id="appendix-H-2.1.1">Make every <code>Signature-Agent</code> value a direct JWK Set URI. Remove the
-<code>directory</code>, <code>jwks_uri</code>, and <code>cimd</code> types.<a href="#appendix-H-2.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="appendix-G-2.1">
+          <p id="appendix-G-2.1.1">Make every <code>Signature-Agent</code> value a direct JWK Set URI. Remove the
+<code>directory</code>, <code>jwks_uri</code>, and <code>cimd</code> types.<a href="#appendix-G-2.1.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-H-2.2">
-          <p id="appendix-H-2.2.1">Recommend that an Origin expecting a signature request one with
-<code>Accept-Signature</code>. Describe signing only on request.<a href="#appendix-H-2.2.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-G-2.2">
+          <p id="appendix-G-2.2.1">Recommend that an Origin expecting a signature request one with
+<code>Accept-Signature</code>. Describe signing only on request.<a href="#appendix-G-2.2.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-H-2.3">
-          <p id="appendix-H-2.3.1">Separate the JWK <code>alg</code> from the signature <code>alg</code>.<a href="#appendix-H-2.3.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-G-2.3">
+          <p id="appendix-G-2.3.1">Separate the JWK <code>alg</code> from the signature <code>alg</code>.<a href="#appendix-G-2.3.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-H-2.4">
-          <p id="appendix-H-2.4.1">Use distinct <code>Signature-Agent</code> URLs for a crawler and a user-directed agent.<a href="#appendix-H-2.4.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-G-2.4">
+          <p id="appendix-G-2.4.1">Use distinct <code>Signature-Agent</code> URLs for a crawler and a user-directed agent.<a href="#appendix-G-2.4.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-H-2.5">
-          <p id="appendix-H-2.5.1">State that identifiers allow correlation across origins.<a href="#appendix-H-2.5.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-G-2.5">
+          <p id="appendix-G-2.5.1">State that identifiers allow correlation across origins.<a href="#appendix-G-2.5.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
-<p id="appendix-H-3">draft-meunier-webbotauth-httpsig-protocol-02<a href="#appendix-H-3" class="pilcrow">¶</a></p>
+<p id="appendix-G-3">draft-meunier-webbotauth-httpsig-protocol-02<a href="#appendix-G-3" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="appendix-H-4.1">
-          <p id="appendix-H-4.1.1">Require <code>Signature-Agent</code> on every signed request, and require each signature
+<li class="normal" id="appendix-G-4.1">
+          <p id="appendix-G-4.1.1">Require <code>Signature-Agent</code> on every signed request, and require each signature
 to cover the member keyed to its own label. Drop the test vectors that omitted
 the header. Recast the no-URL identifier as a verifier state, not an Agent
-mode.<a href="#appendix-H-4.1.1" class="pilcrow">¶</a></p>
+mode.<a href="#appendix-G-4.1.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-H-4.2">
-          <p id="appendix-H-4.2.1">Defer <code>Signature-Key</code> to draft-hardt-httpbis-signature-key.<a href="#appendix-H-4.2.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-G-4.2">
+          <p id="appendix-G-4.2.1">Defer <code>Signature-Key</code> to draft-hardt-httpbis-signature-key.<a href="#appendix-G-4.2.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-H-4.3">
-          <p id="appendix-H-4.3.1">List the components an Agent may cover beyond the required set.<a href="#appendix-H-4.3.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-G-4.3">
+          <p id="appendix-G-4.3.1">List the components an Agent may cover beyond the required set.<a href="#appendix-G-4.3.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-H-4.4">
-          <p id="appendix-H-4.4.1">Drop the 2119 keywords from the human binding guidance in Privacy
-Considerations.<a href="#appendix-H-4.4.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-G-4.4">
+          <p id="appendix-G-4.4.1">Drop the 2119 keywords from the human binding guidance in Privacy
+Considerations.<a href="#appendix-G-4.4.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-H-4.5">
-          <p id="appendix-H-4.5.1">Require discovery to return <code>200 (OK)</code> and prohibit redirects.<a href="#appendix-H-4.5.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-G-4.5">
+          <p id="appendix-G-4.5.1">Require discovery to return <code>200 (OK)</code> and prohibit redirects.<a href="#appendix-G-4.5.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-H-4.6">
-          <p id="appendix-H-4.6.1">Make directory response signatures optional for directly resolved keys.<a href="#appendix-H-4.6.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-G-4.6">
+          <p id="appendix-G-4.6.1">Make directory response signatures optional for directly resolved keys.<a href="#appendix-G-4.6.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-H-4.7">
-          <p id="appendix-H-4.7.1">Defer replay protection, including nonce handling, to
-<span>[<a href="#HTTP-MESSAGE-SIGNATURES" class="cite xref">HTTP-MESSAGE-SIGNATURES</a>]</span>.<a href="#appendix-H-4.7.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-G-4.7">
+          <p id="appendix-G-4.7.1">Defer replay protection, including nonce handling, to
+<span>[<a href="#HTTP-MESSAGE-SIGNATURES" class="cite xref">HTTP-MESSAGE-SIGNATURES</a>]</span>.<a href="#appendix-G-4.7.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-H-4.8">
-          <p id="appendix-H-4.8.1">Add a signed directory response test vector.<a href="#appendix-H-4.8.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-G-4.8">
+          <p id="appendix-G-4.8.1">Add a signed directory response test vector.<a href="#appendix-G-4.8.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-H-4.9">
-          <p id="appendix-H-4.9.1">Redraw the figures. The overview figure now shows the architecture, naming
+        <li class="normal" id="appendix-G-4.9">
+          <p id="appendix-G-4.9.1">Redraw the figures. The overview figure now shows the architecture, naming
 who publishes and who resolves, rather than a message order, and places the
 Agent inside the User. The sending figure shows key resolution following the
 first request, conditional on the keys not already being resolved, and the
-request example moves out of it.<a href="#appendix-H-4.9.1" class="pilcrow">¶</a></p>
+request example moves out of it.<a href="#appendix-G-4.9.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
-<p id="appendix-H-5">draft-meunier-webbotauth-httpsig-protocol-01<a href="#appendix-H-5" class="pilcrow">¶</a></p>
+<p id="appendix-G-5">draft-meunier-webbotauth-httpsig-protocol-01<a href="#appendix-G-5" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="appendix-H-6.1">
-          <p id="appendix-H-6.1.1">Add an Identifiers and Trust Model section: opaque and domain binding modes.<a href="#appendix-H-6.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="appendix-G-6.1">
+          <p id="appendix-G-6.1.1">Add an Identifiers and Trust Model section: opaque and domain binding modes.<a href="#appendix-G-6.1.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-H-6.2">
-          <p id="appendix-H-6.2.1">Describe the document as a protocol throughout (was: architecture).<a href="#appendix-H-6.2.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-G-6.2">
+          <p id="appendix-G-6.2.1">Describe the document as a protocol throughout (was: architecture).<a href="#appendix-G-6.2.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-H-6.3">
-          <p id="appendix-H-6.3.1">Fold <code>draft-meunier-webbotauth-httpsig-directory</code> into this document with its
-IANA registrations, and move to Standards Track.<a href="#appendix-H-6.3.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-G-6.3">
+          <p id="appendix-G-6.3.1">Fold <code>draft-meunier-webbotauth-httpsig-directory</code> into this document with its
+IANA registrations, and move to Standards Track.<a href="#appendix-G-6.3.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-H-6.4">
-          <p id="appendix-H-6.4.1">Anchor identity on the resolved <code>Signature-Agent</code> URL rather than the key.
+        <li class="normal" id="appendix-G-6.4">
+          <p id="appendix-G-6.4.1">Anchor identity on the resolved <code>Signature-Agent</code> URL rather than the key.
 Rotation is the same URL serving a new key; the thumbprint identifies only
 when no URL is sent. A <code>directory</code> value is an origin, identifiers are
-normalized before comparison, and <code>kid</code> equals the key thumbprint.<a href="#appendix-H-6.4.1" class="pilcrow">¶</a></p>
+normalized before comparison, and <code>kid</code> equals the key thumbprint.<a href="#appendix-G-6.4.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-H-6.5">
-          <p id="appendix-H-6.5.1">Define attribution: lookup on the (URL, key) pair, what redistributed key
+        <li class="normal" id="appendix-G-6.5">
+          <p id="appendix-G-6.5.1">Define attribution: lookup on the (URL, key) pair, what redistributed key
 material must carry, which source wins when two disagree, what a failed
 resolution means, a bound on the resolution behind it, and rejection
-of directory response signatures dated in the future.<a href="#appendix-H-6.5.1" class="pilcrow">¶</a></p>
+of directory response signatures dated in the future.<a href="#appendix-G-6.5.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-H-6.6">
-          <p id="appendix-H-6.6.1">When chaining, an outer signature covering an inner <code>signature</code> <span class="bcp14">MUST</span> also
+        <li class="normal" id="appendix-G-6.6">
+          <p id="appendix-G-6.6.1">When chaining, an outer signature covering an inner <code>signature</code> <span class="bcp14">MUST</span> also
 cover its <code>signature-input</code>, <code>signature-agent</code>, and every component the inner
-signature covered. Verifiers validate each signature independently.<a href="#appendix-H-6.6.1" class="pilcrow">¶</a></p>
+signature covered. Verifiers validate each signature independently.<a href="#appendix-G-6.6.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-H-6.7">
-          <p id="appendix-H-6.7.1">Say what a signature does not reach: not the body without <code>Content-Digest</code>,
+        <li class="normal" id="appendix-G-6.7">
+          <p id="appendix-G-6.7.1">Say what a signature does not reach: not the body without <code>Content-Digest</code>,
 and not the method or path when only <code>@authority</code> is covered. Correct the
-relabeling guidance, and note how to migrate from the sf-string form.<a href="#appendix-H-6.7.1" class="pilcrow">¶</a></p>
+relabeling guidance, and note how to migrate from the sf-string form.<a href="#appendix-G-6.7.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-H-6.8">
-          <p id="appendix-H-6.8.1">Move the domain binding to an appendix. Add objectives, the relationship with
+        <li class="normal" id="appendix-G-6.8">
+          <p id="appendix-G-6.8.1">Move the domain binding to an appendix. Add objectives, the relationship with
 anonymous bot authentication, a use case to identifier mapping, what an
-unsigned request tells a verifier, and the worst case for a compromised key.<a href="#appendix-H-6.8.1" class="pilcrow">¶</a></p>
+unsigned request tells a verifier, and the worst case for a compromised key.<a href="#appendix-G-6.8.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-H-6.9">
-          <p id="appendix-H-6.9.1">Note how field compression treats reused and per-request signatures, and why
-that is not a reason to widen coverage.<a href="#appendix-H-6.9.1" class="pilcrow">¶</a></p>
-</li>
-      </ul>
-<p id="appendix-H-7">draft-meunier-webbotauth-httpsig-protocol-00<a href="#appendix-H-7" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="appendix-H-8.1">
-          <p id="appendix-H-8.1.1">Rename draft from <code>draft-meunier-web-bot-auth-architecture</code>.<a href="#appendix-H-8.1.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-H-8.2">
-          <p id="appendix-H-8.2.1">Add SSRF guidance for <code>Signature-Agent</code> directory fetches.<a href="#appendix-H-8.2.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-H-8.3">
-          <p id="appendix-H-8.3.1">Add deployment guidance for verifier outcomes, directory fetches, caching,
-retry, rollout, proxies, CORS, and observability.<a href="#appendix-H-8.3.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-H-8.4">
-          <p id="appendix-H-8.4.1">Add guidance for test keys, static signatures, and discovery failures.<a href="#appendix-H-8.4.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-H-8.5">
-          <p id="appendix-H-8.5.1">Add multiple Web Bot Auth signatures and an example.<a href="#appendix-H-8.5.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-H-8.6">
-          <p id="appendix-H-8.6.1">Add typed <code>Signature-Agent</code> discovery examples for <code>directory</code>, <code>jwks_uri</code>,
-and <code>cimd</code>.<a href="#appendix-H-8.6.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-H-8.7">
-          <p id="appendix-H-8.7.1">Group implementations by the draft version that added them.<a href="#appendix-H-8.7.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-H-8.8">
-          <p id="appendix-H-8.8.1">Clarify that <code>Signature-Input</code> <code>keyid</code> selects the key and <code>Signature-Agent</code>
-points to candidate key material.<a href="#appendix-H-8.8.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-H-8.9">
-          <p id="appendix-H-8.9.1">Note <code>Signature-Key</code> as an optional discovery header.<a href="#appendix-H-8.9.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-H-8.10">
-          <p id="appendix-H-8.10.1">Align examples with published test-vector fixtures.<a href="#appendix-H-8.10.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-H-8.11">
-          <p id="appendix-H-8.11.1">Fix typos.<a href="#appendix-H-8.11.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-G-6.9">
+          <p id="appendix-G-6.9.1">Note how field compression treats reused and per-request signatures, and why
+that is not a reason to widen coverage.<a href="#appendix-G-6.9.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
-<p id="appendix-H-9">draft-meunier-web-bot-auth-architecture-05<a href="#appendix-H-9" class="pilcrow">¶</a></p>
+<p id="appendix-G-7">draft-meunier-webbotauth-httpsig-protocol-00<a href="#appendix-G-7" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="appendix-H-10.1">
-          <p id="appendix-H-10.1.1">Add Sandor Major as an author.<a href="#appendix-H-10.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="appendix-G-8.1">
+          <p id="appendix-G-8.1.1">Rename draft from <code>draft-meunier-web-bot-auth-architecture</code>.<a href="#appendix-G-8.1.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-H-10.2">
-          <p id="appendix-H-10.2.1">Add session protocol considerations.<a href="#appendix-H-10.2.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-G-8.2">
+          <p id="appendix-G-8.2.1">Add SSRF guidance for <code>Signature-Agent</code> directory fetches.<a href="#appendix-G-8.2.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-H-10.3">
-          <p id="appendix-H-10.3.1">Update HTTP Message Signatures test vectors.<a href="#appendix-H-10.3.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-G-8.3">
+          <p id="appendix-G-8.3.1">Add deployment guidance for verifier outcomes, directory fetches, caching,
+retry, rollout, proxies, CORS, and observability.<a href="#appendix-G-8.3.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-H-10.4">
-          <p id="appendix-H-10.4.1">Keep legacy <code>Signature-Agent</code> string examples for implementers migrating to
-dictionary members.<a href="#appendix-H-10.4.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-G-8.4">
+          <p id="appendix-G-8.4.1">Add guidance for test keys, static signatures, and discovery failures.<a href="#appendix-G-8.4.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-G-8.5">
+          <p id="appendix-G-8.5.1">Add multiple Web Bot Auth signatures and an example.<a href="#appendix-G-8.5.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-G-8.6">
+          <p id="appendix-G-8.6.1">Add typed <code>Signature-Agent</code> discovery examples for <code>directory</code>, <code>jwks_uri</code>,
+and <code>cimd</code>.<a href="#appendix-G-8.6.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-G-8.7">
+          <p id="appendix-G-8.7.1">Group implementations by the draft version that added them.<a href="#appendix-G-8.7.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-G-8.8">
+          <p id="appendix-G-8.8.1">Clarify that <code>Signature-Input</code> <code>keyid</code> selects the key and <code>Signature-Agent</code>
+points to candidate key material.<a href="#appendix-G-8.8.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-G-8.9">
+          <p id="appendix-G-8.9.1">Note <code>Signature-Key</code> as an optional discovery header.<a href="#appendix-G-8.9.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-G-8.10">
+          <p id="appendix-G-8.10.1">Align examples with published test-vector fixtures.<a href="#appendix-G-8.10.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-G-8.11">
+          <p id="appendix-G-8.11.1">Fix typos.<a href="#appendix-G-8.11.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
-<p id="appendix-H-11">draft-meunier-web-bot-auth-architecture-04<a href="#appendix-H-11" class="pilcrow">¶</a></p>
+<p id="appendix-G-9">draft-meunier-web-bot-auth-architecture-05<a href="#appendix-G-9" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="appendix-H-12.1">
-          <p id="appendix-H-12.1.1">Change <code>Signature-Agent</code> to a Structured Fields dictionary.<a href="#appendix-H-12.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="appendix-G-10.1">
+          <p id="appendix-G-10.1.1">Add Sandor Major as an author.<a href="#appendix-G-10.1.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-H-12.2">
-          <p id="appendix-H-12.2.1">Add a security consideration for intermediaries that relabel
-<code>Signature-Agent</code> members.<a href="#appendix-H-12.2.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-G-10.2">
+          <p id="appendix-G-10.2.1">Add session protocol considerations.<a href="#appendix-G-10.2.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-H-12.3">
-          <p id="appendix-H-12.3.1">Allow <code>@target-uri</code> as a replacement for <code>@authority</code>.<a href="#appendix-H-12.3.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-G-10.3">
+          <p id="appendix-G-10.3.1">Update HTTP Message Signatures test vectors.<a href="#appendix-G-10.3.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-H-12.4">
-          <p id="appendix-H-12.4.1">Add contributors.<a href="#appendix-H-12.4.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-H-12.5">
-          <p id="appendix-H-12.5.1">Add implementations.<a href="#appendix-H-12.5.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-H-12.6">
-          <p id="appendix-H-12.6.1">Remove the <code>purpose</code> field from the Web Bot Auth example.<a href="#appendix-H-12.6.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-G-10.4">
+          <p id="appendix-G-10.4.1">Keep legacy <code>Signature-Agent</code> string examples for implementers migrating to
+dictionary members.<a href="#appendix-G-10.4.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
-<p id="appendix-H-13">draft-meunier-web-bot-auth-architecture-03<a href="#appendix-H-13" class="pilcrow">¶</a></p>
+<p id="appendix-G-11">draft-meunier-web-bot-auth-architecture-04<a href="#appendix-G-11" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="appendix-H-14.1">
-          <p id="appendix-H-14.1.1">Update the Linzer example URL.<a href="#appendix-H-14.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="appendix-G-12.1">
+          <p id="appendix-G-12.1.1">Change <code>Signature-Agent</code> to a Structured Fields dictionary.<a href="#appendix-G-12.1.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-H-14.2">
-          <p id="appendix-H-14.2.1">Fix the section reference and name for status code 429.<a href="#appendix-H-14.2.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-G-12.2">
+          <p id="appendix-G-12.2.1">Add a security consideration for intermediaries that relabel
+<code>Signature-Agent</code> members.<a href="#appendix-G-12.2.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-H-14.3">
-          <p id="appendix-H-14.3.1">Fix typos.<a href="#appendix-H-14.3.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-G-12.3">
+          <p id="appendix-G-12.3.1">Allow <code>@target-uri</code> as a replacement for <code>@authority</code>.<a href="#appendix-G-12.3.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-G-12.4">
+          <p id="appendix-G-12.4.1">Add contributors.<a href="#appendix-G-12.4.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-G-12.5">
+          <p id="appendix-G-12.5.1">Add implementations.<a href="#appendix-G-12.5.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-G-12.6">
+          <p id="appendix-G-12.6.1">Remove the <code>purpose</code> field from the Web Bot Auth example.<a href="#appendix-G-12.6.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
-<p id="appendix-H-15">draft-meunier-web-bot-auth-architecture-02<a href="#appendix-H-15" class="pilcrow">¶</a></p>
+<p id="appendix-G-13">draft-meunier-web-bot-auth-architecture-03<a href="#appendix-G-13" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="appendix-H-16.1">
-          <p id="appendix-H-16.1.1">Add response status codes.<a href="#appendix-H-16.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="appendix-G-14.1">
+          <p id="appendix-G-14.1.1">Update the Linzer example URL.<a href="#appendix-G-14.1.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-H-16.2">
-          <p id="appendix-H-16.2.1">Add references for readability.<a href="#appendix-H-16.2.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-G-14.2">
+          <p id="appendix-G-14.2.1">Fix the section reference and name for status code 429.<a href="#appendix-G-14.2.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-H-16.3">
-          <p id="appendix-H-16.3.1">Add text about signing extra headers.<a href="#appendix-H-16.3.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-H-16.4">
-          <p id="appendix-H-16.4.1">Add TLS guidance to Security Considerations.<a href="#appendix-H-16.4.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-H-16.5">
-          <p id="appendix-H-16.5.1">Add RSASSA-PSS examples.<a href="#appendix-H-16.5.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-H-16.6">
-          <p id="appendix-H-16.6.1">Update acknowledgments.<a href="#appendix-H-16.6.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-H-16.7">
-          <p id="appendix-H-16.7.1">Add PHP, Python, Ruby, and Rust implementations.<a href="#appendix-H-16.7.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-H-16.8">
-          <p id="appendix-H-16.8.1">Fix <code>Signature-Agent</code> in the architecture diagram to use Structured Fields.<a href="#appendix-H-16.8.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-H-16.9">
-          <p id="appendix-H-16.9.1">Fix test vectors to use Structured Fields for <code>Signature-Agent</code>.<a href="#appendix-H-16.9.1" class="pilcrow">¶</a></p>
-</li>
-        <li class="normal" id="appendix-H-16.10">
-          <p id="appendix-H-16.10.1">Fix typos.<a href="#appendix-H-16.10.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-G-14.3">
+          <p id="appendix-G-14.3.1">Fix typos.<a href="#appendix-G-14.3.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
-<p id="appendix-H-17">draft-meunier-web-bot-auth-architecture-01<a href="#appendix-H-17" class="pilcrow">¶</a></p>
+<p id="appendix-G-15">draft-meunier-web-bot-auth-architecture-02<a href="#appendix-G-15" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="appendix-H-18.1">
-          <p id="appendix-H-18.1.1">Require clients to sign <code>Signature-Agent</code> when it is present.<a href="#appendix-H-18.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="appendix-G-16.1">
+          <p id="appendix-G-16.1.1">Add response status codes.<a href="#appendix-G-16.1.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-H-18.2">
-          <p id="appendix-H-18.2.1">Add test vectors for requests with and without <code>Signature-Agent</code>.<a href="#appendix-H-18.2.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-G-16.2">
+          <p id="appendix-G-16.2.1">Add references for readability.<a href="#appendix-G-16.2.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-H-18.3">
-          <p id="appendix-H-18.3.1">Fix the example diagram.<a href="#appendix-H-18.3.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-G-16.3">
+          <p id="appendix-G-16.3.1">Add text about signing extra headers.<a href="#appendix-G-16.3.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-H-18.4">
-          <p id="appendix-H-18.4.1">Add reverse proxy security considerations.<a href="#appendix-H-18.4.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-G-16.4">
+          <p id="appendix-G-16.4.1">Add TLS guidance to Security Considerations.<a href="#appendix-G-16.4.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-H-18.5">
-          <p id="appendix-H-18.5.1">Update text about why an origin may request a new signature.<a href="#appendix-H-18.5.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-G-16.5">
+          <p id="appendix-G-16.5.1">Add RSASSA-PSS examples.<a href="#appendix-G-16.5.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-H-18.6">
-          <p id="appendix-H-18.6.1">Update nonce validation wording and uniqueness requirements.<a href="#appendix-H-18.6.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-G-16.6">
+          <p id="appendix-G-16.6.1">Update acknowledgments.<a href="#appendix-G-16.6.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-H-18.7">
-          <p id="appendix-H-18.7.1">Add acknowledgments.<a href="#appendix-H-18.7.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-G-16.7">
+          <p id="appendix-G-16.7.1">Add PHP, Python, Ruby, and Rust implementations.<a href="#appendix-G-16.7.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-G-16.8">
+          <p id="appendix-G-16.8.1">Fix <code>Signature-Agent</code> in the architecture diagram to use Structured Fields.<a href="#appendix-G-16.8.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-G-16.9">
+          <p id="appendix-G-16.9.1">Fix test vectors to use Structured Fields for <code>Signature-Agent</code>.<a href="#appendix-G-16.9.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-G-16.10">
+          <p id="appendix-G-16.10.1">Fix typos.<a href="#appendix-G-16.10.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
-<p id="appendix-H-19">draft-meunier-web-bot-auth-architecture-00<a href="#appendix-H-19" class="pilcrow">¶</a></p>
+<p id="appendix-G-17">draft-meunier-web-bot-auth-architecture-01<a href="#appendix-G-17" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="appendix-H-20.1">
-          <p id="appendix-H-20.1.1">Initial draft.<a href="#appendix-H-20.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="appendix-G-18.1">
+          <p id="appendix-G-18.1.1">Require clients to sign <code>Signature-Agent</code> when it is present.<a href="#appendix-G-18.1.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-H-20.2">
-          <p id="appendix-H-20.2.1">Describe how to use HTTP Message Signatures to sign requests.<a href="#appendix-H-20.2.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-G-18.2">
+          <p id="appendix-G-18.2.1">Add test vectors for requests with and without <code>Signature-Agent</code>.<a href="#appendix-G-18.2.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-H-20.3">
-          <p id="appendix-H-20.3.1">Describe signature verification.<a href="#appendix-H-20.3.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-G-18.3">
+          <p id="appendix-G-18.3.1">Fix the example diagram.<a href="#appendix-G-18.3.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-H-20.4">
-          <p id="appendix-H-20.4.1">Define the <code>web-bot-auth</code> tag.<a href="#appendix-H-20.4.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-G-18.4">
+          <p id="appendix-G-18.4.1">Add reverse proxy security considerations.<a href="#appendix-G-18.4.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-H-20.5">
-          <p id="appendix-H-20.5.1">Derive <code>keyid</code> from the JWK Thumbprint.<a href="#appendix-H-20.5.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-G-18.5">
+          <p id="appendix-G-18.5.1">Update text about why an origin may request a new signature.<a href="#appendix-G-18.5.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-H-20.6">
-          <p id="appendix-H-20.6.1">Add initial Security and Privacy Considerations.<a href="#appendix-H-20.6.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-G-18.6">
+          <p id="appendix-G-18.6.1">Update nonce validation wording and uniqueness requirements.<a href="#appendix-G-18.6.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-G-18.7">
+          <p id="appendix-G-18.7.1">Add acknowledgments.<a href="#appendix-G-18.7.1" class="pilcrow">¶</a></p>
+</li>
+      </ul>
+<p id="appendix-G-19">draft-meunier-web-bot-auth-architecture-00<a href="#appendix-G-19" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="appendix-G-20.1">
+          <p id="appendix-G-20.1.1">Initial draft.<a href="#appendix-G-20.1.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-G-20.2">
+          <p id="appendix-G-20.2.1">Describe how to use HTTP Message Signatures to sign requests.<a href="#appendix-G-20.2.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-G-20.3">
+          <p id="appendix-G-20.3.1">Describe signature verification.<a href="#appendix-G-20.3.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-G-20.4">
+          <p id="appendix-G-20.4.1">Define the <code>web-bot-auth</code> tag.<a href="#appendix-G-20.4.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-G-20.5">
+          <p id="appendix-G-20.5.1">Derive <code>keyid</code> from the JWK Thumbprint.<a href="#appendix-G-20.5.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-G-20.6">
+          <p id="appendix-G-20.6.1">Add initial Security and Privacy Considerations.<a href="#appendix-G-20.6.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
 </section>
 </div>
 <div id="authors-addresses">
-<section id="appendix-I">
+<section id="appendix-H">
       <h2 id="name-authors-addresses">
 <a href="#name-authors-addresses" class="section-name selfRef">Authors' Addresses</a>
       </h2>
