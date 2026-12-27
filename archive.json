@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-24T05:14:13.591756+00:00",
+  "timestamp": "2026-12-27T04:44:32.377151+00:00",
   "repo": "webbotauth/draft-ietf-webbotauth-httpsig-protocol",
   "labels": [
     {
@@ -8833,6 +8833,32 @@
           "comments": []
         }
       ]
+    },
+    {
+      "number": 182,
+      "id": "PR_kwDOOXJyWM8AAAABaGdLag",
+      "title": "docs: add Agent Verifier to the server implementations",
+      "url": "https://github.com/webbotauth/draft-ietf-webbotauth-httpsig-protocol/pull/182",
+      "state": "OPEN",
+      "author": "ParallaxGrain",
+      "authorAssociation": "NONE",
+      "assignees": [],
+      "labels": [],
+      "body": "",
+      "createdAt": "2026-12-25T11:11:47Z",
+      "updatedAt": "2026-12-25T11:11:47Z",
+      "baseRepository": "webbotauth/draft-ietf-webbotauth-httpsig-protocol",
+      "baseRefName": "main",
+      "baseRefOid": "ae2464f684943c7381cf4043da76acb8142c4844",
+      "headRepository": "ParallaxGrain/draft-ietf-webbotauth-httpsig-protocol",
+      "headRefName": "readme-agent-verifier",
+      "headRefOid": "ebfb5991ea5690eff8959343bd7768c3407ac185",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [],
+      "reviews": []
     }
   ]
 }
