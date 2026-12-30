@@ -146,7 +146,8 @@ Table of Contents
      C.10. Rollout and Fallback
      C.11. Proxies and Intermediaries
      C.12. CORS
-     C.13. Deployment Anti-Patterns
+     C.13. Greasing
+     C.14. Deployment Anti-Patterns
    Appendix D.  Examples
      D.1.  Delegation and Chaining
      D.2.  Multiple Signatures with a Remote Browser
@@ -496,8 +497,9 @@ Table of Contents
    Section 3.2 of [STRUCTURED-HEADERS].  Its member values MUST be
    String Items that contain an absolute [URI], whose scheme MUST be
    https.  Dictionary members MUST NOT carry parameters.  A verifier
-   MUST ignore a member that carries parameters.  If dictionary values
-   are not valid URIs, the entire header field MAY be ignored.
+   MUST ignore a member that carries parameters, and MUST ignore any
+   member that is not covered by a signature.  If dictionary values are
+   not valid URIs, the entire header field MAY be ignored.
 
    Earlier versions of this protocol defined Signature-Agent as a bare
    String, and deployments still send it (Appendix E.1.2).  A verifier
@@ -664,6 +666,10 @@ Signature-Agent: sig="https://signer.example.com/.well-known/http-message-signat
       defined in Section 5.2.1.  Fetching key material affects only
       whether verification is possible, not what a valid signature means
       (Section 4.4).
+
+   *  During step 5, a signature for which the Origin does not know the
+      keyid MUST NOT cause the request to fail validation if another
+      signature verifies.
 
    Key lookup MUST be keyed on the (URL, key) pair, not on the key
    alone.  A verifier that indexes by keyid alone will verify a request
@@ -982,10 +988,10 @@ Signature-Agent: sig="https://signer.example.com/.well-known/http-message-signat
 
 6.9.  Static Signatures
 
-   Deployments MUST NOT treat a precomputed Web Bot Auth signature as a
-   long-lived access credential.  A reusable static signature has
-   bearer-token semantics and can be replayed until the covered
-   signature parameters, key, or verifier policy make it unusable.
+   Deployments MUST NOT treat a precomputed signature as a long-lived
+   access credential.  A reusable static signature has bearer-token
+   semantics and can be replayed until the covered signature parameters,
+   key, or verifier policy make it unusable.
 
    Agents SHOULD generate signatures for the request being sent, with
    bounded created and expires values.  Long expiration windows increase
@@ -1002,7 +1008,7 @@ Signature-Agent: sig="https://signer.example.com/.well-known/http-message-signat
    Section 4.4 it MUST NOT attribute the request to that URL.  It may
    still verify the signature if it holds the key by other means, in
    which case the identifier is the thumbprint (Section 4.3); otherwise
-   the request is unverified.
+   the signature is unverified.
 
    They differ in what they say about cached state, and verifiers MUST
    keep them apart.  A directory that resolves and does not contain the
@@ -1255,6 +1261,13 @@ Signature-Agent: sig="https://signer.example.com/.well-known/http-message-signat
 
 9.2.  Informative References
 
+   [GREASING] Pardue, L., Pauly, T., and D. Thaler, "Considerations For
+              Maintaining Protocols Using Grease and Variability", Work
+              in Progress, Internet-Draft, draft-iab-protocol-greasing-
+              02, 2 November 2026,
+              <https://datatracker.ietf.org/doc/html/draft-iab-protocol-
+              greasing-02>.
+
    [HPACK]    Peon, R. and H. Ruellan, "HPACK: Header Compression for
               HTTP/2", RFC 7541, DOI 10.17487/RFC7541, May 2015,
               <https://www.rfc-editor.org/rfc/rfc7541>.
@@ -1439,9 +1452,10 @@ C.1.  Verifier Outcomes
 C.2.  Directory Availability
 
    Directory resources are bootstrap material.  Operators serving a
-   directory should make it reachable without requiring Web Bot Auth on
-   the directory request.  They should also avoid bot protection rules
-   that block ordinary verifier fetches of the well-known resource.
+   directory should make it reachable without requiring authentication
+   on the directory request.  They should also avoid bot protection
+   rules that block ordinary verifier fetches of the well-known
+   resource.
 
    The directory endpoint should support GET.  Supporting HEAD, ETag,
    Last-Modified, Cache-Control, and conditional requests can reduce
@@ -1508,7 +1522,7 @@ C.7.  Field Compression
    This is not a reason to widen the covered components.  The bytes
    saved are the bytes of a credential anyone who observes it can replay
    until expires (Section 5.2), and one static signature for many
-   requests is an anti-pattern (Appendix C.13).  An encoder that treats
+   requests is an anti-pattern (Appendix C.14).  An encoder that treats
    a signature as a credential may also decline to index it
    (Section 7.1.3 of [HPACK]).
 
@@ -1562,7 +1576,24 @@ C.12.  CORS
    without credentials.  CORS is not key authentication and does not
    replace signature validation.
 
-C.13.  Deployment Anti-Patterns
+C.13.  Greasing
+
+   To reduce protocol ossification ([GREASING]), signers and directories
+   can periodically exercise verifier extensibility paths:
+
+   *  Signers can include an extra Signature-Agent dictionary member
+      under a random key that no signature covers, exercising the
+      requirement to ignore such members (Section 5.2.1).
+
+   *  Signers can include a second signature with an unknown keyid under
+      a random label and position, exercising multi-signature handling
+      (Section 5.2.2).  Its Signature-Agent member should name the
+      signer's own directory.
+
+   *  Directories can include a JWK with an unrecognized kty or alg
+      member, exercising Section 5 of [JWK].
+
+C.14.  Deployment Anti-Patterns
 
    Deployments should avoid:
 

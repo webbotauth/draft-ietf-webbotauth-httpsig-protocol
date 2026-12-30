@@ -1397,7 +1397,10 @@ directory is served.<a href="#section-abstract-2" class="pilcrow">¶</a></p>
                 <p id="section-toc.1-1.12.2.12.1"><a href="#appendix-C.12" class="auto internal xref">C.12</a>. <a href="#name-cors" class="internal xref">CORS</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.12.2.13">
-                <p id="section-toc.1-1.12.2.13.1"><a href="#appendix-C.13" class="auto internal xref">C.13</a>. <a href="#name-deployment-anti-patterns" class="internal xref">Deployment Anti-Patterns</a></p>
+                <p id="section-toc.1-1.12.2.13.1"><a href="#appendix-C.13" class="auto internal xref">C.13</a>. <a href="#name-greasing" class="internal xref">Greasing</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.12.2.14">
+                <p id="section-toc.1-1.12.2.14.1"><a href="#appendix-C.14" class="auto internal xref">C.14</a>. <a href="#name-deployment-anti-patterns" class="internal xref">Deployment Anti-Patterns</a></p>
 </li>
             </ul>
 </li>
@@ -1909,8 +1912,8 @@ buffer request bodies it would otherwise stream.<a href="#section-5.2-11" class=
 <span><a href="https://rfc-editor.org/rfc/rfc9651#section-3.2" class="relref">Section 3.2</a> of [<a href="#STRUCTURED-HEADERS" class="cite xref">STRUCTURED-HEADERS</a>]</span>. Its member values <span class="bcp14">MUST</span> be String Items
 that contain an absolute <span>[<a href="#URI" class="cite xref">URI</a>]</span>, whose scheme <span class="bcp14">MUST</span> be <code>https</code>. Dictionary
 members <span class="bcp14">MUST NOT</span> carry parameters. A verifier <span class="bcp14">MUST</span> ignore a member that carries
-parameters. If dictionary values are not valid URIs, the entire header field
-<span class="bcp14">MAY</span> be ignored.<a href="#section-5.2.1-1" class="pilcrow">¶</a></p>
+parameters, and <span class="bcp14">MUST</span> ignore any member that is not covered by a signature. If
+dictionary values are not valid URIs, the entire header field <span class="bcp14">MAY</span> be ignored.<a href="#section-5.2.1-1" class="pilcrow">¶</a></p>
 <p id="section-5.2.1-2">Earlier versions of this protocol defined <code>Signature-Agent</code> as a bare String,
 and deployments still send it (<a href="#example-legacy" class="auto internal xref">Appendix E.1.2</a>). A verifier <span class="bcp14">MAY</span> accept that
 form and treat it as a dictionary with a single member whose key is the label
@@ -2133,6 +2136,9 @@ Similar to a regular User-Agent check, this happens at the HTTP layer, once head
 </li>
           <li class="normal" id="section-5.4-3.4">
             <p id="section-5.4-3.4.1">During step 5, if the <code>keyid</code> is not known for that URL, the Origin <span class="bcp14">MAY</span> fetch key material as indicated by the <code>Signature-Agent</code> header defined in <a href="#signature-agent" class="auto internal xref">Section 5.2.1</a>. Fetching key material affects only whether verification is possible, not what a valid signature means (<a href="#discovery-is-not-trust" class="auto internal xref">Section 4.4</a>).<a href="#section-5.4-3.4.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-5.4-3.5">
+            <p id="section-5.4-3.5.1">During step 5, a signature for which the Origin does not know the <code>keyid</code> <span class="bcp14">MUST NOT</span> cause the request to fail validation if another signature verifies.<a href="#section-5.4-3.5.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 <p id="section-5.4-4">Key lookup <span class="bcp14">MUST</span> be keyed on the (URL, key) pair, not on the key alone. A
@@ -2511,7 +2517,7 @@ detected in key directories or out-of-band configuration.<a href="#section-6.8-1
         <h3 id="name-static-signatures">
 <a href="#section-6.9" class="section-number selfRef">6.9. </a><a href="#name-static-signatures" class="section-name selfRef">Static Signatures</a>
         </h3>
-<p id="section-6.9-1">Deployments <span class="bcp14">MUST NOT</span> treat a precomputed Web Bot Auth signature as a long-lived
+<p id="section-6.9-1">Deployments <span class="bcp14">MUST NOT</span> treat a precomputed signature as a long-lived
 access credential. A reusable static signature has bearer-token semantics and can
 be replayed until the covered signature parameters, key, or verifier policy make
 it unusable.<a href="#section-6.9-1" class="pilcrow">¶</a></p>
@@ -2531,7 +2537,7 @@ own limits (<a href="#ssrf" class="auto internal xref">Section 6.7</a>). All hav
 verifier holds no association between that URL and the signing key, so under
 <a href="#discovery-is-not-trust" class="auto internal xref">Section 4.4</a> it <span class="bcp14">MUST NOT</span> attribute the request to that URL. It may
 still verify the signature if it holds the key by other means, in which case the
-identifier is the thumbprint (<a href="#no-url" class="auto internal xref">Section 4.3</a>); otherwise the request is unverified.<a href="#section-6.10-1" class="pilcrow">¶</a></p>
+identifier is the thumbprint (<a href="#no-url" class="auto internal xref">Section 4.3</a>); otherwise the signature is unverified.<a href="#section-6.10-1" class="pilcrow">¶</a></p>
 <p id="section-6.10-2">They differ in what they say about cached state, and verifiers <span class="bcp14">MUST</span> keep them
 apart. A directory that resolves and does not contain the key is evidence: it is
 newer than whatever the verifier holds, and under <a href="#discovery-is-not-trust" class="auto internal xref">Section 4.4</a>
@@ -2946,6 +2952,10 @@ the purpose of validating signatures.<a href="#section-8.4.1-1.18.1" class="pilc
 <a href="#section-9.2" class="section-number selfRef">9.2. </a><a href="#name-informative-references" class="section-name selfRef">Informative References</a>
         </h3>
 <dl class="references">
+<dt id="GREASING">[GREASING]</dt>
+        <dd>
+<span class="refAuthor">Pardue, L.</span>, <span class="refAuthor">Pauly, T.</span>, and <span class="refAuthor">D. Thaler</span>, <span class="refTitle">"Considerations For Maintaining Protocols Using Grease and Variability"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-iab-protocol-greasing-02</span>, <time datetime="2026-11-02" class="refDate">2 November 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-iab-protocol-greasing-02">https://datatracker.ietf.org/doc/html/draft-iab-protocol-greasing-02</a>&gt;</span>. </dd>
+<dd class="break"></dd>
 <dt id="HPACK">[HPACK]</dt>
         <dd>
 <span class="refAuthor">Peon, R.</span> and <span class="refAuthor">H. Ruellan</span>, <span class="refTitle">"HPACK: Header Compression for HTTP/2"</span>, <span class="seriesInfo">RFC 7541</span>, <span class="seriesInfo">DOI 10.17487/RFC7541</span>, <time datetime="2015-05" class="refDate">May 2015</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc7541">https://www.rfc-editor.org/rfc/rfc7541</a>&gt;</span>. </dd>
@@ -3193,7 +3203,7 @@ URL appears on a list the origin maintains is a separate input to origin policy.
 <a href="#appendix-C.2" class="section-number selfRef">C.2. </a><a href="#name-directory-availability" class="section-name selfRef">Directory Availability</a>
         </h3>
 <p id="appendix-C.2-1">Directory resources are bootstrap material. Operators serving a directory should
-make it reachable without requiring Web Bot Auth on the directory request. They
+make it reachable without requiring authentication on the directory request. They
 should also avoid bot protection rules that block ordinary verifier fetches of
 the well-known resource.<a href="#appendix-C.2-1" class="pilcrow">¶</a></p>
 <p id="appendix-C.2-2">The directory endpoint should support <code>GET</code>. Supporting <code>HEAD</code>, <code>ETag</code>,
@@ -3274,7 +3284,7 @@ reference.<a href="#appendix-C.7-1" class="pilcrow">¶</a></p>
 <p id="appendix-C.7-2">This is not a reason to widen the covered components. The bytes saved are the
 bytes of a credential anyone who observes it can replay until <code>expires</code>
 (<a href="#generating-http-message-signature" class="auto internal xref">Section 5.2</a>), and one static signature for many
-requests is an anti-pattern (<a href="#deployment-anti-patterns" class="auto internal xref">Appendix C.13</a>). An encoder that
+requests is an anti-pattern (<a href="#deployment-anti-patterns" class="auto internal xref">Appendix C.14</a>). An encoder that
 treats a signature as a credential may also decline to index it
 (<span><a href="https://rfc-editor.org/rfc/rfc7541#section-7.1.3" class="relref">Section 7.1.3</a> of [<a href="#HPACK" class="cite xref">HPACK</a>]</span>).<a href="#appendix-C.7-2" class="pilcrow">¶</a></p>
 </section>
@@ -3343,27 +3353,53 @@ as <code>Access-Control-Allow-Origin: *</code> without credentials. CORS is not 
 authentication and does not replace signature validation.<a href="#appendix-C.12-1" class="pilcrow">¶</a></p>
 </section>
 </div>
-<div id="deployment-anti-patterns">
+<div id="greasing">
 <section id="appendix-C.13">
-        <h3 id="name-deployment-anti-patterns">
-<a href="#appendix-C.13" class="section-number selfRef">C.13. </a><a href="#name-deployment-anti-patterns" class="section-name selfRef">Deployment Anti-Patterns</a>
+        <h3 id="name-greasing">
+<a href="#appendix-C.13" class="section-number selfRef">C.13. </a><a href="#name-greasing" class="section-name selfRef">Greasing</a>
         </h3>
-<p id="appendix-C.13-1">Deployments should avoid:<a href="#appendix-C.13-1" class="pilcrow">¶</a></p>
+<p id="appendix-C.13-1">To reduce protocol ossification (<span>[<a href="#GREASING" class="cite xref">GREASING</a>]</span>), signers and directories can
+periodically exercise verifier extensibility paths:<a href="#appendix-C.13-1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="appendix-C.13-2.1">
-            <p id="appendix-C.13-2.1.1">using test or demonstration keys in production<a href="#appendix-C.13-2.1.1" class="pilcrow">¶</a></p>
+            <p id="appendix-C.13-2.1.1">Signers can include an extra <code>Signature-Agent</code> dictionary member under a
+random key that no signature covers, exercising the requirement to ignore
+such members (<a href="#signature-agent" class="auto internal xref">Section 5.2.1</a>).<a href="#appendix-C.13-2.1.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="appendix-C.13-2.2">
-            <p id="appendix-C.13-2.2.1">issuing one static signature for many requests<a href="#appendix-C.13-2.2.1" class="pilcrow">¶</a></p>
+            <p id="appendix-C.13-2.2.1">Signers can include a second signature with an unknown <code>keyid</code>
+under a random label and position, exercising multi-signature handling
+(<a href="#multiple-signatures" class="auto internal xref">Section 5.2.2</a>). Its <code>Signature-Agent</code> member should name the
+signer's own directory.<a href="#appendix-C.13-2.2.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="appendix-C.13-2.3">
-            <p id="appendix-C.13-2.3.1">asking users to copy long-lived signatures into third-party tools<a href="#appendix-C.13-2.3.1" class="pilcrow">¶</a></p>
+            <p id="appendix-C.13-2.3.1">Directories can include a JWK with an unrecognized <code>kty</code> or <code>alg</code> member,
+exercising <span><a href="https://rfc-editor.org/rfc/rfc7517#section-5" class="relref">Section 5</a> of [<a href="#JWK" class="cite xref">JWK</a>]</span>.<a href="#appendix-C.13-2.3.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-C.13-2.4">
-            <p id="appendix-C.13-2.4.1">sharing one signing key across unrelated agents or purposes<a href="#appendix-C.13-2.4.1" class="pilcrow">¶</a></p>
+        </ul>
+</section>
+</div>
+<div id="deployment-anti-patterns">
+<section id="appendix-C.14">
+        <h3 id="name-deployment-anti-patterns">
+<a href="#appendix-C.14" class="section-number selfRef">C.14. </a><a href="#name-deployment-anti-patterns" class="section-name selfRef">Deployment Anti-Patterns</a>
+        </h3>
+<p id="appendix-C.14-1">Deployments should avoid:<a href="#appendix-C.14-1" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="appendix-C.14-2.1">
+            <p id="appendix-C.14-2.1.1">using test or demonstration keys in production<a href="#appendix-C.14-2.1.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-C.13-2.5">
-            <p id="appendix-C.13-2.5.1">relying on manual key rotation as the only revocation mechanism<a href="#appendix-C.13-2.5.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-C.14-2.2">
+            <p id="appendix-C.14-2.2.1">issuing one static signature for many requests<a href="#appendix-C.14-2.2.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-C.14-2.3">
+            <p id="appendix-C.14-2.3.1">asking users to copy long-lived signatures into third-party tools<a href="#appendix-C.14-2.3.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-C.14-2.4">
+            <p id="appendix-C.14-2.4.1">sharing one signing key across unrelated agents or purposes<a href="#appendix-C.14-2.4.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="appendix-C.14-2.5">
+            <p id="appendix-C.14-2.5.1">relying on manual key rotation as the only revocation mechanism<a href="#appendix-C.14-2.5.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 </section>
