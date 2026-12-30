@@ -5,8 +5,8 @@
 Web Bot Auth                                                  T. Meunier
 Internet-Draft                                                Cloudflare
 Intended status: Standards Track                                S. Major
-Expires: 25 June 2027                                             Google
-                                                        22 December 2026
+Expires: 3 July 2027                                              Google
+                                                        30 December 2026
 
 
              HTTP Message Signatures for automated traffic
@@ -56,7 +56,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 25 June 2027.
+   This Internet-Draft will expire on 3 July 2027.
 
 Copyright Notice
 
@@ -96,11 +96,12 @@ Table of Contents
        5.2.5.  Sending a Request
      5.3.  Refusing Requests
      5.4.  Validating Message Signature
-     5.5.  Key Distribution and Discovery
-       5.5.1.  Directory Format
-       5.5.2.  Key Rotation
-       5.5.3.  Redistributed Key Material
-     5.6.  Session Considerations
+     5.5.  Reporting Verification Errors
+     5.6.  Key Distribution and Discovery
+       5.6.1.  Directory Format
+       5.6.2.  Key Rotation
+       5.6.3.  Redistributed Key Material
+     5.7.  Session Considerations
    6.  Security Considerations
      6.1.  Use of TLS
      6.2.  Performance Impact
@@ -120,9 +121,10 @@ Table of Contents
      7.2.  Directory Content and Access Patterns
    8.  IANA Considerations
      8.1.  HTTP Field Name Registration
-     8.2.  Well-Known 'http-message-signatures-directory' URI
-     8.3.  Media Types
-       8.3.1.  "application/http-message-signatures-directory+json"
+     8.2.  HTTP Problem Types Registration
+     8.3.  Well-Known 'http-message-signatures-directory' URI
+     8.4.  Media Types
+       8.4.1.  "application/http-message-signatures-directory+json"
                Media Type
    9.  References
      9.1.  Normative References
@@ -291,7 +293,7 @@ Table of Contents
 
    An Agent identifies itself with the HTTPS URL it publishes its keys
    at, carried in Signature-Agent (Section 5.2.1).  A verifier resolves
-   that member value directly as a JWK Set (Section 5.5) and checks the
+   that member value directly as a JWK Set (Section 5.6) and checks the
    signature against the keys it returns.  The identifier is the URL the
    verifier fetched.  What the verifier ends up with is a pair: that
    URL, and a key the URL provides.  Origins can log, rate limit,
@@ -319,7 +321,7 @@ Table of Contents
 
    Because the identifier is the URL and not the key, an Agent can
    rotate keys without losing continuity.  It publishes the new key
-   alongside the old one, then drops the old one (Section 5.5.2).  The
+   alongside the old one, then drops the old one (Section 5.6.2).  The
    URL does not change, so a verifier that recognised it before still
    recognises it after.  No name and no third party are involved.
 
@@ -332,7 +334,7 @@ Table of Contents
    A signed request MUST carry Signature-Agent (Section 5.2.1).  A
    verifier can still be left with no URL to attribute to: discovery
    failed with nothing cached (Section 6.10), redistributed material
-   carried no proof (Section 5.5.3), or the header is absent.  The
+   carried no proof (Section 5.6.3), or the header is absent.  The
    identifier is then the keyid thumbprint defined in Section 5.2.  A
    verifier that already holds that key verifies the request, and
    attributes it no further than the holder of that key.
@@ -353,7 +355,7 @@ Table of Contents
    there.  A verifier that already holds the keys does not need to fetch
    it.  A verifier MUST NOT attribute a request to a Signature-Agent URL
    unless it made this association.  This can be either by resolving the
-   URL itself, at request time or ahead of it, or from Section 5.5.3.
+   URL itself, at request time or ahead of it, or from Section 5.6.3.
    Verifiers may refetch a URL to handle key additions and removals,
    bounded by Appendix C.4.
 
@@ -367,7 +369,7 @@ Table of Contents
 4.5.  Binding a Key to a Web Origin
 
    A well-known URL is a special case of the above.  When a Signature-
-   Agent value is the well-known URI registered in Section 8.2, the
+   Agent value is the well-known URI registered in Section 8.3, the
    identifier is still the URL, but that URL now names a domain rather
    than an arbitrary path on one.  [WELLKNOWN-URI] reserves the path, so
    the domain operator stands behind the key set.
@@ -670,7 +672,56 @@ Signature-Agent: sig="https://signer.example.com/.well-known/http-message-signat
    whose URL is asserted cannot detect or stop this: its own directory
    is never fetched, so no rotation or removal has any effect.
 
-5.5.  Key Distribution and Discovery
+5.5.  Reporting Verification Errors
+
+   When an Origin refuses a request because Web Bot Auth signature
+   verification failed, it SHOULD report the reason using the Problem-
+   Details HTTP header field ([PROBLEM-HEADER]) with one of the problem
+   types registered in Section 8.2.  The same problem details object MAY
+   also be carried as application/problem+json content ([PROBLEM]).
+
+   The following problem types are defined:
+
+   https://iana.org/assignments/http-problem-types#signature-invalid  The
+      signature could not be verified: the signature fields are
+      malformed, a required component or parameter is missing, the
+      algorithm is unsupported, or the cryptographic signature does not
+      verify.
+
+   https://iana.org/assignments/http-problem-types#signature-expired  The
+      signature is outside its validity window: expires has passed,
+      created is outside the verifier's allowed clock-skew window, or
+      the signature lifetime exceeds the verifier's policy.
+
+   https://iana.org/assignments/http-problem-types#signature-key-
+   unknown  The verifier has no usable key to verify the signature,
+      whether because the key is absent from the directory or because
+      the directory could not be obtained.  A single report does not
+      establish that the key is absent from the directory.
+
+   These problem types are header-compatible (Section 3 of
+   [PROBLEM-HEADER]) and define one OPTIONAL extension member:
+
+   label  A String (Section 3.3.3 of [STRUCTURED-HEADERS]) naming the
+      signature label in Signature-Input and Signature to which the
+      error applies.
+
+   NOTE: '\' line wrapping per RFC 8792
+
+   HTTP/1.1 403 Forbidden
+   Cache-Control: no-store
+   Problem-Details: type="https://iana.org/assignments/http-problem-\
+     types#signature-key-unknown", title=%"Signature Key Unknown", \
+     label="sig1"
+
+   Verifiers SHOULD NOT distinguish directory fetch failures from
+   missing keys in error responses.  Reporting both as signature-key-
+   unknown avoids exposing verifier reachability or cache state.
+   Verifiers SHOULD NOT use these problem types when refusing a request
+   whose signature verified, as acceptance remains a separate policy
+   decision.
+
+5.6.  Key Distribution and Discovery
 
    This section describes how a verifier resolves a Signature-Agent URL
    to key material.  Section 4.4 covers what the fetch does and does not
@@ -705,7 +756,7 @@ Signature-Agent: sig="https://signer.example.com/.well-known/http-message-signat
    The key is selected using the keyid parameter in Signature-Input.
 
    Note: when a JWK set is served at the well-known URI registered in
-   Section 8.2, JWK MAY carry a kid.  In this case, it MUST be set to
+   Section 8.3, JWK MAY carry a kid.  In this case, it MUST be set to
    the thumbprint defined in Section 5.2, so a verifier selects a key by
    matching keyid against kid.  Deriving kid from the key material keeps
    it globally unique and lets a verifier check the directory's own
@@ -717,7 +768,7 @@ Signature-Agent: sig="https://signer.example.com/.well-known/http-message-signat
 
    Signature-Agent: sig1="https://signature-agent.test/jwks.json"
 
-5.5.1.  Directory Format
+5.6.1.  Directory Format
 
    The resource MUST be a JSON Web Key Set (JWKS) as defined in
    Section 5 of [JWK].  A JWK alg member, when present, follows
@@ -726,7 +777,7 @@ Signature-Agent: sig="https://signer.example.com/.well-known/http-message-signat
    [HTTP-MESSAGE-SIGNATURES-IANA].
 
    The directory MUST be served over HTTPS.  A directory served at the
-   well-known URI registered in Section 8.2 MUST be served with media
+   well-known URI registered in Section 8.3 MUST be served with media
    type application/http-message-signatures-directory+json.
 
    A verifier SHOULD validate the directory format and reject malformed
@@ -751,7 +802,7 @@ Signature-Agent: sig="https://signer.example.com/.well-known/http-message-signat
      }]
    }
 
-5.5.2.  Key Rotation
+5.6.2.  Key Rotation
 
    Directory operators SHOULD rotate keys by publishing the old and the
    new key together, then removing the old one:
@@ -771,7 +822,7 @@ Signature-Agent: sig="https://signer.example.com/.well-known/http-message-signat
    It is not a revocation mechanism, and this document does not define
    any.
 
-5.5.3.  Redistributed Key Material
+5.6.3.  Redistributed Key Material
 
    IP addresses and user-agent have been aggregated and distributed via
    lists.  This section says what a verifier may conclude from key
@@ -793,7 +844,7 @@ Signature-Agent: sig="https://signer.example.com/.well-known/http-message-signat
    directory URLs rather than embedding keys.  The verifier still
    resolves them.
 
-5.6.  Session Considerations
+5.7.  Session Considerations
 
    Per-request signing and verification costs CPU; uncached key
    discovery adds latency.  For high request rates, an origin can verify
@@ -830,7 +881,7 @@ Signature-Agent: sig="https://signer.example.com/.well-known/http-message-signat
    requests and verification latency.  The choice of signing algorithm
    impacts CPU requirements.  Origins should monitor verification
    latency and set appropriate timeouts to maintain service levels under
-   load.  See Section 5.6: a session amortizes that cost by replacing
+   load.  See Section 5.7: a session amortizes that cost by replacing
    verification with a bearer credential.  Appendix C.7 covers the byte
    cost.
 
@@ -839,7 +890,7 @@ Signature-Agent: sig="https://signer.example.com/.well-known/http-message-signat
    This document defines no revocation.  Removing a compromised key from
    the directory is the only remedy, and it takes effect at each
    verifier on its next refresh, so the key can keep verifying for as
-   long as Section 5.5.2 allows.  The protocol carries no channel back
+   long as Section 5.6.2 allows.  The protocol carries no channel back
    to verifiers, so an Agent cannot reach them sooner.  Signature
    lifetimes (Section 5.2) are the only lever that acts faster.
 
@@ -893,7 +944,7 @@ Signature-Agent: sig="https://signer.example.com/.well-known/http-message-signat
 
 6.7.  Server-Side Request Forgery (SSRF)
 
-   As described in Section 5.5, verifiers may fetch key directories
+   As described in Section 5.6, verifiers may fetch key directories
    based on the value conveyed in Signature-Agent when included in a
    request.  Since clients control the Signature-Agent header value,
    this introduces a risk of server-side request forgery (SSRF) attacks
@@ -987,7 +1038,7 @@ Signature-Agent: sig="https://signer.example.com/.well-known/http-message-signat
    A verification result holds only as of the key set the verifier used.
    A later read of the directory does not re-establish it, and cannot
    distinguish a key removed after compromise from one removed during
-   routine rotation (Section 5.5.2).
+   routine rotation (Section 5.6.2).
 
 7.  Privacy Considerations
 
@@ -1034,7 +1085,35 @@ Signature-Agent: sig="https://signer.example.com/.well-known/http-message-signat
 
                                   Table 1
 
-8.2.  Well-Known 'http-message-signatures-directory' URI
+8.2.  HTTP Problem Types Registration
+
+   IANA is requested to register the following entries in the "HTTP
+   Problem Types" registry (Section 4.2 of [PROBLEM]):
+
+   +===============================+=========+=============+===========+
+   | Type URI                      |Title    | Recommended | Reference |
+   |                               |         | HTTP Status |           |
+   |                               |         | Code        |           |
+   +===============================+=========+=============+===========+
+   | https://iana.org/assignments/ |Signature| 403         | Section   |
+   | http-problem-types#signature- |Invalid  |             | 5.5 of    |
+   | invalid                       |         |             | this      |
+   |                               |         |             | document  |
+   +-------------------------------+---------+-------------+-----------+
+   | https://iana.org/assignments/ |Signature| 403         | Section   |
+   | http-problem-types#signature- |Expired  |             | 5.5 of    |
+   | expired                       |         |             | this      |
+   |                               |         |             | document  |
+   +-------------------------------+---------+-------------+-----------+
+   | https://iana.org/assignments/ |Signature| 403         | Section   |
+   | http-problem-types#signature- |Key      |             | 5.5 of    |
+   | key-unknown                   |Unknown  |             | this      |
+   |                               |         |             | document  |
+   +-------------------------------+---------+-------------+-----------+
+
+                                  Table 2
+
+8.3.  Well-Known 'http-message-signatures-directory' URI
 
    This document updates the "Well-Known URIs" Registry [WellKnownURIs]
    with the following values.
@@ -1048,9 +1127,9 @@ Signature-Agent: sig="https://signer.example.com/.well-known/http-message-signat
    | directory     |            |           |           |             |
    +---------------+------------+-----------+-----------+-------------+
 
-       Table 2: 'http-message-signatures-directory' Well-Known URI
+       Table 3: 'http-message-signatures-directory' Well-Known URI
 
-8.3.  Media Types
+8.4.  Media Types
 
    The following entries should be added to the IANA "media types"
    registry:
@@ -1060,7 +1139,7 @@ Signature-Agent: sig="https://signer.example.com/.well-known/http-message-signat
    The templates for these entries are listed below and the reference
    should be this RFC.
 
-8.3.1.  "application/http-message-signatures-directory+json" Media Type
+8.4.1.  "application/http-message-signatures-directory+json" Media Type
 
    Type name:  application
    Subtype name:  http-message-signatures-directory
@@ -1138,6 +1217,17 @@ Signature-Agent: sig="https://signer.example.com/.well-known/http-message-signat
               Jones, M. and N. Sakimura, "JSON Web Key (JWK)
               Thumbprint", RFC 7638, DOI 10.17487/RFC7638, September
               2015, <https://www.rfc-editor.org/rfc/rfc7638>.
+
+   [PROBLEM]  Nottingham, M., Wilde, E., and S. Dalal, "Problem Details
+              for HTTP APIs", RFC 9457, DOI 10.17487/RFC9457, July 2023,
+              <https://www.rfc-editor.org/rfc/rfc9457>.
+
+   [PROBLEM-HEADER]
+              Nottingham, M., "The Problem-Details HTTP Header Field",
+              Work in Progress, Internet-Draft, draft-nottingham-
+              problem-header-01, 6 December 2026,
+              <https://datatracker.ietf.org/doc/html/draft-nottingham-
+              problem-header-01>.
 
    [RFC2119]  Bradner, S., "Key words for use in RFCs to Indicate
               Requirement Levels", BCP 14, RFC 2119,
@@ -1242,7 +1332,7 @@ Appendix A.  Use Cases and What They Need
    | information                 | alongside the identifier  |        |
    +-----------------------------+---------------------------+--------+
 
-             Table 3: Use cases and the identifier they need
+             Table 4: Use cases and the identifier they need
 
    The last two are the pattern from Section 4.5.  Both consume
    something held against a name rather than against the key: a
@@ -1255,7 +1345,7 @@ Appendix B.  Validating the Domain Binding
    This appendix describes what a verifier checks when it wants the
    domain a key is published under, rather than the URL on its own.  It
    applies when the Signature-Agent value is the well-known URI
-   registered in Section 8.2.  Verification, rotation, and continuity do
+   registered in Section 8.3.  Verification, rotation, and continuity do
    not depend on any of it, and a verifier that only needs the URL as an
    identifier can skip the whole appendix.
 
@@ -1291,7 +1381,7 @@ B.1.  Possession Proof on the Directory Response
 
    Without them the signature is a permanent assertion that these keys
    were bound to this authority at some unstated time, of no use to a
-   verifier consuming it through Section 5.5.3.
+   verifier consuming it through Section 5.6.3.
 
    keyid  MUST be a base64url JWK SHA-256 Thumbprint as defined in
       Section 3.2 of [JWK-THUMBPRINT] for RSA and EC, in Appendix A.3 of
@@ -1306,7 +1396,7 @@ B.1.  Possession Proof on the Directory Response
    either validation fails, the proof is invalid.  A verifier MAY use a
    key obtained by resolving the directory itself whether or not it has
    valid proof.  Attribution from redistributed key material is governed
-   by Section 5.5.3.  A verifier MUST reject a directory response
+   by Section 5.6.3.  A verifier MUST reject a directory response
    signature whose created is in the future, as it would a certificate
    that is not yet valid.  Section 4.4 orders competing evidence by
    created, so a future-dated signature would outrank every later fetch.
