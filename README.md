@@ -39,6 +39,7 @@ To add or update an implementation, open a pull request editing this file.
 | --- | --- | --- | --- |
 | [Cloudflare TypeScript](https://github.com/cloudflare/web-bot-auth/tree/main/packages) | TypeScript | `draft-ietf-webbotauth-httpsig-protocol-01` | Passing |
 | [Storeware](https://storeware.ai/docs/agents/web-bot-auth) | TypeScript | `draft-ietf-webbotauth-httpsig-protocol-01` | Passing |
+| [Agent Verifier](https://packet.guru/agents/reference) | TypeScript | `draft-ietf-webbotauth-httpsig-protocol-01` | Partial |
 | [Caddy plugin](https://github.com/cloudflare/web-bot-auth/tree/main/examples/caddy-plugin) | Go | `draft-meunier-web-bot-auth-architecture-03` | Partial |
 | [Apache module](https://github.com/garyillyes/web-bot-auth-apache) | C | `draft-meunier-web-bot-auth-architecture-03` | Broken |
 
