@@ -2347,10 +2347,10 @@ Acknowledgments
 
    The editor would also like to thank the following individuals (listed
    in alphabetical order) for feedback, insight, and implementation of
-   this document - Marwan Fayed, Maxime Guerreiro, Scott Hendrickson,
-   Jonathan Hoyland, Nikhil Kandoi, Akshat Mahajan, Mark Nottingham,
-   Eugenio Panero, Lucas Pardue, Malte Ubl, Loganaden Velvindron, Tanya
-   Verma.
+   this document - Gauri Baraskar, Marwan Fayed, Maxime Guerreiro, Ethan
+   Heilman, Scott Hendrickson, Jonathan Hoyland, Nikhil Kandoi, Akshat
+   Mahajan, Tejaswi Naidu, Mark Nottingham, Eugenio Panero, Lucas
+   Pardue, Malte Ubl, Loganaden Velvindron, Tanya Verma, Kevin Zhang.
 
 Changelog
 
