@@ -555,7 +555,9 @@ The following problem types are defined:
 `https://iana.org/assignments/http-problem-types#signature-expired`
 : The signature is outside its validity window: `expires` has passed, `created`
   is outside the verifier's allowed clock-skew window, or the signature
-  lifetime exceeds the verifier's policy.
+  lifetime exceeds the verifier's policy. If a newly created signature is
+  refused with this type, the likely cause is a clock difference or the
+  verifier's lifetime limit, and signing again the same way will not help.
 
 `https://iana.org/assignments/http-problem-types#signature-key-unknown`
 : The verifier has no usable key to verify the signature, whether because the
