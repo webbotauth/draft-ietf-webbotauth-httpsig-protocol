@@ -2046,7 +2046,8 @@ Eugenio Panero,
 Lucas Pardue,
 Malte Ubl,
 Loganaden Velvindron,
-Tanya Verma.
+Tanya Verma,
+Kevin Zhang.
 
 {::comment}
 Pending permission to acknowledge. Add to the list above once each has agreed.
@@ -2067,8 +2068,7 @@ Kaveh Ranjbar,
 Eric Rescorla,
 Justin Richer,
 Stephen D. Smith,
-Martin Thomson,
-Kevin Zhang.
+Martin Thomson.
 {:/comment}
 
 # Changelog
