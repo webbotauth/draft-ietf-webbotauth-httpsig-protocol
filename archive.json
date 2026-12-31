@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-27T04:44:32.377151+00:00",
+  "timestamp": "2026-12-31T05:25:21.835946+00:00",
   "repo": "webbotauth/draft-ietf-webbotauth-httpsig-protocol",
   "labels": [
     {
@@ -2598,7 +2598,7 @@
       "id": "I_kwDOOXJyWM8AAAABWwDopA",
       "title": "Consider RFC 9457 for signature verification errors",
       "url": "https://github.com/webbotauth/draft-ietf-webbotauth-httpsig-protocol/issues/142",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "thibmeu",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
@@ -2607,8 +2607,8 @@
       ],
       "body": "Origins can reject a signed request without explaining why verification failed. This makes deployment failures harder to diagnose.\n\nConsider using [RFC 9457](https://www.rfc-editor.org/info/rfc9457/) to report signature verification errors. Define which failures to expose and whether shared problem types are needed. This needs to avoid the disclosure of sensitive state.\n\nRaised in [the implementation-report thread](https://mailarchive.ietf.org/arch/msg/web-bot-auth/fDM_deEVKXJLjgbM83YKAgFfEfc/).",
       "createdAt": "2026-10-12T23:12:38Z",
-      "updatedAt": "2026-12-22T08:00:25Z",
-      "closedAt": null,
+      "updatedAt": "2026-12-30T08:48:40Z",
+      "closedAt": "2026-12-30T08:48:40Z",
       "comments": [
         {
           "author": "htl-syterme",
@@ -3069,15 +3069,15 @@
       "id": "I_kwDOOXJyWM8AAAABmdvcvg",
       "title": "Greasing recommendations",
       "url": "https://github.com/webbotauth/draft-ietf-webbotauth-httpsig-protocol/issues/169",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "thibmeu",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
       "body": "As part of #162 , one of the challenge we see is that there is potential ossification of WBA deployment stack: older Signature-Agent, specific algorithm support, one signature at most.\n\nWe should consider guidance from the IAB on [Grease and Variability](https://datatracker.ietf.org/doc/html/draft-iab-protocol-greasing-02).",
       "createdAt": "2026-12-08T16:53:25Z",
-      "updatedAt": "2026-12-22T07:59:21Z",
-      "closedAt": null,
+      "updatedAt": "2026-12-30T08:49:05Z",
+      "closedAt": "2026-12-30T08:49:05Z",
       "comments": [
         {
           "author": "frostyhand",
@@ -8385,24 +8385,26 @@
       "id": "PR_kwDOOXJyWM8AAAABXaZBvA",
       "title": "feat: add minimal Problem-Details verification error reporting",
       "url": "https://github.com/webbotauth/draft-ietf-webbotauth-httpsig-protocol/pull/171",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "thibmeu",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
       "body": "Closes #142.\n\nAdds minimal, focused verification error reporting using the `Problem-Details` header (`draft-nottingham-problem-header`) and RFC 9457:\n- Registers three problem types directly in the IANA HTTP Problem Types registry: `signature-invalid`, `signature-expired`, and `signature-key-unknown` (intentionally not exposing directory fetch state).\n- Defines a single optional header-compatible extension member, `label` (String), to point at the relevant signature.\n- Uses `SHOULD` on verification failure refusals, without adding a separate reason-code registry or check endpoint.",
       "createdAt": "2026-12-16T13:38:23Z",
-      "updatedAt": "2026-12-22T08:19:20Z",
+      "updatedAt": "2026-12-30T08:48:43Z",
       "baseRepository": "webbotauth/draft-ietf-webbotauth-httpsig-protocol",
       "baseRefName": "main",
       "baseRefOid": "4c3dd9a5b905dbebec8514f76b6f770e12139977",
       "headRepository": "thibmeu/draft-ietf-webbotauth-httpsig-protocol",
       "headRefName": "issue-142-problem-details",
       "headRefOid": "3aaddc7d0765f661a68bf687ddde9aeedb814a22",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
+      "closedAt": "2026-12-30T08:48:39Z",
+      "mergedAt": "2026-12-30T08:48:39Z",
+      "mergedBy": "thibmeu",
+      "mergeCommit": {
+        "oid": "a6d37241c19f87eb9c866f76b74bb74874a5df6e"
+      },
       "comments": [
         {
           "author": "thibmeu",
@@ -8628,24 +8630,26 @@
       "id": "PR_kwDOOXJyWM8AAAABXabRvQ",
       "title": "docs: add greasing recommendations referencing draft-iab-protocol-greasing",
       "url": "https://github.com/webbotauth/draft-ietf-webbotauth-httpsig-protocol/pull/175",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "thibmeu",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
       "body": "Closes #169.\n\n- Clarifies in `Signature-Agent` that verifiers MUST ignore members not referenced by a signature.\n- Adds a concise `Greasing` subsection in Deployment Guidance referencing `draft-iab-protocol-greasing` (unreferenced `Signature-Agent` members, unverifiable sibling signatures, and unrecognized JWK `kty`/`alg` entries).",
       "createdAt": "2026-12-16T13:40:35Z",
-      "updatedAt": "2026-12-22T11:10:17Z",
+      "updatedAt": "2026-12-30T08:52:49Z",
       "baseRepository": "webbotauth/draft-ietf-webbotauth-httpsig-protocol",
       "baseRefName": "main",
       "baseRefOid": "4c3dd9a5b905dbebec8514f76b6f770e12139977",
       "headRepository": "thibmeu/draft-ietf-webbotauth-httpsig-protocol",
       "headRefName": "issue-169-greasing",
       "headRefOid": "96a03d72f2eb049012054c35f92758be6b27f5fa",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
+      "closedAt": "2026-12-30T08:49:04Z",
+      "mergedAt": "2026-12-30T08:49:04Z",
+      "mergedBy": "thibmeu",
+      "mergeCommit": {
+        "oid": "3ee3e638433e0f23c2ffed4b01ed121915d5f62d"
+      },
       "comments": [
         {
           "author": "frostyhand",
@@ -8667,6 +8671,20 @@
           "body": "Thanks, the new step 5 line covers it.\n\nweb-bot-auth doesn't meet it yet. When two signatures share an `alg`, or have no `alg`, it asks for a label before it looks up any key. I can send a PR that skips signatures with an unknown `keyid` and still fails on a bad signature from a known key. Does that work for you?\n",
           "createdAt": "2026-12-22T11:10:17Z",
           "updatedAt": "2026-12-22T11:10:17Z"
+        },
+        {
+          "author": "thibmeu",
+          "authorAssociation": "COLLABORATOR",
+          "body": "@frostyhand that's something that cloudflare repository will have to do once draft -02 is published. That will wait until next week.",
+          "createdAt": "2026-12-30T08:49:47Z",
+          "updatedAt": "2026-12-30T08:49:47Z"
+        },
+        {
+          "author": "frostyhand",
+          "authorAssociation": "CONTRIBUTOR",
+          "body": "Makes sense. I'll send the web-bot-auth PR once -02 is out.\n",
+          "createdAt": "2026-12-30T08:52:49Z",
+          "updatedAt": "2026-12-30T08:52:49Z"
         }
       ],
       "reviews": [
@@ -8690,7 +8708,7 @@
       "id": "PR_kwDOOXJyWM8AAAABYDTGew",
       "title": "docs: update acknowledgments and pending list",
       "url": "https://github.com/webbotauth/draft-ietf-webbotauth-httpsig-protocol/pull/179",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "thibmeu",
       "authorAssociation": "COLLABORATOR",
       "assignees": [
@@ -8701,17 +8719,19 @@
       ],
       "body": "@sandormajor going through the list and github\n\nWe'll need to contact folks at some point",
       "createdAt": "2026-12-18T14:36:16Z",
-      "updatedAt": "2026-12-21T19:10:03Z",
+      "updatedAt": "2026-12-30T08:52:11Z",
       "baseRepository": "webbotauth/draft-ietf-webbotauth-httpsig-protocol",
       "baseRefName": "main",
       "baseRefOid": "e1ce9ba574b0824e5c5ca44e036e05d2cf02dc92",
       "headRepository": "thibmeu/draft-ietf-webbotauth-httpsig-protocol",
       "headRefName": "update-acknowledgments",
-      "headRefOid": "d686e958e8106aab073becad39d952c90655212d",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
+      "headRefOid": "140b4e6435ea87f6357b06ce1116107daddd6e2b",
+      "closedAt": "2026-12-30T08:52:08Z",
+      "mergedAt": "2026-12-30T08:52:08Z",
+      "mergedBy": "thibmeu",
+      "mergeCommit": {
+        "oid": "efce2b97f259e32be59928ffd2f0f56c1a504c53"
+      },
       "comments": [],
       "reviews": [
         {
@@ -8846,13 +8866,47 @@
       "labels": [],
       "body": "",
       "createdAt": "2026-12-25T11:11:47Z",
-      "updatedAt": "2026-12-25T11:11:47Z",
+      "updatedAt": "2026-12-30T08:54:17Z",
       "baseRepository": "webbotauth/draft-ietf-webbotauth-httpsig-protocol",
       "baseRefName": "main",
       "baseRefOid": "ae2464f684943c7381cf4043da76acb8142c4844",
       "headRepository": "ParallaxGrain/draft-ietf-webbotauth-httpsig-protocol",
       "headRefName": "readme-agent-verifier",
       "headRefOid": "ebfb5991ea5690eff8959343bd7768c3407ac185",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [
+        {
+          "author": "thibmeu",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Thanks for contributing @ParallaxGrain. It does not seem like there is a usable open source library at the link you provided. If you have one, please update the PR accordingly.",
+          "createdAt": "2026-12-30T08:54:17Z",
+          "updatedAt": "2026-12-30T08:54:17Z"
+        }
+      ],
+      "reviews": []
+    },
+    {
+      "number": 183,
+      "id": "PR_kwDOOXJyWM8AAAABbefsuA",
+      "title": "docs: say when signing again will not fix signature-expired",
+      "url": "https://github.com/webbotauth/draft-ietf-webbotauth-httpsig-protocol/pull/183",
+      "state": "OPEN",
+      "author": "frostyhand",
+      "authorAssociation": "CONTRIBUTOR",
+      "assignees": [],
+      "labels": [],
+      "body": "Follow-up to my comment on #171.\n\nAn agent that gets `signature-expired` will normally sign again. That works when `expires` has passed. It doesn't work when its clock is ahead or its lifetime is too long, so it can keep retrying.\n\nThis adds one sentence saying so. No new problem type.\n",
+      "createdAt": "2026-12-30T08:55:19Z",
+      "updatedAt": "2026-12-30T08:55:19Z",
+      "baseRepository": "webbotauth/draft-ietf-webbotauth-httpsig-protocol",
+      "baseRefName": "main",
+      "baseRefOid": "efce2b97f259e32be59928ffd2f0f56c1a504c53",
+      "headRepository": "frostyhand/draft-ietf-webbotauth-httpsig-protocol",
+      "headRefName": "signature-expired-retry",
+      "headRefOid": "e5acf6f737c0ea52efc993871d0b92ca2a370f1a",
       "closedAt": null,
       "mergedAt": null,
       "mergedBy": null,
